@@ -29,28 +29,28 @@ Kural: Bir faz bitmeden sonrakine geçme. Her fazın sonunda `git commit` + `git
 - [ ] Local değişiklikler GitHub'a gönderilmemiş (GitHub'daki sürüm hâlâ mock maç verisi kullanıyor)
 - [ ] Haber detay sayfası yok — haber kartları tıklanmıyor, "Detayları Gör" ve "Tümünü Gör" butonları boş
 - [ ] Drawer'da "Yönetim Kurulu", "Tesisler", "Başarılar" sayfaları yok
-- [ ] `AppConstants` eski: `Trendyol 1. Lig`, `2023/2024`
-- [ ] `pubspec.yaml` açıklaması ve README "resmi uygulama" diyor — kulüp onayı olmadan **konsept/taraftar uygulaması** olarak etiketlenmeli
+- [x] `AppConstants` eski: `Trendyol 1. Lig`, `2023/2024`
+- [x] `pubspec.yaml` açıklaması ve README "resmi uygulama" diyor — kulüp onayı olmadan **konsept/taraftar uygulaması** olarak etiketlenmeli
 - [ ] Bilet bölümü yok (kulüp sitesinde Passo / Passolig yönlendirmeleri var)
 - [ ] Bildirim (push) yok
 - [ ] Kulüp personelinin içerik girebileceği yönetim paneli yok (veri şu an `lib/scripts/` içindeki import script'leriyle giriliyor)
 - [ ] Kadro verisi 2025 sonbaharından; Süper Lig kadrosu ve görseller güncellenmeli
-- [ ] Firestore güvenlik kuralları (`firestore.rules`) repoda yok
-- [ ] Testler yok (`test/widget_test.dart` placeholder)
+- [x] Firestore güvenlik kuralları (`firestore.rules`) repoda yok
+- [ ] Testler yok (`test/widget_test.dart` placeholder) — model/repository unit testleri eklendi; widget testleri Faz 1'de
 - [ ] Hata/boş durum yönetimi tutarsız (repository'ler hataları yutuyor, standings `rethrow` ediyor); pull-to-refresh yok
-- [ ] `ShopPageMixin` yarım (TODO) — ya tamamlanmalı ya silinmeli
-- [ ] `firebase_database` paketi kullanılıyor mu kontrol edilmeli; kullanılmıyorsa kaldırılmalı
+- [x] `ShopPageMixin` yarım (TODO) — ya tamamlanmalı ya silinmeli
+- [x] `firebase_database` paketi kullanılıyor mu kontrol edilmeli; kullanılmıyorsa kaldırılmalı
 
 ---
 
 ## Faz 0 — Hijyen (1 hafta)
 
 - [ ] Local değişiklikleri anlamlı commit'lere böl, GitHub'a push et
-- [ ] `AppConstants`'taki lig/sezon sabitlerini kaldır veya `LeagueInfo`'dan türet
-- [ ] "Resmi" ifadelerini değiştir: pubspec açıklaması, README, Hakkımızda → "Erzurumspor FK taraftar uygulaması (konsept)". README'ye "kulüple resmi bağı yoktur" notu
-- [ ] `flutter analyze` temiz olsun; kullanılmayan paket/dosyaları temizle (`ShopPageMixin`, gerekirse `firebase_database`)
-- [ ] `firestore.rules` ekle: herkes okuyabilir, yazma yalnızca admin rolü
-- [ ] `.gitignore` kontrolü: service account / `.env` / anahtar dosyaları repoya girmesin
+- [x] `AppConstants`'taki lig/sezon sabitlerini kaldır veya `LeagueInfo`'dan türet
+- [x] "Resmi" ifadelerini değiştir: pubspec açıklaması, README, Hakkımızda → "Erzurumspor FK taraftar uygulaması (konsept)". README'ye "kulüple resmi bağı yoktur" notu
+- [x] `flutter analyze` temiz olsun; kullanılmayan paket/dosyaları temizle (`ShopPageMixin`, gerekirse `firebase_database`)
+- [x] `firestore.rules` ekle: herkes okuyabilir, yazma yalnızca admin rolü
+- [x] `.gitignore` kontrolü: service account / `.env` / anahtar dosyaları repoya girmesin
 
 ## Faz 1 — Demo için çekirdek deneyim (2 hafta)
 

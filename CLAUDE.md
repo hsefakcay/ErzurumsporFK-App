@@ -48,7 +48,7 @@ Kurallar:
 
 ## Veri kaynakları
 
-- **TheSportsDB** (`https://www.thesportsdb.com/api/v1/json/123`), ücretsiz test anahtarı `123`.
+- **TheSportsDB** (`https://www.thesportsdb.com/api/v1/json/123`), ücretsiz test anahtarı `123`. URL ve ID'ler `SportsDbApi` (core/constants) içinde; repository'lerde tekrar yazma.
   - Takım ID: `134272` (Erzurumspor FK). Süper Lig ID: `4339`. Lig/sezon bilgisi `MatchRepository.getLeagueInfo()` ile dinamik alınıyor, sabit yazma.
   - Ücretsiz anahtarın limitleri var. Ücretli plana geçiş yalnızca kulüp onayından sonra. Ücretli API anahtarı ekleme, repoya da yazma.
 - **Firebase** (proje: `erzurumspor-app`): Firestore koleksiyonları `news`, oyuncu ve personel koleksiyonları; Storage görseller için.
@@ -58,7 +58,8 @@ Kurallar:
 
 ## Güvenlik ve sınırlar
 
-- Service account JSON, `.env`, özel anahtarlar asla commit'lenmesin. `lib/firebase_options.dart` içindeki Firebase istemci anahtarları normal, ama güvenliği Firestore/Storage kuralları sağlamalı.
+- `firestore.rules` / `storage.rules`: herkes okur, yazma yalnızca `admin` custom claim'i olan kullanıcı. Yeni koleksiyon eklenirse kurallara da ekle.
+- Service account JSON, `.env`, özel anahtarlar asla commit'lenmesin (`.gitignore`'da tanımlı). `lib/firebase_options.dart` içindeki Firebase istemci anahtarları normal, ama güvenliği Firestore/Storage kuralları sağlamalı.
 - Import script'leri gerçek Firestore'a yazar. Kullanıcı açıkça istemeden çalıştırma.
 - Kulüp sitesindeki görselleri hotlink yapmak yerine Firebase Storage'a taşıma yönünde ilerle.
 - Yeni paket eklemeden, Firebase planını veya proje ayarlarını değiştirmeden önce kullanıcıya sor.
@@ -69,5 +70,7 @@ Kurallar:
 2. Küçük, odaklı değişiklikler yap. Her görevden sonra `flutter analyze` çalıştır, varsa testleri çalıştır.
 3. Bir roadmap maddesi bitince ROADMAP.md'de `[ ]` → `[x]` yap.
 4. Yeni mantık (model parse, repository, tarih/format yardımcıları) için unit test yaz. Kritik ekranlar için widget testi ekle. Hedef: `test/` altında gerçek testler (şu an placeholder var).
-5. Commit mesajları kısa ve İngilizce olsun (`feat: add news detail page`, `fix: ...`, `chore: ...`). Commit/push yalnızca kullanıcı isteyince.
+5. Commit mesajları kısa ve İngilizce, Conventional Commits (`feat: add news detail page`, `fix: ...`, `chore: ...`). Commit/push yalnızca kullanıcı isteyince.
+   - Her iş `main`'den açılan kendi branch'inde: `feature/…`, `fix/…`, `chore/…`, `docs/…`, `refactor/…`, `test/…`. `main`'e doğrudan commit atma; PR ile birleştir.
+   - Biçimlendirme: `dart format lib test` (satır genişliği 100, `analysis_options.yaml`'da sabit). Üretilmiş `lib/firebase_options.dart` dosyasını formatlama.
 6. Demo kalitesi öncelikli: görünür her buton çalışmalı, her liste yükleniyor/hata/boş durumunu göstermeli.
