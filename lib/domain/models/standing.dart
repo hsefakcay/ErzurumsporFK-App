@@ -63,4 +63,28 @@ class Standing {
 
   /// Erzurumspor mu kontrol eder.
   bool get isErzurumspor => teamName.toLowerCase().contains('erzurum');
+
+  /// API'nin `strDescription` alanından takımın sezon sonu bölgesini çıkarır.
+  /// Hem Süper Lig (Avrupa kupaları) hem 1. Lig (çıkma/playoff) açıklamalarını destekler.
+  StandingZone get zone {
+    final desc = description?.toLowerCase() ?? '';
+    if (desc.contains('relegation')) return StandingZone.relegation;
+    if (desc.contains('champions league')) return StandingZone.championsLeague;
+    if (desc.contains('europa') || desc.contains('conference')) return StandingZone.europe;
+    if (desc.contains('promotion playoff')) return StandingZone.promotionPlayoff;
+    if (desc.contains('playoff')) return StandingZone.qualificationPlayoff;
+    if (desc.contains('promotion')) return StandingZone.promotion;
+    return StandingZone.none;
+  }
+}
+
+/// Puan durumundaki sezon sonu bölgeleri.
+enum StandingZone {
+  championsLeague,
+  europe,
+  promotion,
+  promotionPlayoff,
+  qualificationPlayoff,
+  relegation,
+  none,
 }
