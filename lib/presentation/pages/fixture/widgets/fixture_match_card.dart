@@ -50,7 +50,10 @@ class FixtureMatchCard extends StatelessWidget {
                       size: 56,
                     ),
                     const SizedBox(height: 6),
-                    Text(match.homeTeamShort, style: AppTextStyles.headlineMd.copyWith(fontSize: 18)),
+                    Text(
+                      match.homeTeamShort,
+                      style: AppTextStyles.headlineMd.copyWith(fontSize: 18),
+                    ),
                   ],
                 ),
               ),
@@ -91,7 +94,10 @@ class FixtureMatchCard extends StatelessWidget {
                       size: 56,
                     ),
                     const SizedBox(height: 6),
-                    Text(match.awayTeamShort, style: AppTextStyles.headlineMd.copyWith(fontSize: 18)),
+                    Text(
+                      match.awayTeamShort,
+                      style: AppTextStyles.headlineMd.copyWith(fontSize: 18),
+                    ),
                   ],
                 ),
               ),

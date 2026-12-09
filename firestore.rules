@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// Erzurumspor FK taraftar uygulaması — Firestore güvenlik kuralları.
+// Okuma herkese açık (uygulama giriş gerektirmez).
+// Yazma yalnızca `admin` custom claim'i olan kullanıcılara açık
+// (ör. Admin SDK ile: setCustomUserClaims(uid, { admin: true })).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Haberler
+    match /news/{newsId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Kadro: teams/{teamId}/players ve teams/{teamId}/staffs
+    match /teams/{teamId}/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Tanımlanmamış tüm yollar kapalı.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

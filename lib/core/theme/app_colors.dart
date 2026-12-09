@@ -66,6 +66,16 @@ abstract final class AppColors {
   static const Color goldStart = Color(0xFFD4AF37);
   static const Color goldEnd = Color(0xFFC5A028);
 
+  // Kulüp laciverti (splash, alt menü, sistem çubuğu)
+  static const Color navy = Color(0xFF020617);
+  static const Color navyLight = Color(0xFF1E3A5F);
+  static const Color clubBlue = Color(0xFF3B82F6);
+
+  // Puan durumu bölge / durum renkleri
+  static const Color positive = Color(0xFF22C55E);
+  static const Color negative = Color(0xFFEF4444);
+  static const Color warning = Color(0xFFF59E0B);
+
   // Transparent overlays
   static const Color blackOverlay60 = Color(0x99000000);
   static const Color blackOverlay40 = Color(0x66000000);

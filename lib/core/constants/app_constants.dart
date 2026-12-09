@@ -1,19 +1,19 @@
-/// Uygulama sabitleri
+/// Uygulama sabitleri.
+/// Lig/sezon bilgisi burada tutulmaz; `IMatchRepository.getLeagueInfo()` ile dinamik alınır.
 abstract final class AppConstants {
   static const String appName = 'Erzurumspor FK';
-  static const String teamShortName = 'ERZ';
-  static const String leagueName = 'Trendyol 1. Lig';
-  static const String season = '2023/2024';
-  static const String stadiumName = 'Kazım Karabekir Stadyumu';
+
+  /// Kulüple resmi bağ olmadığını belirten kısa etiket.
+  static const String conceptLabel = 'Taraftar uygulaması (konsept)';
 }
 
 /// Asset yolları
 abstract final class AppAssets {
   static const String logoPath = 'assets/images/erzurumspor_logo.png';
   static const String splashBgPath = 'assets/images/splash_bg.jpg';
-  static const String wallpaper1 = 'assets/images/wallpaper1.png';
-  static const String wallpaper2 = 'assets/images/wallpaper2.png';
-  static const String wallpaper3 = 'assets/images/wallpaper3.png';
+  static const String wallpaper1 = 'assets/images/wallpapers/wallpaper1.png';
+  static const String wallpaper2 = 'assets/images/wallpapers/wallpaper2.png';
+  static const String wallpaper3 = 'assets/images/wallpapers/wallpaper3.png';
 
   /// Tüm duvar kağıtları listesi
   static const List<String> wallpapers = [wallpaper1, wallpaper2, wallpaper3];
@@ -28,6 +28,18 @@ abstract final class AppAssets {
 /// Dış bağlantılar
 abstract final class AppUrls {
   static const String store = 'https://erzurumsporfkstore.org/';
+}
+
+/// TheSportsDB API yapılandırması.
+/// Ücretsiz test anahtarı `123` kullanılır; ücretli anahtar repoya yazılmaz.
+abstract final class SportsDbApi {
+  static const String baseUrl = 'https://www.thesportsdb.com/api/v1/json/123';
+
+  /// Erzurumspor FK takım ID'si.
+  static const String teamId = '134272';
+
+  /// Lig bilgisi alınamazsa kullanılan yedek lig ID'si (Süper Lig).
+  static const String fallbackLeagueId = '4339';
 }
 
 /// Tasarım sabitleri (spacing, radius, vb.)

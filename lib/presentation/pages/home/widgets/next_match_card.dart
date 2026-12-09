@@ -25,7 +25,7 @@ class NextMatchCard extends StatelessWidget {
         children: [
           // Lig ve hafta bilgisi
           Text(
-            '${match.league} - ${match.week}. Hafta',
+            '${match.leagueDisplayName} - ${match.week}. Hafta',
             style: AppTextStyles.labelMd.copyWith(color: AppColors.primary, letterSpacing: 2),
             textAlign: TextAlign.center,
           ),

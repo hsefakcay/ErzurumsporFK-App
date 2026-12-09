@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../domain/models/league_info.dart';
 import '../../../../domain/models/standing.dart';
 import '../../../../domain/repositories/repositories.dart';
 import '../../../widgets/common_widgets.dart';
@@ -9,34 +10,52 @@ import 'standings_legend.dart';
 
 /// Puan durumu tablosu.
 /// Tüm takımları sıralı olarak gösterir.
+/// leagueInfoFuture üzerinden lig/sezon dinamik olarak alınır.
 class StandingsTable extends StatefulWidget {
   final IStandingsRepository standingsRepository;
 
-  const StandingsTable({super.key, required this.standingsRepository});
+  /// Lig ve sezon bilgisi — fixture_page.dart'tan geliyor, tek API çağrısı yapılır.
+  final Future<LeagueInfo?> leagueInfoFuture;
+
+  const StandingsTable({
+    super.key,
+    required this.standingsRepository,
+    required this.leagueInfoFuture,
+  });
 
   @override
   State<StandingsTable> createState() => _StandingsTableState();
 }
 
 class _StandingsTableState extends State<StandingsTable> {
-  late Future<List<Standing>> _standingsFuture;
+  late Future<_StandingsData> _dataFuture;
 
   @override
   void initState() {
     super.initState();
-    _standingsFuture = widget.standingsRepository.getStandings();
+    _dataFuture = _fetchData();
+  }
+
+  /// Önce lig bilgisini alır, sonra o lig/sezon için puan durumunu çeker.
+  Future<_StandingsData> _fetchData() async {
+    final leagueInfo = await widget.leagueInfoFuture;
+    final standings = await widget.standingsRepository.getStandings(
+      leagueId: leagueInfo?.leagueId,
+      season: leagueInfo?.season,
+    );
+    return _StandingsData(standings: standings, leagueInfo: leagueInfo);
   }
 
   void _refresh() {
     setState(() {
-      _standingsFuture = widget.standingsRepository.getStandings();
+      _dataFuture = _fetchData();
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<List<Standing>>(
-      future: _standingsFuture,
+    return FutureBuilder<_StandingsData>(
+      future: _dataFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(
@@ -51,7 +70,10 @@ class _StandingsTableState extends State<StandingsTable> {
           return _ErrorWidget(onRetry: _refresh);
         }
 
-        final standings = snapshot.data ?? [];
+        final data = snapshot.data;
+        final standings = data?.standings ?? [];
+        final leagueInfo = data?.leagueInfo;
+
         if (standings.isEmpty) {
           return Center(
             child: Padding(
@@ -64,6 +86,9 @@ class _StandingsTableState extends State<StandingsTable> {
           );
         }
 
+        // Erzurumspor'u bul — vurgulamak için index lazım
+        final erzurumsporIndex = standings.indexWhere((s) => s.isErzurumspor);
+
         return Column(
           children: [
             // Başlık
@@ -73,10 +98,30 @@ class _StandingsTableState extends State<StandingsTable> {
                 const SizedBox(width: 8),
                 Text('Puan Durumu', style: AppTextStyles.headlineMd),
                 const Spacer(),
-                Text(
-                  standings.first.season,
-                  style: AppTextStyles.labelSm.copyWith(color: AppColors.onSurfaceVariant),
-                ),
+                // Lig/sezon API'den dinamik
+                if (leagueInfo != null)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        leagueInfo.displaySeason,
+                        style: AppTextStyles.labelSm.copyWith(color: AppColors.onSurfaceVariant),
+                      ),
+                      Text(
+                        leagueInfo.displayName,
+                        style: AppTextStyles.labelSm.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  )
+                else
+                  Text(
+                    standings.first.season,
+                    style: AppTextStyles.labelSm.copyWith(color: AppColors.onSurfaceVariant),
+                  ),
               ],
             ),
             const SizedBox(height: 16),
@@ -92,7 +137,7 @@ class _StandingsTableState extends State<StandingsTable> {
                     final standing = entry.value;
                     return Column(
                       children: [
-                        StandingsRow(standing: standing),
+                        StandingsRow(standing: standing, isHighlighted: index == erzurumsporIndex),
                         if (index < standings.length - 1)
                           Divider(
                             height: 1,
@@ -106,12 +151,19 @@ class _StandingsTableState extends State<StandingsTable> {
               ),
             ),
             const SizedBox(height: 16),
-            const StandingsLegend(),
+            StandingsLegend(standings: standings),
           ],
         );
       },
     );
   }
+}
+
+/// Standings + LeagueInfo birlikte taşıyan yardımcı sınıf.
+class _StandingsData {
+  final List<Standing> standings;
+  final LeagueInfo? leagueInfo;
+  const _StandingsData({required this.standings, this.leagueInfo});
 }
 
 /// Tablo başlık satırı.

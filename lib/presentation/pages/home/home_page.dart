@@ -111,9 +111,7 @@ class _HomePageState extends State<HomePage> {
         onPressed: () {},
         child: Text(
           'Tümünü Gör',
-          style: AppTextStyles.labelMd.copyWith(
-            color: AppColors.primary.withValues(alpha: 0.8),
-          ),
+          style: AppTextStyles.labelMd.copyWith(color: AppColors.primary.withValues(alpha: 0.8)),
         ),
       ),
     );

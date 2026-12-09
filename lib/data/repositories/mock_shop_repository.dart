@@ -41,8 +41,7 @@ class MockShopRepository implements IShopRepository {
   List<Product> getProducts() => _products;
 
   @override
-  Product? getFeaturedProduct() =>
-      _products.where((p) => p.id == 'forma-1').firstOrNull;
+  Product? getFeaturedProduct() => _products.where((p) => p.id == 'forma-1').firstOrNull;
 
   @override
   String getStoreUrl() => AppUrls.store;

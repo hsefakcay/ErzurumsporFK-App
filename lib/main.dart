@@ -1,14 +1,17 @@
-import 'package:erzurumsporfk/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'core/theme/app_theme.dart';
+
 import 'core/constants/app_constants.dart';
+import 'core/theme/app_colors.dart';
+import 'core/theme/app_theme.dart';
 import 'data/repositories/firebase_news_repository.dart';
-import 'data/repositories/mock_match_repository.dart';
 import 'data/repositories/firebase_squad_repository.dart';
+import 'data/repositories/match_repository.dart';
 import 'data/repositories/mock_shop_repository.dart';
 import 'data/repositories/standings_repository.dart';
+import 'domain/repositories/repositories.dart';
+import 'firebase_options.dart';
 import 'presentation/pages/main_shell.dart';
 import 'presentation/pages/splash/splash_page.dart';
 
@@ -18,38 +21,53 @@ Future<void> main() async {
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
-      systemNavigationBarColor: Color(0xFF020617),
+      systemNavigationBarColor: AppColors.navy,
     ),
   );
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  runApp(const ErzurumsporfkApp());
+  // Bağımlılıklar uygulama ömrü boyunca bir kez oluşturulur (DI paketi yok).
+  runApp(
+    ErzurumsporfkApp(
+      newsRepository: FirebaseNewsRepository(),
+      matchRepository: MatchRepository(),
+      squadRepository: FirebaseSquadRepository(),
+      shopRepository: MockShopRepository(),
+      standingsRepository: StandingsRepository(),
+    ),
+  );
 }
 
 class ErzurumsporfkApp extends StatelessWidget {
-  const ErzurumsporfkApp({super.key});
+  final INewsRepository newsRepository;
+  final IMatchRepository matchRepository;
+  final ISquadRepository squadRepository;
+  final IShopRepository shopRepository;
+  final IStandingsRepository standingsRepository;
+
+  const ErzurumsporfkApp({
+    super.key,
+    required this.newsRepository,
+    required this.matchRepository,
+    required this.squadRepository,
+    required this.shopRepository,
+    required this.standingsRepository,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final newsRepo = FirebaseNewsRepository();
-    // TODO: Real match data integration
-    final matchRepo = MockMatchRepository();
-    final squadRepo = FirebaseSquadRepository();
-    final shopRepo = MockShopRepository();
-    final standingsRepo = StandingsRepository();
-
     return MaterialApp(
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
       home: SplashPage(
         child: MainShell(
-          newsRepository: newsRepo,
-          matchRepository: matchRepo,
-          squadRepository: squadRepo,
-          shopRepository: shopRepo,
-          standingsRepository: standingsRepo,
+          newsRepository: newsRepository,
+          matchRepository: matchRepository,
+          squadRepository: squadRepository,
+          shopRepository: shopRepository,
+          standingsRepository: standingsRepository,
         ),
       ),
     );

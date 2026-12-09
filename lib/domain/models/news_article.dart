@@ -7,6 +7,7 @@ class NewsArticle {
   final String? content;
   final String timeAgo;
   final DateTime? publishedAt;
+  final bool isFeatured;
 
   const NewsArticle({
     required this.id,
@@ -16,23 +17,12 @@ class NewsArticle {
     this.content = '',
     required this.timeAgo,
     required this.publishedAt,
+    this.isFeatured = false,
   });
 
+  /// JSON'dan model oluşturur.
+  /// `publishedAt`: `DateTime`, epoch milisaniye (`int`) veya ISO-8601 `String` olabilir.
   factory NewsArticle.fromJson(Map<String, dynamic> json, String id) {
-    DateTime? publishedAt;
-    if (json['publishedAt'] != null) {
-      if (json['publishedAt'] is int) {
-        publishedAt = DateTime.fromMillisecondsSinceEpoch(json['publishedAt'] as int);
-      } else {
-        // Asume it's a Timestamp if you have cloud_firestore imported or handle String just in case
-        try {
-          publishedAt = (json['publishedAt']).toDate();
-        } catch (_) {
-          publishedAt = DateTime.tryParse(json['publishedAt'].toString());
-        }
-      }
-    }
-
     return NewsArticle(
       id: id,
       title: json['title'] as String? ?? 'Başlıksız Haber',
@@ -40,7 +30,17 @@ class NewsArticle {
       imageUrl: json['imageUrl'] as String? ?? '',
       content: json['content'] as String? ?? '',
       timeAgo: json['timeAgo'] as String? ?? '',
-      publishedAt: publishedAt ?? DateTime.now(),
+      publishedAt: _parseDate(json['publishedAt']),
+      isFeatured: json['isFeatured'] == true,
     );
+  }
+
+  static DateTime? _parseDate(Object? value) {
+    return switch (value) {
+      DateTime() => value,
+      int() => DateTime.fromMillisecondsSinceEpoch(value),
+      String() => DateTime.tryParse(value),
+      _ => null,
+    };
   }
 }

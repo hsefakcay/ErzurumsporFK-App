@@ -4,6 +4,7 @@ import '../models/player.dart';
 import '../models/staff_member.dart';
 import '../models/product.dart';
 import '../models/standing.dart';
+import '../models/league_info.dart';
 
 /// OCP & DIP: Repository arayüzü - soyutlama.
 /// Tüm veri kaynakları bu arayüzü implemente eder.
@@ -16,6 +17,9 @@ abstract interface class IMatchRepository {
   Future<Match?> getNextMatch();
   Future<List<Match>> getUpcomingMatches();
   Future<List<Match>> getLastMatches();
+
+  /// Erzurumspor'un mevcut lig ve sezon bilgisini döndürür.
+  Future<LeagueInfo?> getLeagueInfo();
 }
 
 abstract interface class ISquadRepository {
@@ -31,6 +35,8 @@ abstract interface class IShopRepository {
 }
 
 abstract interface class IStandingsRepository {
-  Future<List<Standing>> getStandings();
+  /// Puan durumunu getirir.
+  /// [leagueId] ve [season] verilirse dinamik olarak o lig/sezon için çeker.
+  /// Verilmezse varsayılan değerler kullanılır.
+  Future<List<Standing>> getStandings({String? leagueId, String? season});
 }
-

@@ -3,31 +3,19 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../domain/models/standing.dart';
+import 'standing_zone_style.dart';
 
 /// Puan durumu tablosundaki her bir takım satırı.
 class StandingsRow extends StatelessWidget {
   final Standing standing;
+  final bool? isHighlighted;
 
-  const StandingsRow({super.key, required this.standing});
-
-  Color _getDescriptionColor() {
-    final desc = standing.description?.toLowerCase() ?? '';
-    if (desc.contains('promotion') && !desc.contains('playoff')) {
-      return const Color(0xFF22C55E); // yeşil - direkt çıkma
-    } else if (desc.contains('promotion playoff')) {
-      return const Color(0xFF3B82F6); // mavi - playoff
-    } else if (desc.contains('qualification playoff')) {
-      return const Color(0xFFF59E0B); // turuncu - playoff
-    } else if (desc.contains('relegation')) {
-      return const Color(0xFFEF4444); // kırmızı - düşme
-    }
-    return Colors.transparent;
-  }
+  const StandingsRow({super.key, required this.standing, this.isHighlighted});
 
   @override
   Widget build(BuildContext context) {
-    final isErzurum = standing.isErzurumspor;
-    final descColor = _getDescriptionColor();
+    final isErzurum = isHighlighted ?? standing.isErzurumspor;
+    final descColor = standing.zone.color;
 
     final textStyle = AppTextStyles.bodyMd.copyWith(
       fontSize: 12,
@@ -130,10 +118,10 @@ class StandingsRow extends StatelessWidget {
                   : '${standing.goalDifference}',
               style: textStyle.copyWith(
                 color: standing.goalDifference > 0
-                    ? const Color(0xFF22C55E)
+                    ? AppColors.positive
                     : standing.goalDifference < 0
-                        ? const Color(0xFFEF4444)
-                        : AppColors.onSurfaceVariant,
+                    ? AppColors.negative
+                    : AppColors.onSurfaceVariant,
               ),
               textAlign: TextAlign.center,
             ),

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 Future<void> importStaffs() async {
@@ -113,7 +114,7 @@ Future<void> importStaffs() async {
     },
   ];
 
-  print('⏳ Stafflar Firebase\'e aktarılıyor...');
+  debugPrint('⏳ Stafflar Firebase\'e aktarılıyor...');
   final batch = FirebaseFirestore.instance.batch();
 
   for (var staff in staffs) {
@@ -127,5 +128,5 @@ Future<void> importStaffs() async {
   }
 
   await batch.commit();
-  print('✅ ${staffs.length} staff başarıyla import edildi!');
+  debugPrint('✅ ${staffs.length} staff başarıyla import edildi!');
 }
