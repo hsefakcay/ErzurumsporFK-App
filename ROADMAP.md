@@ -26,7 +26,7 @@ Kural: Bir faz bitmeden sonrakine geçme. Her fazın sonunda `git commit` + `git
 - Mağaza vitrini (mock ürünler) + store linki, duvar kağıtları, Hakkımızda, sosyal medya/iletişim
 
 **Eksikler / sorunlar**
-- [ ] Local değişiklikler GitHub'a gönderilmemiş (GitHub'daki sürüm hâlâ mock maç verisi kullanıyor)
+- [x] Local değişiklikler GitHub'a gönderilmemiş (GitHub'daki sürüm hâlâ mock maç verisi kullanıyor)
 - [ ] Haber detay sayfası yok — haber kartları tıklanmıyor, "Detayları Gör" ve "Tümünü Gör" butonları boş
 - [ ] Drawer'da "Yönetim Kurulu", "Tesisler", "Başarılar" sayfaları yok
 - [x] `AppConstants` eski: `Trendyol 1. Lig`, `2023/2024`
