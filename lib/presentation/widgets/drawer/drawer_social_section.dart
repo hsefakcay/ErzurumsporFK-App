@@ -28,7 +28,7 @@ class DrawerSocialSection extends StatelessWidget {
     _SocialLink(
       icon: FontAwesomeIcons.facebook,
       label: 'Facebook',
-      url: 'https://tr-tr.facebook.com/erzurumspor',
+      url: 'https://www.facebook.com/erzurumspor',
       color: Color(0xFF1877F2),
     ),
     _SocialLink(
