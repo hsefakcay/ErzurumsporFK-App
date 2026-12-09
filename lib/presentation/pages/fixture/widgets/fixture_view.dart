@@ -16,10 +16,7 @@ class FixtureView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<List<dynamic>>(
-      future: Future.wait([
-        matchRepository.getNextMatch(),
-        matchRepository.getUpcomingMatches(),
-      ]),
+      future: Future.wait([matchRepository.getNextMatch(), matchRepository.getUpcomingMatches()]),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(

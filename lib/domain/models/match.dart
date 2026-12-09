@@ -1,3 +1,5 @@
+import 'league_info.dart';
+
 /// Maç modeli
 class Match {
   final String id;
@@ -34,6 +36,9 @@ class Match {
 
   bool get isHome => homeTeam.toLowerCase().contains('erzurum');
 
+  /// Lig adını LeagueInfo üzerinden formatlanmış olarak döndürür.
+  String get leagueDisplayName => LeagueInfo.formatLeagueName(league);
+
   /// TheSportsDB API JSON'ından model oluşturur.
   factory Match.fromSportsDbJson(Map<String, dynamic> json) {
     final statusStr = (json['strStatus'] as String?) ?? '';
@@ -53,7 +58,7 @@ class Match {
     // Bunu parse edip yerel saate çevirmek en güvenli yoldur.
     final timestamp = json['strTimestamp'] as String?;
     DateTime matchDate;
-    
+
     if (timestamp != null && timestamp.isNotEmpty) {
       try {
         // API'den gelen timestamp genellikle 'YYYY-MM-DD HH:MM:SS' formatında olabiliyor
@@ -79,7 +84,6 @@ class Match {
         matchDate = DateTime.now();
       }
     }
-
 
     return Match(
       id: json['idEvent'] as String? ?? '',

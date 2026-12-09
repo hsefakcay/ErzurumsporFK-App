@@ -11,9 +11,9 @@ abstract final class AppConstants {
 abstract final class AppAssets {
   static const String logoPath = 'assets/images/erzurumspor_logo.png';
   static const String splashBgPath = 'assets/images/splash_bg.jpg';
-  static const String wallpaper1 = 'assets/images/wallpaper1.png';
-  static const String wallpaper2 = 'assets/images/wallpaper2.png';
-  static const String wallpaper3 = 'assets/images/wallpaper3.png';
+  static const String wallpaper1 = 'assets/images/wallpapers/wallpaper1.png';
+  static const String wallpaper2 = 'assets/images/wallpapers/wallpaper2.png';
+  static const String wallpaper3 = 'assets/images/wallpapers/wallpaper3.png';
 
   /// Tüm duvar kağıtları listesi
   static const List<String> wallpapers = [wallpaper1, wallpaper2, wallpaper3];

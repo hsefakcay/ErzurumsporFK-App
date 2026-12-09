@@ -7,8 +7,13 @@ import '../../../../domain/models/standing.dart';
 /// Puan durumu tablosundaki her bir takım satırı.
 class StandingsRow extends StatelessWidget {
   final Standing standing;
+  final bool? isHighlighted;
 
-  const StandingsRow({super.key, required this.standing});
+  const StandingsRow({
+    super.key,
+    required this.standing,
+    this.isHighlighted,
+  });
 
   Color _getDescriptionColor() {
     final desc = standing.description?.toLowerCase() ?? '';
@@ -26,7 +31,7 @@ class StandingsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isErzurum = standing.isErzurumspor;
+    final isErzurum = isHighlighted ?? standing.isErzurumspor;
     final descColor = _getDescriptionColor();
 
     final textStyle = AppTextStyles.bodyMd.copyWith(
