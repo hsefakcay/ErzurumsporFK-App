@@ -45,7 +45,7 @@ Kural: Bir faz bitmeden sonrakine geçme. Her fazın sonunda `git commit` + `git
 
 ## Faz 0 — Hijyen (1 hafta)
 
-- [ ] Local değişiklikleri anlamlı commit'lere böl, GitHub'a push et
+- [x] Local değişiklikleri anlamlı commit'lere böl, GitHub'a push et
 - [x] `AppConstants`'taki lig/sezon sabitlerini kaldır veya `LeagueInfo`'dan türet
 - [x] "Resmi" ifadelerini değiştir: pubspec açıklaması, README, Hakkımızda → "Erzurumspor FK taraftar uygulaması (konsept)". README'ye "kulüple resmi bağı yoktur" notu
 - [x] `flutter analyze` temiz olsun; kullanılmayan paket/dosyaları temizle (`ShopPageMixin`, gerekirse `firebase_database`)
