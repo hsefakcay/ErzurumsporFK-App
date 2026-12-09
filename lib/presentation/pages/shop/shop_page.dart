@@ -37,8 +37,7 @@ class ShopPage extends StatelessWidget {
       builder: (context, constraints) {
         final crossAxisCount = constraints.maxWidth > 600 ? 3 : 2;
         final spacing = 12.0;
-        final cardWidth =
-            (constraints.maxWidth - spacing * (crossAxisCount - 1)) / crossAxisCount;
+        final cardWidth = (constraints.maxWidth - spacing * (crossAxisCount - 1)) / crossAxisCount;
 
         return Wrap(
           spacing: spacing,
