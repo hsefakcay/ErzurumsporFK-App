@@ -8,15 +8,23 @@ import 'fixture_list_item.dart';
 
 /// Fikstür sekmesi görünümü.
 /// Sıradaki maçı ve gelecek maçları listeler.
-class FixtureView extends StatelessWidget {
+class FixtureView extends StatefulWidget {
   final IMatchRepository matchRepository;
 
   const FixtureView({super.key, required this.matchRepository});
 
   @override
+  State<FixtureView> createState() => _FixtureViewState();
+}
+
+class _FixtureViewState extends State<FixtureView> {
+  // Future state'te tutulur; her rebuild'de API'ye tekrar istek atılmaz.
+  late final Future<List<Match>> _upcomingFuture = widget.matchRepository.getUpcomingMatches();
+
+  @override
   Widget build(BuildContext context) {
-    return FutureBuilder<List<dynamic>>(
-      future: Future.wait([matchRepository.getNextMatch(), matchRepository.getUpcomingMatches()]),
+    return FutureBuilder<List<Match>>(
+      future: _upcomingFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(
@@ -39,8 +47,9 @@ class FixtureView extends StatelessWidget {
           );
         }
 
-        final nextMatch = snapshot.data?[0] as Match?;
-        final upcoming = snapshot.data?[1] as List<Match>? ?? [];
+        final matches = snapshot.data ?? const <Match>[];
+        final nextMatch = matches.isNotEmpty ? matches.first : null;
+        final upcoming = matches;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,16 +72,7 @@ class FixtureView extends StatelessWidget {
               ),
             const SizedBox(height: 24),
             // Gelecek fikstür başlığı
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Flexible(child: Text('Gelecek Fikstür', style: AppTextStyles.headlineMd)),
-                TextButton(
-                  onPressed: () {},
-                  child: Text('Tümü', style: AppTextStyles.labelMd),
-                ),
-              ],
-            ),
+            Text('Gelecek Fikstür', style: AppTextStyles.headlineMd),
             const SizedBox(height: 12),
             if (upcoming.isEmpty)
               Text(
