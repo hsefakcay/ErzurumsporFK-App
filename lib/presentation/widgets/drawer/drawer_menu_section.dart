@@ -20,20 +20,16 @@ class DrawerMenuSection extends StatelessWidget {
   static final _items = [
     DrawerMenuItem(
       label: 'Duvar Kağıtları',
-      onTap: (context) => Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const WallpapersPage()),
-      ),
+      onTap: (context) =>
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const WallpapersPage())),
     ),
     const DrawerMenuItem(label: 'Yönetim Kurulu'),
     const DrawerMenuItem(label: 'Tesisler'),
     const DrawerMenuItem(label: 'Başarılar'),
     DrawerMenuItem(
       label: 'Hakkımızda',
-      onTap: (context) => Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const AboutPage())
-      ),
+      onTap: (context) =>
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AboutPage())),
     ),
   ];
 

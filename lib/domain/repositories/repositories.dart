@@ -17,6 +17,7 @@ abstract interface class IMatchRepository {
   Future<Match?> getNextMatch();
   Future<List<Match>> getUpcomingMatches();
   Future<List<Match>> getLastMatches();
+
   /// Erzurumspor'un mevcut lig ve sezon bilgisini döndürür.
   Future<LeagueInfo?> getLeagueInfo();
 }
@@ -39,4 +40,3 @@ abstract interface class IStandingsRepository {
   /// Verilmezse varsayılan değerler kullanılır.
   Future<List<Standing>> getStandings({String? leagueId, String? season});
 }
-
