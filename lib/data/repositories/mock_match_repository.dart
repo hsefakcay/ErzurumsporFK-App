@@ -1,4 +1,5 @@
 import '../../domain/models/match.dart';
+import '../../domain/models/league_info.dart';
 import '../../domain/repositories/repositories.dart';
 
 /// Mock veri kaynağı - IMatchRepository implementasyonu.
@@ -85,5 +86,14 @@ class MockMatchRepository implements IMatchRepository {
         status: MatchStatus.finished,
       ),
     ];
+  }
+
+  @override
+  Future<LeagueInfo?> getLeagueInfo() async {
+    return const LeagueInfo(
+      leagueId: '4676',
+      leagueName: 'Turkish 1. Lig',
+      season: '2025-2026',
+    );
   }
 }
