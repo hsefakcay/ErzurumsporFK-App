@@ -13,7 +13,7 @@ class ErzurumBottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF020617).withValues(alpha: 0.95),
+        color: AppColors.navy.withValues(alpha: 0.95),
         border: Border(top: BorderSide(color: AppColors.primaryContainer.withValues(alpha: 0.3))),
         boxShadow: [
           BoxShadow(

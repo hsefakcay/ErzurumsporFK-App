@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_constants.dart';
+import '../../../core/theme/app_colors.dart';
 
 /// Splash (açılış) sayfası.
 /// Logo ve kulüp adı animasyonlarını yönetir.
@@ -14,8 +15,7 @@ class SplashPage extends StatefulWidget {
   State<SplashPage> createState() => _SplashPageState();
 }
 
-class _SplashPageState extends State<SplashPage>
-    with TickerProviderStateMixin {
+class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
   late final AnimationController _bgController;
   late final AnimationController _logoController;
   late final AnimationController _textController;
@@ -37,13 +37,11 @@ class _SplashPageState extends State<SplashPage>
     super.initState();
 
     // Background animation - slow zoom and fade in
-    _bgController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2000),
-    );
-    _bgScaleAnimation = Tween<double>(begin: 1.2, end: 1.0).animate(
-      CurvedAnimation(parent: _bgController, curve: Curves.easeOutCubic),
-    );
+    _bgController = AnimationController(vsync: this, duration: const Duration(milliseconds: 2000));
+    _bgScaleAnimation = Tween<double>(
+      begin: 1.2,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _bgController, curve: Curves.easeOutCubic));
     _bgOpacityAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
         parent: _bgController,
@@ -56,9 +54,10 @@ class _SplashPageState extends State<SplashPage>
       vsync: this,
       duration: const Duration(milliseconds: 1200),
     );
-    _logoScaleAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _logoController, curve: Curves.elasticOut),
-    );
+    _logoScaleAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _logoController, curve: Curves.elasticOut));
     _logoOpacityAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
         parent: _logoController,
@@ -67,30 +66,31 @@ class _SplashPageState extends State<SplashPage>
     );
 
     // Text animation - slide up and fade in
-    _textController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 800),
-    );
-    _textSlideAnimation = Tween<double>(begin: 30.0, end: 0.0).animate(
-      CurvedAnimation(parent: _textController, curve: Curves.easeOutCubic),
-    );
-    _textOpacityAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _textController, curve: Curves.easeOut),
-    );
+    _textController = AnimationController(vsync: this, duration: const Duration(milliseconds: 800));
+    _textSlideAnimation = Tween<double>(
+      begin: 30.0,
+      end: 0.0,
+    ).animate(CurvedAnimation(parent: _textController, curve: Curves.easeOutCubic));
+    _textOpacityAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _textController, curve: Curves.easeOut));
 
     // Shimmer animation for the line
-    _shimmerAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _textController, curve: Curves.easeInOut),
-    );
+    _shimmerAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _textController, curve: Curves.easeInOut));
 
     // Fade out animation
     _fadeOutController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 600),
     );
-    _fadeOutAnimation = Tween<double>(begin: 1.0, end: 0.0).animate(
-      CurvedAnimation(parent: _fadeOutController, curve: Curves.easeInCubic),
-    );
+    _fadeOutAnimation = Tween<double>(
+      begin: 1.0,
+      end: 0.0,
+    ).animate(CurvedAnimation(parent: _fadeOutController, curve: Curves.easeInCubic));
 
     _startAnimationSequence();
   }
@@ -147,7 +147,7 @@ class _SplashPageState extends State<SplashPage>
         return Opacity(
           opacity: _fadeOutAnimation.value,
           child: Scaffold(
-            backgroundColor: const Color(0xFF020617),
+            backgroundColor: AppColors.navy,
             body: Stack(
               fit: StackFit.expand,
               children: [
@@ -156,10 +156,7 @@ class _SplashPageState extends State<SplashPage>
                   opacity: _bgOpacityAnimation.value,
                   child: Transform.scale(
                     scale: _bgScaleAnimation.value,
-                    child: Image.asset(
-                      AppAssets.splashBgPath,
-                      fit: BoxFit.cover,
-                    ),
+                    child: Image.asset(AppAssets.splashBgPath, fit: BoxFit.cover),
                   ),
                 ),
 
@@ -170,10 +167,10 @@ class _SplashPageState extends State<SplashPage>
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [
-                        const Color(0xFF020617).withValues(alpha: 0.3),
-                        const Color(0xFF020617).withValues(alpha: 0.5),
-                        const Color(0xFF020617).withValues(alpha: 0.85),
-                        const Color(0xFF020617).withValues(alpha: 0.95),
+                        AppColors.navy.withValues(alpha: 0.3),
+                        AppColors.navy.withValues(alpha: 0.5),
+                        AppColors.navy.withValues(alpha: 0.85),
+                        AppColors.navy.withValues(alpha: 0.95),
                       ],
                       stops: const [0.0, 0.4, 0.7, 1.0],
                     ),
@@ -205,24 +202,18 @@ class _SplashPageState extends State<SplashPage>
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(0xFF1E3A5F)
-                                      .withValues(alpha: 0.4),
+                                  color: AppColors.navyLight.withValues(alpha: 0.4),
                                   blurRadius: 40,
                                   spreadRadius: 10,
                                 ),
                                 BoxShadow(
-                                  color: Colors.white
-                                      .withValues(alpha: 0.1),
+                                  color: Colors.white.withValues(alpha: 0.1),
                                   blurRadius: 20,
                                   spreadRadius: 2,
                                 ),
                               ],
                             ),
-                            child: Image.asset(
-                              AppAssets.logoPath,
-                              width: 140,
-                              height: 140,
-                            ),
+                            child: Image.asset(AppAssets.logoPath, width: 140, height: 140),
                           ),
                         ),
                       ),
@@ -252,8 +243,7 @@ class _SplashPageState extends State<SplashPage>
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w300,
-                                  color: Colors.white
-                                      .withValues(alpha: 0.7),
+                                  color: Colors.white.withValues(alpha: 0.7),
                                   letterSpacing: 8,
                                 ),
                               ),
@@ -264,17 +254,15 @@ class _SplashPageState extends State<SplashPage>
                                 animation: _textController,
                                 builder: (context, child) {
                                   return Container(
-                                    width:
-                                        60 * _shimmerAnimation.value,
+                                    width: 60 * _shimmerAnimation.value,
                                     height: 2,
                                     decoration: BoxDecoration(
-                                      borderRadius:
-                                          BorderRadius.circular(1),
+                                      borderRadius: BorderRadius.circular(1),
                                       gradient: const LinearGradient(
                                         colors: [
-                                          Color(0xFF1E3A5F),
-                                          Color(0xFF3B82F6),
-                                          Color(0xFF1E3A5F),
+                                          AppColors.navyLight,
+                                          AppColors.clubBlue,
+                                          AppColors.navyLight,
                                         ],
                                       ),
                                     ),
@@ -298,8 +286,7 @@ class _SplashPageState extends State<SplashPage>
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w400,
-                              color:
-                                  Colors.white.withValues(alpha: 0.4),
+                              color: Colors.white.withValues(alpha: 0.4),
                               letterSpacing: 4,
                             ),
                           ),
