@@ -6,6 +6,16 @@ class LeagueInfo {
 
   const LeagueInfo({required this.leagueId, required this.leagueName, required this.season});
 
+  /// TheSportsDB etkinlik JSON'ından lig/sezon bilgisini çıkarır.
+  /// Alanlardan biri eksikse `null` döner.
+  static LeagueInfo? fromSportsDbJson(Map<String, dynamic> json) {
+    final leagueId = json['idLeague'] as String? ?? '';
+    final leagueName = json['strLeague'] as String? ?? '';
+    final season = json['strSeason'] as String? ?? '';
+    if (leagueId.isEmpty || leagueName.isEmpty || season.isEmpty) return null;
+    return LeagueInfo(leagueId: leagueId, leagueName: leagueName, season: season);
+  }
+
   /// Lig adını Türkçe formatta döndürür.
   /// TheSportsDB'den gelen "Turkish Super Lig" → "Trendyol Süper Lig" gibi.
   static String formatLeagueName(String leagueName) {

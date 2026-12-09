@@ -43,3 +43,24 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*service-account*.json
+*serviceAccount*.json
+*-adminsdk-*.json
+*.pem
+*.p12
+*.p8
+*.key
+*.jks
+*.keystore
+**/android/key.properties
+
+# Firebase CLI
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

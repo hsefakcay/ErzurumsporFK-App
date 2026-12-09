@@ -1,21 +1,27 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../domain/models/standing.dart';
+import 'standing_zone_style.dart';
 
 /// Puan durumu açıklama renkleri.
+/// Yalnızca tabloda gerçekten bulunan bölgeleri gösterir (lige göre değişir).
 class StandingsLegend extends StatelessWidget {
-  const StandingsLegend({super.key});
+  final List<Standing> standings;
+
+  const StandingsLegend({super.key, required this.standings});
 
   @override
   Widget build(BuildContext context) {
+    final zones = standings.map((s) => s.zone).where((z) => z != StandingZone.none).toSet().toList()
+      ..sort((a, b) => a.index.compareTo(b.index));
+    if (zones.isEmpty) return const SizedBox.shrink();
+
     final style = AppTextStyles.labelSm.copyWith(fontSize: 10);
     return Wrap(
       spacing: 16,
       runSpacing: 8,
       children: [
-        _LegendItem(color: const Color(0xFF22C55E), label: 'Direkt Çıkma', style: style),
-        _LegendItem(color: const Color(0xFF3B82F6), label: 'Terfi Playoff', style: style),
-        _LegendItem(color: const Color(0xFFF59E0B), label: 'Eleme Playoff', style: style),
-        _LegendItem(color: const Color(0xFFEF4444), label: 'Küme Düşme', style: style),
+        for (final zone in zones) _LegendItem(color: zone.color, label: zone.label, style: style),
       ],
     );
   }

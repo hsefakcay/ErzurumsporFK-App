@@ -137,10 +137,7 @@ class _StandingsTableState extends State<StandingsTable> {
                     final standing = entry.value;
                     return Column(
                       children: [
-                        StandingsRow(
-                          standing: standing,
-                          isHighlighted: index == erzurumsporIndex,
-                        ),
+                        StandingsRow(standing: standing, isHighlighted: index == erzurumsporIndex),
                         if (index < standings.length - 1)
                           Divider(
                             height: 1,
@@ -154,7 +151,7 @@ class _StandingsTableState extends State<StandingsTable> {
               ),
             ),
             const SizedBox(height: 16),
-            const StandingsLegend(),
+            StandingsLegend(standings: standings),
           ],
         );
       },

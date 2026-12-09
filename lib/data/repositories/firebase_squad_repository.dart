@@ -35,9 +35,7 @@ class FirebaseSquadRepository implements ISquadRepository {
 
       return players;
     } catch (e) {
-      if (kDebugMode) {
-        print('FirebaseSquadRepository Error: $e');
-      }
+      debugPrint('FirebaseSquadRepository hata: $e');
       return [];
     }
   }
@@ -56,9 +54,7 @@ class FirebaseSquadRepository implements ISquadRepository {
 
       return staffs;
     } catch (e) {
-      if (kDebugMode) {
-        print('FirebaseSquadRepository Error: $e');
-      }
+      debugPrint('FirebaseSquadRepository hata: $e');
       return [];
     }
   }
@@ -77,9 +73,7 @@ class FirebaseSquadRepository implements ISquadRepository {
 
       return staffs;
     } catch (e) {
-      if (kDebugMode) {
-        print('FirebaseSquadRepository Error: $e');
-      }
+      debugPrint('FirebaseSquadRepository hata: $e');
       return [];
     }
   }

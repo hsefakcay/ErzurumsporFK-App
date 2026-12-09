@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_colors.dart';
 
 /// Takım logosu widget'ı.
@@ -27,15 +28,15 @@ class TeamLogo extends StatelessWidget {
       padding: EdgeInsets.all(isErzurum ? size * 0.1 : 0),
       child: ClipOval(
         child: isErzurum && url == null
-            ? Image.asset('assets/images/erzurumspor_logo.png', fit: BoxFit.contain)
+            ? Image.asset(AppAssets.logoPath, fit: BoxFit.contain)
             : url != null
-                ? CachedNetworkImage(
-                    imageUrl: url!,
-                    fit: BoxFit.contain,
-                    placeholder: (_, __) => const SizedBox(),
-                    errorWidget: (_, __, ___) => FallbackIcon(size: size),
-                  )
-                : FallbackIcon(size: size),
+            ? CachedNetworkImage(
+                imageUrl: url!,
+                fit: BoxFit.contain,
+                placeholder: (_, __) => const SizedBox(),
+                errorWidget: (_, __, ___) => FallbackIcon(size: size),
+              )
+            : FallbackIcon(size: size),
       ),
     );
   }

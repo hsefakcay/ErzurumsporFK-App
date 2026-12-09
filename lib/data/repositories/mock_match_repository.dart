@@ -90,10 +90,6 @@ class MockMatchRepository implements IMatchRepository {
 
   @override
   Future<LeagueInfo?> getLeagueInfo() async {
-    return const LeagueInfo(
-      leagueId: '4676',
-      leagueName: 'Turkish 1. Lig',
-      season: '2025-2026',
-    );
+    return const LeagueInfo(leagueId: '4676', leagueName: 'Turkish 1. Lig', season: '2025-2026');
   }
 }
