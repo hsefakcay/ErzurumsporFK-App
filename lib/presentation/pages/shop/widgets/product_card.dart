@@ -1,15 +1,24 @@
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../domain/models/product.dart';
 
-/// Mağaza ürün kartı.
-/// Grid içinde her bir ürünü gösterir.
+/// Product showcase card widget.
+/// Displays product image and name without price information.
+/// "Buy Now" button redirects to the external store website.
 class ProductCard extends StatelessWidget {
   final Product product;
 
   const ProductCard({super.key, required this.product});
+
+  Future<void> _launchStore() async {
+    final uri = Uri.parse(AppUrls.store);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,94 +33,37 @@ class ProductCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Gold thread üst
+          // Gold accent line at top
           Container(
             height: 1,
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [
-                Colors.transparent,
-                AppColors.primary.withValues(alpha: 0.5),
-                Colors.transparent,
-              ]),
+              gradient: LinearGradient(
+                colors: [Colors.transparent, AppColors.primary, Colors.transparent],
+              ),
             ),
           ),
-          // Ürün görseli
-          AspectRatio(
-            aspectRatio: 1,
-            child: Stack(
-              children: [
-                Container(
-                  color: AppColors.surfaceContainer,
-                  padding: const EdgeInsets.all(12),
-                  child: Center(
-                    child: CachedNetworkImage(
-                      imageUrl: product.imageUrl,
-                      fit: BoxFit.contain,
-                      placeholder: (_, __) => const SizedBox(),
-                      errorWidget: (_, __, ___) =>
-                          const Icon(Icons.image, color: AppColors.outline),
-                    ),
-                  ),
-                ),
-                if (product.isNew)
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(4),
-                        border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
-                      ),
-                      child: Text(
-                        'YENİ',
-                        style: AppTextStyles.labelMd.copyWith(
-                          fontSize: 9,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          // Ürün bilgileri
+          // Product image — fills card width
+          AspectRatio(aspectRatio: 0.75, child: _buildProductImage()),
+          // Product info section
           Padding(
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
                   product.name,
-                  style: AppTextStyles.bodyMd.copyWith(fontSize: 13),
+                  style: AppTextStyles.bodySm.copyWith(fontWeight: FontWeight.bold),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  product.category,
-                  style: AppTextStyles.labelMd.copyWith(
-                    color: AppColors.onSurfaceVariant,
-                    fontSize: 11,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  product.formattedPrice,
-                  style: AppTextStyles.headlineMd.copyWith(
-                    color: AppColors.primary,
-                    fontSize: 18,
-                  ),
-                ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton.icon(
-                    onPressed: () {},
-                    icon: const Icon(Icons.add_shopping_cart, size: 14),
-                    label: const Text('SEPETE EKLE', style: TextStyle(fontSize: 10)),
+                    onPressed: _launchStore,
+                    icon: const Icon(Icons.shopping_bag_outlined, size: 14),
+                    label: Text('HEMEN AL', style: AppTextStyles.labelMd),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.primary,
                       side: const BorderSide(color: AppColors.primary),
@@ -128,5 +80,20 @@ class ProductCard extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// Builds the product image widget.
+  /// Uses local asset if available, otherwise falls back to a placeholder icon.
+  Widget _buildProductImage() {
+    if (product.isLocalAsset) {
+      return Image.asset(
+        product.localAssetPath!,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        errorBuilder: (_, __, ___) => const Icon(Icons.image, color: AppColors.outline),
+      );
+    }
+    // Fallback: placeholder for future network image support
+    return const Icon(Icons.image, color: AppColors.outline);
   }
 }
