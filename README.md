@@ -5,7 +5,7 @@
 
 # Erzurumspor FK
 
-**Official Mobile Application**
+**Fan-made Concept App · Taraftar uygulaması (konsept)**
 
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
@@ -17,9 +17,14 @@
 
 ---
 
+> [!IMPORTANT]
+> This is an **unofficial, fan-made concept app**. It has **no official affiliation** with Erzurumspor FK.
+> Club name, logo and related marks belong to their respective owners.
+> Bu uygulama bir taraftar tarafından geliştirilmiş **konsept** bir uygulamadır; **kulüple resmi bir bağı yoktur.**
+
 ## 📱 About
 
-**Erzurumspor FK** is the official mobile application of Erzurumspor FK, built with Flutter for a premium fan experience. The app keeps supporters connected with their club — from live fixture results to exclusive wallpapers — all wrapped in a sleek dark-mode design inspired by the club's iconic gold and navy colors.
+**Erzurumspor FK Fan App** is a concept mobile application for Erzurumspor FK supporters, built with Flutter for a premium fan experience. The app keeps supporters connected with their club — from live fixture results to exclusive wallpapers — all wrapped in a sleek dark-mode design inspired by the club's iconic gold and navy colors.
 
 > *"Stay close to the club you love — wherever you are."*
 
@@ -32,9 +37,9 @@
 | 🏠 **Home Feed** | Latest news, upcoming match card, and featured banners |
 | 📅 **Fixtures & Standings** | Full match schedule and live league table |
 | 👥 **Squad** | Player profiles, head coach card, and support staff list |
-| 🛍️ **Club Shop** | Browse and explore official club merchandise |
+| 🛍️ **Club Shop** | Product showcase linking to the club store |
 | 🖼️ **Wallpapers** | Download exclusive HD club wallpapers to your device |
-| 📲 **Social & Contact** | Quick links to club's official social media channels |
+| 📲 **Social & Contact** | Quick links to the club's social media channels |
 
 ---
 
@@ -98,7 +103,6 @@ lib/
 |---|---|
 | `firebase_core` | Firebase initialization |
 | `cloud_firestore` | News & squad data |
-| `firebase_database` | Real-time match data |
 | `firebase_storage` | Media assets |
 
 ### UI & UX
@@ -127,12 +131,13 @@ Match fixtures and league standings are fetched in real-time from **[TheSportsDB
 |---|---|---|
 | Upcoming Matches | `eventsnext.php?id=134272` | Next scheduled matches for Erzurumspor FK |
 | Past Results | `eventslast.php?id=134272` | Most recent match results |
-| League Standings | `lookuptable.php?l=4676` | Trendyol 1. Lig full standings table |
+| League Info | derived from `eventsnext.php` / `eventslast.php` | League & season resolved dynamically (`LeagueInfo`) |
+| League Standings | `lookuptable.php?l={leagueId}&s={season}` | Standings for the team's current league |
 
 ```
 Base URL: https://www.thesportsdb.com/api/v1/json/123
 Team ID:  134272  (Erzurumspor FK)
-League ID: 4676   (Trendyol 1. Lig)
+League:   resolved at runtime (fallback: 4339 — Süper Lig)
 ```
 
 > 📰 **News & Squad data** are managed via **Cloud Firestore** for real-time updates without requiring an app release.
@@ -158,7 +163,7 @@ The app features a custom **Prestige Dark Theme** built on Material Design 3 tok
 
 - [Flutter SDK](https://flutter.dev/docs/get-started/install) `>=3.x`
 - [Firebase CLI](https://firebase.google.com/docs/cli) configured
-- A Firebase project with Firestore, Realtime Database & Storage enabled
+- A Firebase project with Firestore & Storage enabled
 
 ### Installation
 
@@ -177,17 +182,33 @@ flutter pub get
 # 4. Run the app
 flutter run
 ```
+
+### Firebase security rules
+
+`firestore.rules` and `storage.rules` allow public reads and restrict writes to users with the `admin` custom claim.
+
+```bash
+firebase deploy --only firestore:rules,storage
+```
+
+### Quality checks
+
+```bash
+flutter analyze
+flutter test
+```
 ---
 
 ## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome!
 
-1. Fork the repository
-2. Create your feature branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m 'feat: add amazing feature'`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
+1. Branch off `main` using a prefix: `feature/…`, `fix/…`, `chore/…`, `docs/…`, `refactor/…`, `test/…`
+2. Use [Conventional Commits](https://www.conventionalcommits.org/): `feat: add news detail page`, `fix: …`
+3. Make sure `flutter analyze` and `flutter test` pass
+4. Open a Pull Request into `main`
+
+See [ROADMAP.md](ROADMAP.md) for planned work.
 
 ---
 
@@ -205,7 +226,7 @@ Contributions, issues, and feature requests are welcome!
 
 <div align="center">
 
-Made with ❤️ for **Erzurumspor FK** fans
+Made with ❤️ by a fan, for **Erzurumspor FK** fans — not an official club product
 
 ⭐ Star this repo if you like the project!
 
