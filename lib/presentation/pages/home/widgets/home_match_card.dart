@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/utils/date_formatter.dart';
 import '../../../../domain/models/match.dart';
 import '../../../widgets/common_widgets.dart';
 import '../../../widgets/team_logo.dart';
 
-/// Ana sayfadaki sıradaki maç kartı.
-/// Geri sayım, takım logoları ve maç bilgilerini gösterir.
-class NextMatchCard extends StatelessWidget {
+/// Ana sayfadaki maç kartı.
+/// Oynanmamış maçta geri sayım ve "VS", canlı veya biten maçta skor ve durum etiketi gösterir.
+class HomeMatchCard extends StatelessWidget {
   final Match match;
 
-  const NextMatchCard({super.key, required this.match});
+  const HomeMatchCard({super.key, required this.match});
+
+  bool get _hasScore =>
+      match.status != MatchStatus.upcoming && match.homeScore != null && match.awayScore != null;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +54,12 @@ class NextMatchCard extends StatelessWidget {
           // Tarih
           FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(_formatFullDate(match.matchDate), style: AppTextStyles.headlineMd),
+            child: Text(
+              match.isTimeConfirmed
+                  ? DateFormatter.dayWithTime(match.matchDate)
+                  : '${DateFormatter.dayWithWeekday(match.matchDate)} • Saat açıklanmadı',
+              style: AppTextStyles.headlineMd,
+            ),
           ),
           const SizedBox(height: 16),
           // Takımlar
@@ -83,10 +93,10 @@ class NextMatchCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Text(
-                    'VS',
+                    _hasScore ? '${match.homeScore} - ${match.awayScore}' : 'VS',
                     style: AppTextStyles.headlineLg.copyWith(
-                      color: AppColors.primaryContainer,
-                      fontSize: 24,
+                      color: _hasScore ? AppColors.onSurface : AppColors.primaryContainer,
+                      fontSize: _hasScore ? 32 : 24,
                     ),
                   ),
                 ),
@@ -111,42 +121,58 @@ class NextMatchCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          // Geri sayım
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _CountdownDigit(value: days, label: 'GÜN'),
-                const _CountdownSeparator(),
-                _CountdownDigit(value: hours, label: 'SAAT'),
-                const _CountdownSeparator(),
-                _CountdownDigit(value: mins, label: 'DAK'),
-              ],
+          // Oynanmamış maçta geri sayım, diğer durumlarda durum etiketi
+          if (match.status != MatchStatus.upcoming)
+            _StatusBadge(status: match.status)
+          else
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  _CountdownDigit(value: days, label: 'GÜN'),
+                  const _CountdownSeparator(),
+                  _CountdownDigit(value: hours, label: 'SAAT'),
+                  const _CountdownSeparator(),
+                  _CountdownDigit(value: mins, label: 'DAK'),
+                ],
+              ),
             ),
-          ),
         ],
       ),
     );
   }
+}
 
-  String _formatFullDate(DateTime d) {
-    const months = [
-      'Ocak',
-      'Şubat',
-      'Mart',
-      'Nisan',
-      'Mayıs',
-      'Haziran',
-      'Temmuz',
-      'Ağustos',
-      'Eylül',
-      'Ekim',
-      'Kasım',
-      'Aralık',
-    ];
-    const days = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
-    return '${d.day} ${months[d.month - 1]} ${days[d.weekday - 1]}, ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+/// Canlı / bitti durum etiketi.
+class _StatusBadge extends StatelessWidget {
+  final MatchStatus status;
+
+  const _StatusBadge({required this.status});
+
+  @override
+  Widget build(BuildContext context) {
+    final isLive = status == MatchStatus.live;
+    final color = isLive ? AppColors.negative : AppColors.primary;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(AppRadius.xxl),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(isLive ? Icons.circle : Icons.flag_outlined, size: 12, color: color),
+          const SizedBox(width: AppSpacing.sm),
+          Text(
+            isLive ? 'CANLI' : 'MAÇ SONU',
+            style: AppTextStyles.labelMd.copyWith(color: color, letterSpacing: 2),
+          ),
+        ],
+      ),
+    );
   }
 }
 

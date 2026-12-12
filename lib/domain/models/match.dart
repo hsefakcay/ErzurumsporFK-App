@@ -17,6 +17,10 @@ class Match {
   final int? awayScore;
   final MatchStatus status;
 
+  /// Maç saati kesinleşmiş mi? TheSportsDB, saati açıklanmamış haftaları
+  /// varsayılan bir saatle (ör. tüm maçlar 12:00 UTC) ve boş `strTimeLocal` ile döndürüyor.
+  final bool isTimeConfirmed;
+
   const Match({
     required this.id,
     required this.homeTeam,
@@ -32,6 +36,7 @@ class Match {
     this.homeScore,
     this.awayScore,
     this.status = MatchStatus.upcoming,
+    this.isTimeConfirmed = true,
   });
 
   bool get isHome => homeTeam.toLowerCase().contains('erzurum');
@@ -41,15 +46,7 @@ class Match {
 
   /// TheSportsDB API JSON'ından model oluşturur.
   factory Match.fromSportsDbJson(Map<String, dynamic> json) {
-    final statusStr = (json['strStatus'] as String?) ?? '';
-    MatchStatus status;
-    if (statusStr.contains('Finished')) {
-      status = MatchStatus.finished;
-    } else if (statusStr.contains('Progress') || statusStr.contains('Live')) {
-      status = MatchStatus.live;
-    } else {
-      status = MatchStatus.upcoming;
-    }
+    final status = parseStatus(json['strStatus'] as String?);
 
     final homeTeam = json['strHomeTeam'] as String? ?? '';
     final awayTeam = json['strAwayTeam'] as String? ?? '';
@@ -102,8 +99,30 @@ class Match {
       homeScore: int.tryParse(json['intHomeScore']?.toString() ?? ''),
       awayScore: int.tryParse(json['intAwayScore']?.toString() ?? ''),
       status: status,
+      isTimeConfirmed:
+          status != MatchStatus.upcoming ||
+          ((json['strTimeLocal'] as String?)?.isNotEmpty ?? false),
     );
   }
+
+  // TheSportsDB durum kodları (ör. "FT", "2H"); eski kayıtlarda uzun metin de gelebiliyor.
+  static const Set<String> _finishedCodes = {'FT', 'AET', 'PEN', 'AP', 'AWD', 'WO'};
+  static const Set<String> _liveCodes = {'1H', 'HT', '2H', 'ET', 'BT', 'P', 'INT', 'LIVE'};
+
+  /// API'nin `strStatus` değerini [MatchStatus]'a çevirir.
+  /// Bilinmeyen değerler (NS, TBD, PST, boş) oynanmamış kabul edilir.
+  static MatchStatus parseStatus(String? raw) {
+    final code = (raw ?? '').trim().toUpperCase();
+    if (_finishedCodes.contains(code) || code.contains('FINISHED')) return MatchStatus.finished;
+    if (_liveCodes.contains(code) || code.contains('PROGRESS')) return MatchStatus.live;
+    return MatchStatus.upcoming;
+  }
+
+  /// Maç, verilen anla aynı takvim gününde mi (yerel saat)?
+  bool isOnSameDayAs(DateTime moment) =>
+      matchDate.year == moment.year &&
+      matchDate.month == moment.month &&
+      matchDate.day == moment.day;
 
   /// Takım adından kısa kod oluşturur (ilk 3 harf).
   static String _makeShort(String name) {

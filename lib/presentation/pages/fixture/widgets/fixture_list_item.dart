@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/utils/date_formatter.dart';
 import '../../../../domain/models/match.dart';
 import '../../../widgets/common_widgets.dart';
 import '../../../widgets/team_logo.dart';
@@ -34,7 +35,8 @@ class FixtureListItem extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '${match.matchDate.hour.toString().padLeft(2, '0')}:${match.matchDate.minute.toString().padLeft(2, '0')}',
+                  // Saat açıklanmadıysa API'nin varsayılan saati yerine "--:--" gösterilir.
+                  match.isTimeConfirmed ? DateFormatter.time(match.matchDate) : '--:--',
                   style: AppTextStyles.bodyMd.copyWith(
                     color: AppColors.onSurface.withValues(alpha: 0.7),
                     fontSize: 13,
@@ -93,7 +95,8 @@ class FixtureListItem extends StatelessWidget {
               ),
             ),
           ),
-          const Icon(Icons.chevron_right, color: AppColors.onSurfaceVariant, size: 20),
+          // Soldaki tarih sütunuyla simetrik boşluk; takımlar ortada kalır.
+          const SizedBox(width: 50),
         ],
       ),
     );
