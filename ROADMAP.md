@@ -70,7 +70,7 @@ Görüşmede yöneticinin elinde telefonla gezineceği akışlar kusursuz olmal�
 Kulübün "web sitemiz zaten var" itirazına cevap verecek kısım.
 
 - [ ] **Push bildirimleri (FCM):** konu (topic) bazlı — `mac` (maç başladı/bitti/gol), `haber`, `transfer`, `bilet`. Kullanıcı ayarlardan seçebilsin. Demo için bildirimler Firebase Console'dan manuel gönderilebilir (ek maliyet yok)
-- [ ] **Yönetim paneli (MVP):** Flutter Web, aynı repo (ayrı giriş noktası, ör. `lib/admin/main_admin.dart`). Firebase Auth ile giriş, haber ekle/düzenle/sil, öne çıkan haber seç, kadro güncelle, görsel yükle (Storage). Panel = kulübün kendi içeriğini yönetebilmesi → bağımlılık yok
+- [ ] **Yönetim paneli (MVP):** Flutter Web, aynı repo (ayrı giriş noktası, ör. `lib/admin/main_admin.dart`). Firebase Auth ile giriş, haber ekle/düzenle/sil, öne çıkan haber seç, kadro güncelle, görsel yükle (Storage). Panel = kulübün kendi içeriğini yönetebilmesi → bağımlılık yok. Web platformu repodan kaldırıldı; panele başlarken `flutter create --platforms=web .` ve `flutterfire configure` ile geri eklenmeli
 - [ ] **Maç günü kartı:** ana sayfada maç gününe geri sayım, bilet butonu, stat bilgisi
 - [x] (Opsiyonel) Mağaza: mock ürünler yerine erzurumsporfkstore.org'a derin linkli öne çıkan ürünler (2026-27 formaları)
 
