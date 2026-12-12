@@ -3,10 +3,11 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../domain/models/news_article.dart';
 import '../../../domain/models/match.dart';
+import '../../../domain/models/match_spotlight.dart';
 import '../../../domain/repositories/repositories.dart';
 import '../news_detail/news_detail_page.dart';
 import 'widgets/featured_banner.dart';
-import 'widgets/next_match_card.dart';
+import 'widgets/home_match_card.dart';
 import 'widgets/news_card.dart';
 import 'widgets/section_header.dart';
 
@@ -33,7 +34,16 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     _featuredFuture = widget.newsRepository.getFeaturedNews();
     _newsFuture = widget.newsRepository.getLatestNews();
-    _matchFuture = widget.matchRepository.getNextMatch();
+    _matchFuture = _loadSpotlightMatch();
+  }
+
+  /// Bugün biten maç varsa onu, yoksa sıradaki maçı getirir.
+  Future<Match?> _loadSpotlightMatch() async {
+    final results = await Future.wait([
+      widget.matchRepository.getLastMatches(),
+      widget.matchRepository.getUpcomingMatches(),
+    ]);
+    return MatchSpotlight.select(finished: results[0], upcoming: results[1], now: DateTime.now());
   }
 
   /// Haber detayına geçer. [heroTag] kaynak widget'taki görselle eşleşmelidir.
@@ -88,7 +98,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  /// Sıradaki maç bölümü.
+  /// Maç bölümü: bugün biten maçın sonucu, canlı maç veya sıradaki maç.
   Widget _buildNextMatchSection() {
     return FutureBuilder<Match?>(
       future: _matchFuture,
@@ -101,15 +111,21 @@ class _HomePageState extends State<HomePage> {
             ),
           );
         }
-        final nextMatch = snapshot.data;
-        if (nextMatch == null) return const SizedBox.shrink();
+        final match = snapshot.data;
+        if (match == null) return const SizedBox.shrink();
+
+        final (icon, title) = switch (match.status) {
+          MatchStatus.finished => (Icons.scoreboard_outlined, 'Maç Sonucu'),
+          MatchStatus.live => (Icons.sensors, 'Canlı Maç'),
+          MatchStatus.upcoming => (Icons.sports_soccer, 'Sıradaki Maç'),
+        };
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionHeader(icon: Icons.sports_soccer, title: 'Sıradaki Maç'),
+            SectionHeader(icon: icon, title: title),
             const SizedBox(height: 16),
-            NextMatchCard(match: nextMatch),
+            HomeMatchCard(match: match),
             const SizedBox(height: 32),
           ],
         );
