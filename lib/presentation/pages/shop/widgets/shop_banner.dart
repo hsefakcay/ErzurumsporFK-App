@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../domain/models/product.dart';
 import '../../../widgets/common_widgets.dart';
 import '../../../utils/external_link.dart';
+import 'product_image.dart';
 
 /// Auto-rotating product banner carousel for the shop page.
 /// Cycles through all products automatically every 4 seconds.
@@ -97,9 +97,10 @@ class _ShopBannerState extends State<ShopBanner> {
                   setState(() => _currentPage = index);
                   _resetAutoScroll();
                 },
-                itemBuilder: (context, index) {
-                  return _buildBannerSlide(widget.products[index]);
-                },
+                itemBuilder: (context, index) => ProductImage(
+                  product: widget.products[index],
+                  padding: const EdgeInsets.fromLTRB(24, 24, 24, 80),
+                ),
               ),
               // Gold accent line at top
               Positioned(
@@ -124,7 +125,8 @@ class _ShopBannerState extends State<ShopBanner> {
                   child: GoldButton(
                     label: 'Hemen Al',
                     icon: Icons.shopping_bag,
-                    onPressed: () => ExternalLink.open(context, AppUrls.store),
+                    onPressed: () =>
+                        ExternalLink.open(context, widget.products[_currentPage].productUrl),
                   ),
                 ),
               ),
@@ -136,19 +138,6 @@ class _ShopBannerState extends State<ShopBanner> {
         _buildPageIndicator(),
       ],
     );
-  }
-
-  /// Builds a single banner slide for the given product.
-  Widget _buildBannerSlide(Product product) {
-    if (product.isLocalAsset) {
-      return Image.asset(
-        product.localAssetPath!,
-        fit: BoxFit.cover,
-        alignment: Alignment.topCenter,
-        errorBuilder: (_, __, ___) => Container(color: AppColors.surfaceContainer),
-      );
-    }
-    return Container(color: AppColors.surfaceContainer);
   }
 
   /// Builds the dot-style page indicator below the banner.
