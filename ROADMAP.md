@@ -28,7 +28,7 @@ Kural: Bir faz bitmeden sonrakine geçme. Her fazın sonunda `git commit` + `git
 **Eksikler / sorunlar**
 - [x] Local değişiklikler GitHub'a gönderilmemiş (GitHub'daki sürüm hâlâ mock maç verisi kullanıyor)
 - [ ] Haber detay sayfası yok — haber kartları tıklanmıyor, "Detayları Gör" ve "Tümünü Gör" butonları boş
-- [ ] Drawer'da "Yönetim Kurulu", "Tesisler", "Başarılar" sayfaları yok
+- [x] Drawer'da "Yönetim Kurulu", "Tesisler" sayfaları eklendi (kulüp sitesinden canlı). "Başarılar" kulüp sitesinde kaynak olmadığı için menüden kaldırıldı
 - [x] `AppConstants` eski: `Trendyol 1. Lig`, `2023/2024`
 - [x] `pubspec.yaml` açıklaması ve README "resmi uygulama" diyor — kulüp onayı olmadan **konsept/taraftar uygulaması** olarak etiketlenmeli
 - [ ] Bilet bölümü yok (kulüp sitesinde Passo / Passolig yönlendirmeleri var)
@@ -61,7 +61,7 @@ Görüşmede yöneticinin elinde telefonla gezineceği akışlar kusursuz olmal�
 - [ ] **Maç detay sayfası:** skor, tarih/saat, stat, (API veriyorsa) goller/kartlar
 - [ ] **Bilet:** kombine → passo.com.tr, maç bileti / SSS → passolig.com.tr (kulüp sitesindeki linklerle aynı)
 - [ ] **Güncel Süper Lig kadrosu:** import script'lerini güncelle, görselleri Firebase Storage'a taşı (kulüp sitesine hotlink yapma)
-- [ ] Drawer'daki boş sayfalar: Yönetim Kurulu, Tesisler (Yüksek İrtifa Kamp Merkezi dahil), Başarılar — kulüp sitesindeki Kurumsal/Tesisler içeriğinden
+- [x] Drawer'daki boş sayfalar: Yönetim Kurulu, Tesisler (Yüksek İrtifa Kamp Merkezi dahil) — kulüp sitesindeki Kurumsal/Tesisler içeriğinden. Başarılar için kaynak yok, sonraya kaldı
 - [ ] Yükleniyor / hata / boş durumları için ortak widget'lar; tüm listelerde pull-to-refresh
 - [ ] Açılış performansı: splash süresi, görsel önbellek
 

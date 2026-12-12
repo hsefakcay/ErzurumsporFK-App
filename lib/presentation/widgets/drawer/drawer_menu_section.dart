@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
-import '../../pages/wallpapers/wallpapers_page.dart';
+import '../../../domain/repositories/repositories.dart';
 import '../../pages/about/about_page.dart';
+import '../../pages/board/board_page.dart';
+import '../../pages/facilities/facilities_page.dart';
+import '../../pages/wallpapers/wallpapers_page.dart';
 
 /// Menü öğesi veri modeli.
 class DrawerMenuItem {
@@ -15,22 +18,27 @@ class DrawerMenuItem {
 
 /// Drawer menü bölümü – Navigasyon linkleri listesi.
 class DrawerMenuSection extends StatelessWidget {
-  const DrawerMenuSection({super.key});
+  final IClubRepository clubRepository;
 
-  static final _items = [
+  const DrawerMenuSection({super.key, required this.clubRepository});
+
+  static void _open(BuildContext context, Widget page) =>
+      Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+
+  List<DrawerMenuItem> get _items => [
     DrawerMenuItem(
       label: 'Duvar Kağıtları',
-      onTap: (context) =>
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const WallpapersPage())),
+      onTap: (context) => _open(context, const WallpapersPage()),
     ),
-    const DrawerMenuItem(label: 'Yönetim Kurulu'),
-    const DrawerMenuItem(label: 'Tesisler'),
-    const DrawerMenuItem(label: 'Başarılar'),
     DrawerMenuItem(
-      label: 'Hakkımızda',
-      onTap: (context) =>
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const AboutPage())),
+      label: 'Yönetim Kurulu',
+      onTap: (context) => _open(context, BoardPage(clubRepository: clubRepository)),
     ),
+    DrawerMenuItem(
+      label: 'Tesisler',
+      onTap: (context) => _open(context, FacilitiesPage(clubRepository: clubRepository)),
+    ),
+    DrawerMenuItem(label: 'Hakkımızda', onTap: (context) => _open(context, const AboutPage())),
   ];
 
   @override

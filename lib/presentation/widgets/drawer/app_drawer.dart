@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../domain/repositories/repositories.dart';
 import 'drawer_contact_section.dart';
 import 'drawer_header.dart';
 import 'drawer_menu_section.dart';
@@ -10,7 +11,9 @@ import 'drawer_utils.dart';
 /// Erzurumspor FK yan menü (drawer) widget'ı.
 /// Menü, sosyal medya ve iletişim bölümlerini bir araya getirir.
 class AppDrawer extends StatelessWidget {
-  const AppDrawer({super.key});
+  final IClubRepository clubRepository;
+
+  const AppDrawer({super.key, required this.clubRepository});
 
   @override
   Widget build(BuildContext context) {
@@ -23,36 +26,36 @@ class AppDrawer extends StatelessWidget {
             left: BorderSide(color: AppColors.primaryContainer.withValues(alpha: 0.25)),
           ),
         ),
-        child: const SafeArea(
+        child: SafeArea(
           child: Column(
             children: [
-              AppDrawerHeader(),
+              const AppDrawerHeader(),
               Expanded(
                 child: SingleChildScrollView(
-                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // ── Menü ──
-                      DrawerSectionTitle('MENÜ'),
-                      DrawerMenuSection(),
-                      SizedBox(height: 24),
-                      DrawerDivider(),
-                      SizedBox(height: 24),
+                      const DrawerSectionTitle('MENÜ'),
+                      DrawerMenuSection(clubRepository: clubRepository),
+                      const SizedBox(height: 24),
+                      const DrawerDivider(),
+                      const SizedBox(height: 24),
 
                       // ── Sosyal Medya ──
-                      DrawerSectionTitle('SOSYAL MEDYA'),
-                      SizedBox(height: 8),
-                      DrawerSocialSection(),
-                      SizedBox(height: 24),
-                      DrawerDivider(),
-                      SizedBox(height: 24),
+                      const DrawerSectionTitle('SOSYAL MEDYA'),
+                      const SizedBox(height: 8),
+                      const DrawerSocialSection(),
+                      const SizedBox(height: 24),
+                      const DrawerDivider(),
+                      const SizedBox(height: 24),
 
                       // ── İletişim ──
-                      DrawerSectionTitle('İLETİŞİM'),
-                      SizedBox(height: 12),
-                      DrawerContactSection(),
-                      SizedBox(height: 32),
+                      const DrawerSectionTitle('İLETİŞİM'),
+                      const SizedBox(height: 12),
+                      const DrawerContactSection(),
+                      const SizedBox(height: 32),
                     ],
                   ),
                 ),
