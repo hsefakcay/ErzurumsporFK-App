@@ -1,3 +1,5 @@
+import '../models/board_member.dart';
+import '../models/facility.dart';
 import '../models/news_article.dart';
 import '../models/match.dart';
 import '../models/player.dart';
@@ -39,4 +41,10 @@ abstract interface class IStandingsRepository {
   /// [leagueId] ve [season] verilirse dinamik olarak o lig/sezon için çeker.
   /// Verilmezse varsayılan değerler kullanılır.
   Future<List<Standing>> getStandings({String? leagueId, String? season});
+}
+
+/// Kulübün kurumsal bilgileri: yönetim kurulu ve tesisler.
+abstract interface class IClubRepository {
+  Future<List<BoardMember>> getBoardMembers();
+  Future<List<Facility>> getFacilities();
 }

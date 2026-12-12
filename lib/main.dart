@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'core/constants/app_constants.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
+import 'data/repositories/wordpress_club_repository.dart';
 import 'data/repositories/wordpress_news_repository.dart';
 import 'data/repositories/firebase_squad_repository.dart';
 import 'data/repositories/match_repository.dart';
@@ -35,6 +36,7 @@ Future<void> main() async {
       squadRepository: FirebaseSquadRepository(),
       shopRepository: MockShopRepository(),
       standingsRepository: StandingsRepository(),
+      clubRepository: WordPressClubRepository(),
     ),
   );
 }
@@ -45,6 +47,7 @@ class ErzurumsporfkApp extends StatelessWidget {
   final ISquadRepository squadRepository;
   final IShopRepository shopRepository;
   final IStandingsRepository standingsRepository;
+  final IClubRepository clubRepository;
 
   const ErzurumsporfkApp({
     super.key,
@@ -53,6 +56,7 @@ class ErzurumsporfkApp extends StatelessWidget {
     required this.squadRepository,
     required this.shopRepository,
     required this.standingsRepository,
+    required this.clubRepository,
   });
 
   @override
@@ -68,6 +72,7 @@ class ErzurumsporfkApp extends StatelessWidget {
           squadRepository: squadRepository,
           shopRepository: shopRepository,
           standingsRepository: standingsRepository,
+          clubRepository: clubRepository,
         ),
       ),
     );

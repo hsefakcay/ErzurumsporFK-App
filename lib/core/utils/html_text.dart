@@ -56,4 +56,35 @@ abstract final class HtmlText {
         .where((line) => line.isNotEmpty)
         .join('\n');
   }
+
+  static final RegExp _img = RegExp(r'<img\b[^>]*>', caseSensitive: false);
+  static final RegExp _srcset = RegExp(r'srcset="([^"]+)"');
+  static final RegExp _src = RegExp(r'\ssrc="([^"]+)"');
+
+  /// HTML'deki görsellerin adreslerini sırayla döndürür.
+  /// `srcset` varsa en geniş HTTPS sürüm seçilir; `data:` ve HTTP adresleri atlanır.
+  static List<String> imageUrls(String html) {
+    final urls = <String>[];
+    for (final tag in _img.allMatches(html).map((m) => m.group(0)!)) {
+      final url =
+          _largestFromSrcset(_srcset.firstMatch(tag)?.group(1)) ?? _src.firstMatch(tag)?.group(1);
+      if (url != null && url.startsWith('https://') && !urls.contains(url)) urls.add(url);
+    }
+    return urls;
+  }
+
+  static String? _largestFromSrcset(String? srcset) {
+    if (srcset == null) return null;
+    String? best;
+    var bestWidth = 0;
+    for (final candidate in srcset.split(',')) {
+      final parts = candidate.trim().split(RegExp(r'\s+'));
+      final width = parts.length > 1 ? int.tryParse(parts[1].replaceAll('w', '')) ?? 0 : 0;
+      if (parts.first.startsWith('https://') && width >= bestWidth) {
+        best = parts.first;
+        bestWidth = width;
+      }
+    }
+    return best;
+  }
 }
