@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../domain/models/match.dart';
 import '../../../widgets/common_widgets.dart';
+import '../../../utils/external_link.dart';
 import '../../../widgets/team_logo.dart';
 import '../utils/date_utils.dart';
 
@@ -104,7 +106,10 @@ class FixtureMatchCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 20),
-          GoldButton(label: 'Bilet Al', onPressed: () {}),
+          GoldButton(
+            label: 'Bilet Al',
+            onPressed: () => ExternalLink.open(context, AppUrls.tickets),
+          ),
         ],
       ),
     );

@@ -28,6 +28,10 @@ abstract final class AppAssets {
 /// Dış bağlantılar
 abstract final class AppUrls {
   static const String store = 'https://erzurumsporfkstore.org/';
+
+  /// Passo'daki Erzurumspor kombine ve maç biletleri sayfası.
+  static const String tickets =
+      'https://www.passo.com.tr/tr/kombine/erzurumspor-kombine-mac-biletleri/688746';
 }
 
 /// TheSportsDB API yapılandırması.
