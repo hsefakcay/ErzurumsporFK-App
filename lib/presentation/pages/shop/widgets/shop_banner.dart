@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../domain/models/product.dart';
 import '../../../widgets/common_widgets.dart';
+import '../../../utils/external_link.dart';
 
 /// Auto-rotating product banner carousel for the shop page.
 /// Cycles through all products automatically every 4 seconds.
@@ -60,14 +60,6 @@ class _ShopBannerState extends State<ShopBanner> {
   void _resetAutoScroll() {
     _autoScrollTimer?.cancel();
     _startAutoScroll();
-  }
-
-  /// Opens the external store URL in the default browser.
-  Future<void> _launchStore() async {
-    final uri = Uri.parse(AppUrls.store);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
   }
 
   @override
@@ -132,7 +124,7 @@ class _ShopBannerState extends State<ShopBanner> {
                   child: GoldButton(
                     label: 'Hemen Al',
                     icon: Icons.shopping_bag,
-                    onPressed: _launchStore,
+                    onPressed: () => ExternalLink.open(context, AppUrls.store),
                   ),
                 ),
               ),

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../domain/models/product.dart';
+import '../../../utils/external_link.dart';
 
 /// Product showcase card widget.
 /// Displays product image and name without price information.
@@ -12,13 +12,6 @@ class ProductCard extends StatelessWidget {
   final Product product;
 
   const ProductCard({super.key, required this.product});
-
-  Future<void> _launchStore() async {
-    final uri = Uri.parse(AppUrls.store);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +54,7 @@ class ProductCard extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton.icon(
-                    onPressed: _launchStore,
+                    onPressed: () => ExternalLink.open(context, AppUrls.store),
                     icon: const Icon(Icons.shopping_bag_outlined, size: 14),
                     label: Text('HEMEN AL', style: AppTextStyles.labelMd),
                     style: OutlinedButton.styleFrom(

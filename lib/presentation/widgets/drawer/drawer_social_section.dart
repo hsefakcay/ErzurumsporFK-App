@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../utils/external_link.dart';
 
 /// Sosyal medya linki veri modeli.
 class _SocialLink {
@@ -51,13 +51,6 @@ class DrawerSocialSection extends StatelessWidget {
     ),
   ];
 
-  Future<void> _launch(String url) async {
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -65,7 +58,7 @@ class DrawerSocialSection extends StatelessWidget {
           .map(
             (link) => Expanded(
               child: GestureDetector(
-                onTap: () => _launch(link.url),
+                onTap: () => ExternalLink.open(context, link.url),
                 child: Container(
                   margin: const EdgeInsets.symmetric(horizontal: 4),
                   padding: const EdgeInsets.symmetric(vertical: 14),
