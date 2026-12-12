@@ -34,6 +34,15 @@ abstract final class AppUrls {
       'https://www.passo.com.tr/tr/kombine/erzurumspor-kombine-mac-biletleri/688746';
 }
 
+/// Kulüp sitesinin (erzurumsporfk.org) herkese açık WordPress REST API'si.
+/// Haberler buradan okunur; siteye girilen haber uygulamada da görünür.
+abstract final class ClubSiteApi {
+  static const String postsUrl = 'https://erzurumsporfk.org/wp-json/wp/v2/posts';
+
+  /// Ana sayfada gösterilecek haber sayısı (öne çıkan dahil).
+  static const int newsCount = 20;
+}
+
 /// TheSportsDB API yapılandırması.
 /// Ücretsiz test anahtarı `123` kullanılır; ücretli anahtar repoya yazılmaz.
 abstract final class SportsDbApi {

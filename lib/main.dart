@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'core/constants/app_constants.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
-import 'data/repositories/firebase_news_repository.dart';
+import 'data/repositories/wordpress_news_repository.dart';
 import 'data/repositories/firebase_squad_repository.dart';
 import 'data/repositories/match_repository.dart';
 import 'data/repositories/mock_shop_repository.dart';
@@ -30,7 +30,7 @@ Future<void> main() async {
   // Bağımlılıklar uygulama ömrü boyunca bir kez oluşturulur (DI paketi yok).
   runApp(
     ErzurumsporfkApp(
-      newsRepository: FirebaseNewsRepository(),
+      newsRepository: WordPressNewsRepository(),
       matchRepository: MatchRepository(),
       squadRepository: FirebaseSquadRepository(),
       shopRepository: MockShopRepository(),
