@@ -27,14 +27,14 @@ Clean Architecture + Repository Pattern. Bağımlılıklar `main.dart` içinde e
 lib/
 ├── core/           # constants (AppConstants, AppAssets, AppUrls, AppSpacing, AppRadius), theme (AppColors, AppTextStyles, AppTheme)
 ├── data/
-│   └── repositories/   # Firebase*, Mock*, MatchRepository & StandingsRepository (TheSportsDB)
+│   └── repositories/   # Firebase*, Mock*, WordPressNewsRepository, MatchRepository & StandingsRepository (TheSportsDB)
 ├── domain/
 │   ├── models/         # Match, LeagueInfo, NewsArticle, Player, StaffMember, Product, Standing
 │   └── repositories/   # repositories.dart → tüm I*Repository arayüzleri
 ├── presentation/
 │   ├── pages/          # home, fixture, squad, shop, wallpapers, about, splash, main_shell.dart
 │   └── widgets/        # ortak widget'lar, drawer, app bar, bottom nav
-└── scripts/        # Firestore'a haber/oyuncu/personel import script'leri
+└── scripts/        # Firestore'a oyuncu/personel import script'leri
 ```
 
 Kurallar:
@@ -51,8 +51,8 @@ Kurallar:
 - **TheSportsDB** (`https://www.thesportsdb.com/api/v1/json/123`), ücretsiz test anahtarı `123`. URL ve ID'ler `SportsDbApi` (core/constants) içinde; repository'lerde tekrar yazma.
   - Takım ID: `134272` (Erzurumspor FK). Süper Lig ID: `4339`. Lig/sezon bilgisi `MatchRepository.getLeagueInfo()` ile dinamik alınıyor, sabit yazma.
   - Ücretsiz anahtarın limitleri var. Ücretli plana geçiş yalnızca kulüp onayından sonra. Ücretli API anahtarı ekleme, repoya da yazma.
-- **Firebase** (proje: `erzurumspor-app`): Firestore koleksiyonları `news`, oyuncu ve personel koleksiyonları; Storage görseller için.
-  - `news` alanları: `title`, `category`, `imageUrl`, `content`, `publishedAt` (Timestamp), `isFeatured`, `timeAgo`.
+- **Kulüp sitesi (WordPress REST API)**: haberler `https://erzurumsporfk.org/wp-json/wp/v2/posts` adresinden canlı okunur (`ClubSiteApi`, `WordPressNewsRepository`). En yeni yazı öne çıkan haber olur. Haber için Firestore'a veri girilmez; siteye girilen haber uygulamada görünür.
+- **Firebase** (proje: `erzurumspor-app`): Firestore'da oyuncu ve personel koleksiyonları; Storage görseller için. Eski `news` koleksiyonu artık okunmuyor.
 - **Mock**: `MockShopRepository` (mağaza ürünleri), diğer Mock* sınıfları test/yedek amaçlı.
 - **Dış linkler**: Store `https://erzurumsporfkstore.org/`. Biletler: kombine → passo.com.tr, maç bileti/SSS → passolig.com.tr.
 
