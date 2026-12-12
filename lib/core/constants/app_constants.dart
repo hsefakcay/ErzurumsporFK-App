@@ -35,9 +35,16 @@ abstract final class AppUrls {
 }
 
 /// Kulüp sitesinin (erzurumsporfk.org) herkese açık WordPress REST API'si.
-/// Haberler buradan okunur; siteye girilen haber uygulamada da görünür.
+/// Haberler, yönetim kurulu ve tesisler buradan okunur; sitede güncellenen içerik
+/// uygulamada da görünür.
 abstract final class ClubSiteApi {
   static const String postsUrl = 'https://erzurumsporfk.org/wp-json/wp/v2/posts';
+  static const String pagesUrl = 'https://erzurumsporfk.org/wp-json/wp/v2/pages';
+
+  /// Kurumsal sayfaların kısa adları (slug).
+  static const String boardPageSlug = 'yonetim';
+  static const String clubFacilitiesPageSlug = 'kulup-tesisleri';
+  static const String campCenterPageSlug = 'tesisler';
 
   /// Ana sayfada gösterilecek haber sayısı (öne çıkan dahil).
   static const int newsCount = 20;
