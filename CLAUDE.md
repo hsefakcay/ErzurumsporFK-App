@@ -8,6 +8,7 @@ Erzurumspor FK için Flutter ile geliştirilen **taraftar/konsept mobil uygulama
 - Kulüple henüz resmi bir bağ YOK. Kodda, README'de veya mağaza metinlerinde uygulamayı "resmi" olarak tanıtma.
 - İlham kaynağı ve içerik referansı: https://erzurumsporfk.org/ (haber kategorileri, kadro, kurumsal sayfalar, bilet linkleri).
 - Geliştirici: Hüseyin Sefa Akçay (tek kişi). Kullanıcıyla Türkçe konuş.
+- Hedef platformlar yalnızca **iOS ve Android**. Web, Windows, macOS ve Linux klasörleri kaldırıldı; yeniden ekleme.
 
 ## Komutlar
 
