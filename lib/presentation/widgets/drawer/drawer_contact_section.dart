@@ -1,19 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../utils/external_link.dart';
 
 /// Drawer iletişim bölümü – Telefon, faks, e-posta, adres kartı.
 class DrawerContactSection extends StatelessWidget {
   const DrawerContactSection({super.key});
-
-  Future<void> _launch(String url) async {
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +28,7 @@ class DrawerContactSection extends StatelessWidget {
             icon: Icons.phone_rounded,
             label: 'Telefon',
             value: '0442 233 63 61',
-            onTap: () => _launch('tel:+904422336361'),
+            onTap: () => ExternalLink.open(context, 'tel:+904422336361'),
           ),
           const SizedBox(height: 12),
           // Faks
@@ -46,13 +39,13 @@ class DrawerContactSection extends StatelessWidget {
             icon: Icons.email_rounded,
             label: 'E-Posta',
             value: 'info@erzurumsporfk.org',
-            onTap: () => _launch('mailto:info@erzurumsporfk.org'),
+            onTap: () => ExternalLink.open(context, 'mailto:info@erzurumsporfk.org'),
           ),
           const SizedBox(height: 4),
           Padding(
             padding: const EdgeInsets.only(left: 36),
             child: GestureDetector(
-              onTap: () => _launch('mailto:b.bld.erzurumspor@hotmail.com'),
+              onTap: () => ExternalLink.open(context, 'mailto:b.bld.erzurumspor@hotmail.com'),
               child: Text(
                 'b.bld.erzurumspor@hotmail.com',
                 style: AppTextStyles.labelSm.copyWith(
@@ -70,7 +63,8 @@ class DrawerContactSection extends StatelessWidget {
             icon: Icons.location_on_rounded,
             label: 'Adres',
             value: 'Ömer Nasuhi Bilmen Mah.\nFarabi Bulvarı No:8\nYakutiye / Erzurum',
-            onTap: () => _launch(
+            onTap: () => ExternalLink.open(
+              context,
               'https://maps.google.com/?q=Ömer+Nasuhi+Bilmen+Mahallesi+Farabi+Bulvarı+No:8+Yakutiye+Erzurum',
             ),
           ),
