@@ -82,19 +82,20 @@ class PlayerGridCard extends StatelessWidget {
                   ),
                 ),
               ),
-            // Pozisyon bilgisi
-            Positioned(
-              bottom: 32,
-              left: 0,
-              child: Padding(
-                padding: const EdgeInsets.all(10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [PositionChip(label: player.position)],
+            // Pozisyon bilgisi (kulüp sitesi yalnızca kalecileri belirtiyor)
+            if (player.position.isNotEmpty)
+              Positioned(
+                bottom: 32,
+                left: 0,
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [PositionChip(label: player.position)],
+                  ),
                 ),
               ),
-            ),
           ],
         ),
       ),
