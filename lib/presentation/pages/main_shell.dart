@@ -14,6 +14,7 @@ class MainShell extends StatefulWidget {
   final ISquadRepository squadRepository;
   final IShopRepository shopRepository;
   final IStandingsRepository standingsRepository;
+  final IClubRepository clubRepository;
 
   const MainShell({
     super.key,
@@ -22,6 +23,7 @@ class MainShell extends StatefulWidget {
     required this.squadRepository,
     required this.shopRepository,
     required this.standingsRepository,
+    required this.clubRepository,
   });
 
   @override
@@ -36,7 +38,7 @@ class _MainShellState extends State<MainShell> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: ErzurumAppBar(),
-      endDrawer: const AppDrawer(),
+      endDrawer: AppDrawer(clubRepository: widget.clubRepository),
       body: SafeArea(
         top: false,
         child: Padding(

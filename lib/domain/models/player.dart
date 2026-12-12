@@ -1,5 +1,8 @@
 /// Oyuncu modeli
 class Player {
+  /// Kulüp sitesi yalnızca kalecileri ayırıyor; diğer oyuncularda mevki boş kalır.
+  static const String goalkeeper = 'Kaleci';
+
   final String id;
   final String name;
   final String position;
@@ -22,11 +25,13 @@ class Player {
     return Player(
       id: id,
       name: json['name'] as String? ?? 'Bilinmiyor',
-      position: json['position'] as String? ?? 'Bilinmiyor',
+      position: json['position'] as String? ?? '',
       nationality: json['nationality'] as String? ?? 'Bilinmiyor',
       jerseyNumber: json['jerseyNumber'] as int? ?? 0,
       imageUrl: json['imageUrl'] as String? ?? '',
       isCaptain: json['isCaptain'] as bool? ?? false,
     );
   }
+
+  bool get isGoalkeeper => position == goalkeeper;
 }

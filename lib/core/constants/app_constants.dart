@@ -17,12 +17,6 @@ abstract final class AppAssets {
 
   /// Tüm duvar kağıtları listesi
   static const List<String> wallpapers = [wallpaper1, wallpaper2, wallpaper3];
-
-  // Ürün görselleri
-  static const String productBahar = 'assets/images/products/bahar.png';
-  static const String productGuz = 'assets/images/products/guz.png';
-  static const String productKis = 'assets/images/products/kis.png';
-  static const String productEfsaneCubuklu = 'assets/images/products/efsane_cubuklu.png';
 }
 
 /// Dış bağlantılar
@@ -32,6 +26,22 @@ abstract final class AppUrls {
   /// Passo'daki Erzurumspor kombine ve maç biletleri sayfası.
   static const String tickets =
       'https://www.passo.com.tr/tr/kombine/erzurumspor-kombine-mac-biletleri/688746';
+}
+
+/// Kulüp sitesinin (erzurumsporfk.org) herkese açık WordPress REST API'si.
+/// Haberler, yönetim kurulu ve tesisler buradan okunur; sitede güncellenen içerik
+/// uygulamada da görünür.
+abstract final class ClubSiteApi {
+  static const String postsUrl = 'https://erzurumsporfk.org/wp-json/wp/v2/posts';
+  static const String pagesUrl = 'https://erzurumsporfk.org/wp-json/wp/v2/pages';
+
+  /// Kurumsal sayfaların kısa adları (slug).
+  static const String boardPageSlug = 'yonetim';
+  static const String clubFacilitiesPageSlug = 'kulup-tesisleri';
+  static const String campCenterPageSlug = 'tesisler';
+
+  /// Ana sayfada gösterilecek haber sayısı (öne çıkan dahil).
+  static const int newsCount = 20;
 }
 
 /// TheSportsDB API yapılandırması.

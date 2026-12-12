@@ -28,7 +28,7 @@ Kural: Bir faz bitmeden sonrakine geçme. Her fazın sonunda `git commit` + `git
 **Eksikler / sorunlar**
 - [x] Local değişiklikler GitHub'a gönderilmemiş (GitHub'daki sürüm hâlâ mock maç verisi kullanıyor)
 - [ ] Haber detay sayfası yok — haber kartları tıklanmıyor, "Detayları Gör" ve "Tümünü Gör" butonları boş
-- [ ] Drawer'da "Yönetim Kurulu", "Tesisler", "Başarılar" sayfaları yok
+- [x] Drawer'da "Yönetim Kurulu", "Tesisler" sayfaları eklendi (kulüp sitesinden canlı). "Başarılar" kulüp sitesinde kaynak olmadığı için menüden kaldırıldı
 - [x] `AppConstants` eski: `Trendyol 1. Lig`, `2023/2024`
 - [x] `pubspec.yaml` açıklaması ve README "resmi uygulama" diyor — kulüp onayı olmadan **konsept/taraftar uygulaması** olarak etiketlenmeli
 - [ ] Bilet bölümü yok (kulüp sitesinde Passo / Passolig yönlendirmeleri var)
@@ -72,7 +72,7 @@ Kulübün "web sitemiz zaten var" itirazına cevap verecek kısım.
 - [ ] **Push bildirimleri (FCM):** konu (topic) bazlı — `mac` (maç başladı/bitti/gol), `haber`, `transfer`, `bilet`. Kullanıcı ayarlardan seçebilsin. Demo için bildirimler Firebase Console'dan manuel gönderilebilir (ek maliyet yok)
 - [ ] **Yönetim paneli (MVP):** Flutter Web, aynı repo (ayrı giriş noktası, ör. `lib/admin/main_admin.dart`). Firebase Auth ile giriş, haber ekle/düzenle/sil, öne çıkan haber seç, kadro güncelle, görsel yükle (Storage). Panel = kulübün kendi içeriğini yönetebilmesi → bağımlılık yok
 - [ ] **Maç günü kartı:** ana sayfada maç gününe geri sayım, bilet butonu, stat bilgisi
-- [ ] (Opsiyonel) Mağaza: mock ürünler yerine erzurumsporfkstore.org'a derin linkli öne çıkan ürünler
+- [x] (Opsiyonel) Mağaza: mock ürünler yerine erzurumsporfkstore.org'a derin linkli öne çıkan ürünler (2026-27 formaları)
 
 ## Faz 3 — Sunum paketi (1 hafta, en geç 31 Ocak)
 
