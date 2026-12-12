@@ -56,7 +56,7 @@ Kural: Bir faz bitmeden sonrakine geçme. Her fazın sonunda `git commit` + `git
 
 Görüşmede yöneticinin elinde telefonla gezineceği akışlar kusursuz olmalı.
 
-- [ ] **Haber detay sayfası:** görsel, başlık, kategori, tarih, içerik; paylaş butonu
+- [x] **Haber detay sayfası:** görsel, başlık, kategori, tarih, içerik; paylaş butonu
 - [ ] **Tüm haberler sayfası:** kategori filtresi (sitedeki kategoriler: Kulüp, Maç, Transfer, Antrenman, Sağlık Raporu, Basın Açıklamaları, Taraftar)
 - [ ] **Maç detay sayfası:** skor, tarih/saat, stat, (API veriyorsa) goller/kartlar
 - [ ] **Bilet:** kombine → passo.com.tr, maç bileti / SSS → passolig.com.tr (kulüp sitesindeki linklerle aynı)

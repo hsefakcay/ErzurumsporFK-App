@@ -10,8 +10,15 @@ import '../../../widgets/common_widgets.dart';
 /// Tam ekran genişliğinde, gradient overlay ve CTA butonu içerir.
 class FeaturedBanner extends StatelessWidget {
   final NewsArticle article;
+  final String heroTag;
+  final VoidCallback onTap;
 
-  const FeaturedBanner({super.key, required this.article});
+  const FeaturedBanner({
+    super.key,
+    required this.article,
+    required this.heroTag,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -36,11 +43,14 @@ class FeaturedBanner extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           // Arka plan görseli
-          CachedNetworkImage(
-            imageUrl: article.imageUrl,
-            fit: BoxFit.cover,
-            placeholder: (_, __) => Container(color: AppColors.surfaceContainer),
-            errorWidget: (_, __, ___) => Container(color: AppColors.surfaceContainer),
+          Hero(
+            tag: heroTag,
+            child: CachedNetworkImage(
+              imageUrl: article.imageUrl,
+              fit: BoxFit.cover,
+              placeholder: (_, _) => Container(color: AppColors.surfaceContainer),
+              errorWidget: (_, _, _) => Container(color: AppColors.surfaceContainer),
+            ),
           ),
           // Gradient overlay
           Container(
@@ -100,7 +110,7 @@ class FeaturedBanner extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   SizedBox(height: AppSpacing.md),
-                  GoldButton(label: 'Detayları Gör', icon: Icons.arrow_forward, onPressed: () {}),
+                  GoldButton(label: 'Detayları Gör', icon: Icons.arrow_forward, onPressed: onTap),
                 ],
               ),
             ),

@@ -4,6 +4,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../domain/models/news_article.dart';
 import '../../../domain/models/match.dart';
 import '../../../domain/repositories/repositories.dart';
+import '../news_detail/news_detail_page.dart';
 import 'widgets/featured_banner.dart';
 import 'widgets/next_match_card.dart';
 import 'widgets/news_card.dart';
@@ -33,6 +34,15 @@ class _HomePageState extends State<HomePage> {
     _featuredFuture = widget.newsRepository.getFeaturedNews();
     _newsFuture = widget.newsRepository.getLatestNews();
     _matchFuture = widget.matchRepository.getNextMatch();
+  }
+
+  /// Haber detayına geçer. [heroTag] kaynak widget'taki görselle eşleşmelidir.
+  void _openArticle(NewsArticle article, String heroTag) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => NewsDetailPage(article: article, heroTag: heroTag),
+      ),
+    );
   }
 
   @override
@@ -66,7 +76,12 @@ class _HomePageState extends State<HomePage> {
         }
         final featured = snapshot.data;
         if (featured != null) {
-          return FeaturedBanner(article: featured);
+          final heroTag = 'featured-${featured.id}';
+          return FeaturedBanner(
+            article: featured,
+            heroTag: heroTag,
+            onTap: () => _openArticle(featured, heroTag),
+          );
         }
         return const SizedBox.shrink();
       },
@@ -142,7 +157,11 @@ class _HomePageState extends State<HomePage> {
               .map(
                 (a) => Padding(
                   padding: const EdgeInsets.only(bottom: 16),
-                  child: NewsCard(article: a),
+                  child: NewsCard(
+                    article: a,
+                    heroTag: 'news-${a.id}',
+                    onTap: () => _openArticle(a, 'news-${a.id}'),
+                  ),
                 ),
               )
               .toList(),
