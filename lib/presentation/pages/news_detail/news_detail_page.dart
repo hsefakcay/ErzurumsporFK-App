@@ -6,6 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/date_formatter.dart';
 import '../../../domain/models/news_article.dart';
+import '../../utils/external_link.dart';
 import '../../widgets/common_widgets.dart';
 import 'widgets/news_detail_image.dart';
 
@@ -24,7 +25,7 @@ class NewsDetailPage extends StatelessWidget {
     foregroundColor: AppColors.onSurface,
   );
 
-  /// Listeyle tutarlı olsun diye Firestore'daki hazır tarih metni (`timeAgo`) önceliklidir;
+  /// Listeyle tutarlı olsun diye listede de gösterilen tarih metni (`timeAgo`) önceliklidir;
   /// boşsa `publishedAt` biçimlendirilir.
   @visibleForTesting
   static String dateLabel(NewsArticle article) {
@@ -45,7 +46,7 @@ class NewsDetailPage extends StatelessWidget {
     );
   }
 
-  /// Paylaşılan metin: başlık, kısa özet ve uygulama adı.
+  /// Paylaşılan metin: başlık, kısa özet, kaynak linki ve uygulama adı.
   @visibleForTesting
   static String shareText(NewsArticle article) {
     final content = article.content?.trim() ?? '';
@@ -53,6 +54,7 @@ class NewsDetailPage extends StatelessWidget {
     return [
       article.title,
       if (summary.isNotEmpty) summary,
+      if (article.sourceUrl case final url? when url.isNotEmpty) url,
       '— ${AppConstants.appName} ${AppConstants.conceptLabel.toLowerCase()}',
     ].join('\n\n');
   }
@@ -121,7 +123,9 @@ class NewsDetailPage extends StatelessWidget {
                 const SizedBox(height: AppSpacing.md),
                 if (paragraphs.isEmpty)
                   Text(
-                    'Bu haber için ayrıntılı içerik bulunmuyor.',
+                    article.sourceUrl != null
+                        ? 'Bu haberin fotoğrafları ve ayrıntıları kulüp sitesinde.'
+                        : 'Bu haber için ayrıntılı içerik bulunmuyor.',
                     style: AppTextStyles.bodyMd.copyWith(color: AppColors.onSurfaceVariant),
                   )
                 else
@@ -130,6 +134,15 @@ class NewsDetailPage extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: AppSpacing.md),
                       child: Text(paragraph, style: AppTextStyles.bodyLg.copyWith(height: 1.6)),
                     ),
+                if (article.sourceUrl case final url? when url.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  OutlinedButton.icon(
+                    onPressed: () => ExternalLink.open(context, url),
+                    icon: const Icon(Icons.open_in_new, size: 18),
+                    // Galeri haberlerinde fotoğraflar yalnızca kulüp sitesinde.
+                    label: const Text('Kulüp sitesinde görüntüle'),
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.xl),
               ],
             ),
