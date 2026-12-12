@@ -1,45 +1,57 @@
 <div align="center">
 
-<img src="assets/images/erzurumspor_logo.png" alt="Erzurumspor FK Logo" width="120"/>
+<img src="assets/images/erzurumspor_logo.png" alt="Erzurumspor FK" width="120"/>
 
+# Erzurumspor FK — Fan App
 
-# Erzurumspor FK
+**Dadaşların cebindeki kulüp · The club in every Dadaş's pocket**
 
-**Fan-made Concept App · Taraftar uygulaması (konsept)**
+A fan-made concept app that brings Erzurumspor FK's news, fixtures, squad, store and club life together in one dark-and-gold mobile experience — always in sync with the club's own website.
 
-
-[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Flutter](https://img.shields.io/badge/Flutter-3.35-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.9-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
-[![Firebase](https://img.shields.io/badge/Firebase-Enabled-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
-[![License](https://img.shields.io/badge/License-MIT-gold?style=for-the-badge)](LICENSE)
+[![Firebase](https://img.shields.io/badge/Cloud_Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
+[![Tests](https://img.shields.io/badge/tests-103_passing-2EA043?style=for-the-badge&logo=githubactions&logoColor=white)](test)
+[![Season](https://img.shields.io/badge/season-2026%2F27-F2CA50?style=for-the-badge)](#)
+
+<img src="docs/screenshots/home.jpg" width="200" alt="Ana sayfa"/>&nbsp;
+<img src="docs/screenshots/fixture.jpg" width="200" alt="Fikstür"/>&nbsp;
+<img src="docs/screenshots/squad.jpg" width="200" alt="Kadro"/>&nbsp;
+<img src="docs/screenshots/shop.jpg" width="200" alt="Mağaza"/>
 
 </div>
 
+> [!IMPORTANT]
+> This is an **unofficial, fan-made concept app** with **no official affiliation** with Erzurumspor FK. The club name, crest and related marks belong to their respective owners.
+> Bu uygulama bir taraftar tarafından geliştirilen **konsept** bir uygulamadır; **kulüple resmi bir bağı yoktur.**
+
 ---
 
-> [!IMPORTANT]
-> This is an **unofficial, fan-made concept app**. It has **no official affiliation** with Erzurumspor FK.
-> Club name, logo and related marks belong to their respective owners.
-> Bu uygulama bir taraftar tarafından geliştirilmiş **konsept** bir uygulamadır; **kulüple resmi bir bağı yoktur.**
+## 💡 Why this app?
 
-## 📱 About
+The club already publishes great content — news, squad photos, board members, facilities and a store. It is just scattered across websites that were never built for a phone. This app puts all of it in one place, **without asking the club to maintain anything new**:
 
-**Erzurumspor FK Fan App** is a concept mobile application for Erzurumspor FK supporters, built with Flutter for a premium fan experience. The app keeps supporters connected with their club — from live fixture results to exclusive wallpapers — all wrapped in a sleek dark-mode design inspired by the club's iconic gold and navy colors.
-
-> *"Stay close to the club you love — wherever you are."*
+- 📰 A story posted on **erzurumsporfk.org** appears in the app within minutes — no second CMS, no double entry.
+- 🛍️ Every jersey links straight to its page on **ErzStore**, so the app drives traffic to the official store.
+- ⚽ Fixtures and standings update themselves for the current season.
 
 ---
 
 ## ✨ Features
 
-| Feature | Description |
-|---|---|
-| 🏠 **Home Feed** | Latest news, upcoming match card, and featured banners |
-| 📅 **Fixtures & Standings** | Full match schedule and live league table |
-| 👥 **Squad** | Player profiles, head coach card, and support staff list |
-| 🛍️ **Club Shop** | Product showcase linking to the club store |
-| 🖼️ **Wallpapers** | Download exclusive HD club wallpapers to your device |
-| 📲 **Social & Contact** | Quick links to the club's social media channels |
+| | Feature | What you get |
+|---|---|---|
+| 🏠 | **Home** | The latest club story as a hero card, plus the next match or today's result |
+| 📰 | **News** | Live from the club website, with categories (Maç, Transfer, Sağlık Raporu…), full article view, sharing and a link to the original post |
+| 📅 | **Season Centre** | Next match with a **Passo ticket button**, upcoming fixtures and the Süper Lig table — season detected automatically |
+| 👥 | **Squad** | The 2026-27 first team (26 players), technical staff and support staff, ordered like the club website |
+| 🛍️ | **Store** | The 2026-27 match jerseys — image and name only; **"Hemen Al"** opens that exact product on ErzStore |
+| 🏛️ | **Board** | The president and all 16 board members with photos and roles |
+| 🏟️ | **Facilities** | Club training ground gallery (19 photos) and the High Altitude Camp Centre on Palandöken |
+| 🖼️ | **Wallpapers** | HD club wallpapers, saved straight to your gallery |
+| 📲 | **Social & Contact** | One tap to the club's channels, phone and e-mail |
+
+Screens show clear **loading and error** states; the board and facilities pages also offer a one-tap retry.
 
 ---
 
@@ -47,148 +59,118 @@
 
 <div align="center">
 
-| Home | Home | Fixtures |
-|------|----------|-------|
-| <img width="200" alt="Home" src="https://github.com/user-attachments/assets/ed5d317b-6250-4fe9-8396-1a0658a7ff8e" /> | <img width="200" alt="Home" src="https://github.com/user-attachments/assets/48763206-f502-4a00-b6c0-52045e2f8f23" /> | <img width="200" alt="Fixtures" src="https://github.com/user-attachments/assets/d05dfab6-f2bd-4b43-b452-6519218ce363" /> |
+| Splash | Home | News |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/splash.jpg" width="220" alt="Açılış"/> | <img src="docs/screenshots/home.jpg" width="220" alt="Ana sayfa"/> | <img src="docs/screenshots/news.jpg" width="220" alt="Haber detayı"/> |
+| **Fixtures** | **Standings** | **Squad** |
+| <img src="docs/screenshots/fixture.jpg" width="220" alt="Fikstür"/> | <img src="docs/screenshots/standings.jpg" width="220" alt="Puan durumu"/> | <img src="docs/screenshots/squad.jpg" width="220" alt="Kadro"/> |
+| **Store** | **Board** | **Facilities** |
+| <img src="docs/screenshots/shop.jpg" width="220" alt="Mağaza"/> | <img src="docs/screenshots/board.jpg" width="220" alt="Yönetim kurulu"/> | <img src="docs/screenshots/facilities.jpg" width="220" alt="Tesisler"/> |
 
-| Standings | Squad | Squad |
-|-----------|------|------------|
-| <img width="200" alt="Standings" src="https://github.com/user-attachments/assets/04a2188d-c304-4ade-ac68-98f43d3482be" /> | <img width="200" alt="Squad" src="https://github.com/user-attachments/assets/7e8b97b7-7b5f-42ab-9c1b-67de0b8a4235" /> | <img width="200" alt="Squad" src="https://github.com/user-attachments/assets/cc21d8e0-083a-4d1b-b6d3-8ff66534dd00" /> |
-
-| <img width="200" alt="Drawer" src="https://github.com/user-attachments/assets/313af8f3-79ef-49f6-87a0-1c7abaf1a9bc" /> |
+<img src="docs/screenshots/drawer.jpg" width="220" alt="Menü"/>
 
 </div>
 
 ---
 
+## 🌐 Where the data comes from
+
+```mermaid
+flowchart LR
+    WP["erzurumsporfk.org<br/>WordPress REST API"] -->|news · board · facilities| APP(("Fan App"))
+    TSDB["TheSportsDB"] -->|fixtures · results · table| APP
+    FS[("Cloud Firestore")] -->|players · staff| APP
+    APP -->|"Hemen Al"| STORE["erzurumsporfkstore.org"]
+    APP -->|"Bilet Al"| PASSO["Passo"]
+```
+
+| Source | Used for | Notes |
+|---|---|---|
+| **Club website** — `erzurumsporfk.org/wp-json/wp/v2` | News, board of directors, facilities | Read live; the newest post becomes the featured story. Images load directly from the site. |
+| **[TheSportsDB](https://www.thesportsdb.com/)** — free key `123` | Fixtures, results, league table | Team `134272`, league and season resolved at runtime. |
+| **Cloud Firestore** — `teams/erzurumspor/{players,staffs}` | Squad and staff | Synced from [`tool/firestore/squad.json`](tool/firestore/squad.json) with one command (see below). |
+| **ErzStore** — `erzurumsporfkstore.org` | Store showcase | Curated jersey list with deep links; no prices, no checkout in the app. |
+
+---
+
 ## 🏗️ Architecture
 
-The project follows **Clean Architecture** principles with a clear separation of concerns:
+**Clean Architecture + Repository Pattern.** Pages depend only on interfaces; concrete repositories are wired by hand in `main.dart` (no DI package).
 
 ```
 lib/
-├── core/
-│   ├── constants/          # App-wide constants (spacing, radius, assets)
-│   └── theme/              # Design system (colors, typography, theme)
-│
+├── core/            # constants (AppUrls, ClubSiteApi, SportsDbApi…), theme, HTML/Turkish text & date helpers
 ├── data/
-│   └── repositories/       # Firebase & mock data sources
-│
+│   └── repositories/   # WordPressNews/Club, FirebaseSquad, Match & Standings (TheSportsDB), StaticShop, Mock*
 ├── domain/
-│   ├── models/             # Pure data models (Player, Match, News…)
-│   └── repositories/       # Repository interfaces
-│
+│   ├── models/         # NewsArticle, Match, LeagueInfo, Standing, Player, StaffMember, BoardMember, Facility, Product
+│   └── repositories/   # I*Repository interfaces
 └── presentation/
-    ├── pages/              # Feature screens (home, fixture, squad, shop…)
-    └── widgets/            # Shared reusable widgets & drawer
+    ├── pages/          # home, news_detail, fixture, squad, shop, board, facilities, wallpapers, about, splash
+    └── widgets/        # app bar, bottom nav, drawer, loading/empty/error views
+tool/
+└── firestore/       # squad.json + sync_squad.mjs (dependency-free Node script)
+test/                # 20 test files · models, parsers, repositories, widgets
 ```
 
-### Design Patterns
-- **Repository Pattern** — clean data-source abstraction (Firebase ↔ Mock)
-- **Widget Composition** — fine-grained, reusable UI components
-- **Material Design 3** — full M3 token system with custom dark theme
+**Highlights**
+- **No backend to run.** The club website *is* the CMS; Firestore only holds the squad.
+- **Defensive parsing.** HTML is turned into clean text, WordPress pages are parsed into typed models, and every network call fails soft into an empty state.
+- **Caching.** News and match data are cached for 10 minutes, board/facility pages for the session; failures are never cached.
+- **Design tokens everywhere.** Colors, spacing, radii and type come from `AppColors`, `AppSpacing`, `AppRadius` and `AppTextStyles`.
+
+---
+
+## 🎨 Design
+
+A custom **Prestige Dark** theme built on Material 3 tokens, inspired by the club's gold, sky blue and navy.
+
+| Token | Color | Usage |
+|---|---|---|
+| `primary` | ![#F2CA50](https://placehold.co/15x15/F2CA50/F2CA50.png) `#F2CA50` | Gold — CTAs, highlights |
+| `primaryContainer` | ![#D4AF37](https://placehold.co/15x15/D4AF37/D4AF37.png) `#D4AF37` | Gold gradients |
+| `secondary` | ![#AFC8F0](https://placehold.co/15x15/AFC8F0/AFC8F0.png) `#AFC8F0` | Sky blue — secondary accents |
+| `surface` | ![#131313](https://placehold.co/15x15/131313/131313.png) `#131313` | Near-black background |
+
+Typography: **Lexend** for headlines and labels, **Inter** for body text.
 
 ---
 
 ## 🛠️ Tech Stack
 
-### Core
-| Package | Purpose |
+| Area | Packages |
 |---|---|
-| [Flutter](https://flutter.dev) | Cross-platform UI framework |
-| [Dart 3.9](https://dart.dev) | Language |
-
-### Firebase
-| Package | Purpose |
-|---|---|
-| `firebase_core` | Firebase initialization |
-| `cloud_firestore` | News & squad data |
-| `firebase_storage` | Media assets |
-
-### UI & UX
-| Package | Purpose |
-|---|---|
-| `google_fonts` | Premium typography |
-| `flutter_svg` | Vector icon rendering |
-| `cached_network_image` | Efficient image loading & caching |
-| `font_awesome_flutter` | Social media icons |
-
-### Utilities
-| Package | Purpose |
-|---|---|
-| `url_launcher` | In-app external links |
-| `gal` | Save wallpapers to device gallery |
-| `path_provider` | File system access |
-| `flutter_cache_manager` | Advanced caching layer |
-
----
-
-## 🌐 Data Sources & API
-
-Match fixtures and league standings are fetched in real-time from **[TheSportsDB](https://www.thesportsdb.com/)** — a free, community-driven sports data API.
-
-| Data | Endpoint | Details |
-|---|---|---|
-| Upcoming Matches | `eventsnext.php?id=134272` | Next scheduled matches for Erzurumspor FK |
-| Past Results | `eventslast.php?id=134272` | Most recent match results |
-| League Info | derived from `eventsnext.php` / `eventslast.php` | League & season resolved dynamically (`LeagueInfo`) |
-| League Standings | `lookuptable.php?l={leagueId}&s={season}` | Standings for the team's current league |
-
-```
-Base URL: https://www.thesportsdb.com/api/v1/json/123
-Team ID:  134272  (Erzurumspor FK)
-League:   resolved at runtime (fallback: 4339 — Süper Lig)
-```
-
-> 📰 **News & Squad data** are managed via **Cloud Firestore** for real-time updates without requiring an app release.
-
----
-
-## 🎨 Design System
-
-The app features a custom **Prestige Dark Theme** built on Material Design 3 tokens:
-
-| Token | Color | Usage |
-|---|---|---|
-| `primary` | ![#F2CA50](https://placehold.co/15x15/F2CA50/F2CA50.png) `#F2CA50` | Gold — CTAs, highlights |
-| `secondary` | ![#AFC8F0](https://placehold.co/15x15/AFC8F0/AFC8F0.png) `#AFC8F0` | Blue — secondary actions |
-| `surface` | ![#131313](https://placehold.co/15x15/131313/131313.png) `#131313` | Near-black background |
-| `goldStart` | ![#D4AF37](https://placehold.co/15x15/D4AF37/D4AF37.png) `#D4AF37` | Gradient start |
+| Framework | Flutter 3.35 · Dart 3.9 |
+| Data | `http` · `cloud_firestore` · `firebase_core` |
+| UI | `google_fonts` · `cached_network_image` · `font_awesome_flutter` |
+| Device | `url_launcher` · `share_plus` · `gal` · `path_provider` |
+| Quality | `flutter_lints` · `flutter_test` (with `http/testing` mocks) |
 
 ---
 
 ## 🚀 Getting Started
 
-### Prerequisites
-
-- [Flutter SDK](https://flutter.dev/docs/get-started/install) `>=3.x`
-- [Firebase CLI](https://firebase.google.com/docs/cli) configured
-- A Firebase project with Firestore & Storage enabled
-
-### Installation
+**Prerequisites:** Flutter `3.35+`, Xcode (iOS) or Android Studio.
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/hsefakcay/ErzurumsporFK-App.git
 cd ErzurumsporFK-App
-
-# 2. Install dependencies
 flutter pub get
-
-# 3. Add your Firebase configuration
-# Place google-services.json → android/app/
-# Place GoogleService-Info.plist → ios/Runner/
-
-# 4. Run the app
 flutter run
 ```
 
-### Firebase security rules
+The Firebase client configuration (`lib/firebase_options.dart`) is included; access is protected by Firestore/Storage rules — public read, writes only for users with the `admin` custom claim.
 
-`firestore.rules` and `storage.rules` allow public reads and restrict writes to users with the `admin` custom claim.
+### Updating the squad
+
+Edit [`tool/firestore/squad.json`](tool/firestore/squad.json), then:
 
 ```bash
-firebase deploy --only firestore:rules,storage
+# Dry run — reads Firestore and prints what would be added, updated or deleted
+node tool/firestore/sync_squad.mjs
+
+# Apply — one atomic batch; needs a service account key kept OUTSIDE the repo
+GOOGLE_APPLICATION_CREDENTIALS=~/keys/erzurumspor-app.json node tool/firestore/sync_squad.mjs --apply
 ```
 
 ### Quality checks
@@ -196,23 +178,25 @@ firebase deploy --only firestore:rules,storage
 ```bash
 flutter analyze
 flutter test
+dart format lib test   # line width 100
 ```
+
+---
+
+## 🗺️ Roadmap
+
+Next up: an all-news page with category filters, match detail pages, and a web admin panel so the club can manage content itself. See **[ROADMAP.md](ROADMAP.md)** for the full plan.
+
 ---
 
 ## 🤝 Contributing
 
-Contributions, issues, and feature requests are welcome!
-
-1. Branch off `main` using a prefix: `feature/…`, `fix/…`, `chore/…`, `docs/…`, `refactor/…`, `test/…`
-2. Use [Conventional Commits](https://www.conventionalcommits.org/): `feat: add news detail page`, `fix: …`
-3. Make sure `flutter analyze` and `flutter test` pass
-4. Open a Pull Request into `main`
-
-See [ROADMAP.md](ROADMAP.md) for planned work.
+1. Branch off `main`: `feature/…`, `fix/…`, `chore/…`, `docs/…`, `refactor/…`, `test/…`
+2. Use [Conventional Commits](https://www.conventionalcommits.org/) — `feat: add news detail page`
+3. Keep `flutter analyze` clean and `flutter test` green
+4. Open a pull request into `main`
 
 ---
-
-## 👨‍💻 Developer
 
 <div align="center">
 
@@ -220,14 +204,8 @@ See [ROADMAP.md](ROADMAP.md) for planned work.
 
 [![GitHub](https://img.shields.io/badge/GitHub-hsefakcay-181717?style=for-the-badge&logo=github)](https://github.com/hsefakcay)
 
-</div>
+Made with 💙🤍 by a fan, for **Erzurumspor FK** fans — not an official club product.
 
----
-
-<div align="center">
-
-Made with ❤️ by a fan, for **Erzurumspor FK** fans — not an official club product
-
-⭐ Star this repo if you like the project!
+⭐ Star the repo if you'd like to see it on the pitch!
 
 </div>
