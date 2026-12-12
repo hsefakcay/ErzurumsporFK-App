@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../domain/models/product.dart';
 import '../../../utils/external_link.dart';
+import 'product_image.dart';
 
-/// Product showcase card widget.
-/// Displays product image and name without price information.
-/// "Buy Now" button redirects to the external store website.
+/// Ürün vitrin kartı: görsel ve ad, fiyat yok.
+/// "Hemen Al" ürünün kulüp mağazasındaki sayfasını açar.
 class ProductCard extends StatelessWidget {
   final Product product;
 
@@ -36,7 +35,10 @@ class ProductCard extends StatelessWidget {
             ),
           ),
           // Product image — fills card width
-          AspectRatio(aspectRatio: 0.75, child: _buildProductImage()),
+          AspectRatio(
+            aspectRatio: 1,
+            child: ProductImage(product: product, padding: const EdgeInsets.all(8)),
+          ),
           // Product info section
           Padding(
             padding: const EdgeInsets.all(8),
@@ -54,7 +56,7 @@ class ProductCard extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton.icon(
-                    onPressed: () => ExternalLink.open(context, AppUrls.store),
+                    onPressed: () => ExternalLink.open(context, product.productUrl),
                     icon: const Icon(Icons.shopping_bag_outlined, size: 14),
                     label: Text('HEMEN AL', style: AppTextStyles.labelMd),
                     style: OutlinedButton.styleFrom(
@@ -73,20 +75,5 @@ class ProductCard extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  /// Builds the product image widget.
-  /// Uses local asset if available, otherwise falls back to a placeholder icon.
-  Widget _buildProductImage() {
-    if (product.isLocalAsset) {
-      return Image.asset(
-        product.localAssetPath!,
-        fit: BoxFit.cover,
-        width: double.infinity,
-        errorBuilder: (_, __, ___) => const Icon(Icons.image, color: AppColors.outline),
-      );
-    }
-    // Fallback: placeholder for future network image support
-    return const Icon(Icons.image, color: AppColors.outline);
   }
 }

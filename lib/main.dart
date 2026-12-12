@@ -8,8 +8,8 @@ import 'core/theme/app_theme.dart';
 import 'data/repositories/firebase_news_repository.dart';
 import 'data/repositories/firebase_squad_repository.dart';
 import 'data/repositories/match_repository.dart';
-import 'data/repositories/mock_shop_repository.dart';
 import 'data/repositories/standings_repository.dart';
+import 'data/repositories/static_shop_repository.dart';
 import 'domain/repositories/repositories.dart';
 import 'firebase_options.dart';
 import 'presentation/pages/main_shell.dart';
@@ -33,7 +33,7 @@ Future<void> main() async {
       newsRepository: FirebaseNewsRepository(),
       matchRepository: MatchRepository(),
       squadRepository: FirebaseSquadRepository(),
-      shopRepository: MockShopRepository(),
+      shopRepository: StaticShopRepository(),
       standingsRepository: StandingsRepository(),
     ),
   );

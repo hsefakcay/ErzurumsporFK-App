@@ -1,31 +1,19 @@
-/// Shop product model
+/// Mağaza vitrinindeki ürün. Uygulama fiyat göstermez ve satış yapmaz;
+/// "Hemen Al" ürünün kulüp mağazasındaki sayfasını açar.
 class Product {
   final String id;
   final String name;
   final String category;
-  final double? price;
-  final String? imageUrl;
-  final String? localAssetPath;
-  final String? description;
-  final bool isNew;
+  final String imageUrl;
+
+  /// Ürünün erzurumsporfkstore.org'daki sayfası.
+  final String productUrl;
 
   const Product({
     required this.id,
     required this.name,
     required this.category,
-    this.price,
-    this.imageUrl,
-    this.localAssetPath,
-    this.description,
-    this.isNew = false,
+    required this.imageUrl,
+    required this.productUrl,
   });
-
-  String? get formattedPrice {
-    if (price == null) return null;
-    final intPrice = price!.toInt();
-    return '$intPrice TL';
-  }
-
-  /// Whether the product image is a local asset.
-  bool get isLocalAsset => localAssetPath != null;
 }
