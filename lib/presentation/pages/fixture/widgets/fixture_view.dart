@@ -13,6 +13,9 @@ class FixtureView extends StatefulWidget {
 
   const FixtureView({super.key, required this.matchRepository});
 
+  /// "Gelecek Fikstür" listesinde sıradaki maçtan sonra gösterilecek maç sayısı.
+  static const int followingMatchCount = 5;
+
   @override
   State<FixtureView> createState() => _FixtureViewState();
 }
@@ -49,7 +52,8 @@ class _FixtureViewState extends State<FixtureView> {
 
         final matches = snapshot.data ?? const <Match>[];
         final nextMatch = matches.isNotEmpty ? matches.first : null;
-        final upcoming = matches;
+        // Sıradaki maç kartta, sonraki maçlar listede gösterilir.
+        final upcoming = matches.skip(1).take(FixtureView.followingMatchCount).toList();
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,

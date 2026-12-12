@@ -30,7 +30,9 @@ class FixtureMatchCard extends StatelessWidget {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                'Hafta ${match.week} • ${formatDate(match.matchDate)}',
+                match.isTimeConfirmed
+                    ? 'Hafta ${match.week} • ${formatDate(match.matchDate)}'
+                    : 'Hafta ${match.week} • ${match.matchDate.day} ${monthShort(match.matchDate.month)} • Saat açıklanmadı',
                 style: AppTextStyles.labelMd.copyWith(color: AppColors.primary),
               ),
             ),
