@@ -62,8 +62,8 @@ Kurallar:
 
 - `firestore.rules` / `storage.rules`: herkes okur, yazma yalnızca `admin` custom claim'i olan kullanıcı. Yeni koleksiyon eklenirse kurallara da ekle.
 - Service account JSON, `.env`, özel anahtarlar asla commit'lenmesin (`.gitignore`'da tanımlı). `lib/firebase_options.dart` içindeki Firebase istemci anahtarları normal, ama güvenliği Firestore/Storage kuralları sağlamalı.
-- `sync_squad.mjs --apply` gerçek Firestore'a yazar ve eski kayıtları siler. Kullanıcı açıkça istemeden `--apply` ile çalıştırma; servis hesabı JSON'unu repoya koyma.
-- Kulüp sitesindeki görselleri hotlink yapmak yerine Firebase Storage'a taşıma yönünde ilerle.
+- Import script'leri gerçek Firestore'a yazar. Kullanıcı açıkça istemeden çalıştırma.
+- Görseller kulüp sitesinden (erzurumsporfk.org) ve mağazadan (erzurumsporfkstore.org) doğrudan çekilir; Firebase Storage'a kopyalama. Görsel gösteren her widget'ta yükleniyor/hata yedeği (placeholder, `errorWidget`) olsun, çünkü sitedeki adresler değişebilir.
 - Yeni paket eklemeden, Firebase planını veya proje ayarlarını değiştirmeden önce kullanıcıya sor.
 
 ## Çalışma şekli

@@ -60,8 +60,8 @@ Görüşmede yöneticinin elinde telefonla gezineceği akışlar kusursuz olmal�
 - [ ] **Tüm haberler sayfası:** kategori filtresi (sitedeki kategoriler: Kulüp, Maç, Transfer, Antrenman, Sağlık Raporu, Basın Açıklamaları, Taraftar)
 - [ ] **Maç detay sayfası:** skor, tarih/saat, stat, (API veriyorsa) goller/kartlar
 - [ ] **Bilet:** kombine → passo.com.tr, maç bileti / SSS → passolig.com.tr (kulüp sitesindeki linklerle aynı)
-- [ ] **Güncel Süper Lig kadrosu:** import script'lerini güncelle, görselleri Firebase Storage'a taşı (kulüp sitesine hotlink yapma)
-- [x] Drawer'daki boş sayfalar: Yönetim Kurulu, Tesisler (Yüksek İrtifa Kamp Merkezi dahil) — kulüp sitesindeki Kurumsal/Tesisler içeriğinden. Başarılar için kaynak yok, sonraya kaldı
+- [ ] **Güncel Süper Lig kadrosu:** import script'lerini güncelle. Görseller kulüp sitesinden doğrudan çekilir; Firebase Storage'a taşınmaz (karar: 12 Aralık 2026 — kulüp içeriği tek kaynaktan, ek maliyet ve senkron yükü olmadan)
+- [ ] Drawer'daki boş sayfalar: Yönetim Kurulu, Tesisler (Yüksek İrtifa Kamp Merkezi dahil), Başarılar — kulüp sitesindeki Kurumsal/Tesisler içeriğinden
 - [ ] Yükleniyor / hata / boş durumları için ortak widget'lar; tüm listelerde pull-to-refresh
 - [ ] Açılış performansı: splash süresi, görsel önbellek
 
