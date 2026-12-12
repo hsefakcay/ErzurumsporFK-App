@@ -93,7 +93,7 @@ class _SquadPageState extends State<SquadPage> {
           Text('A Takım Kadrosu', style: AppTextStyles.headlineLg),
           const SizedBox(height: 4),
           Text(
-            '2025-2026 Sezonu şampiyonluk yolundaki Erzurumspor FK savaşçıları.',
+            'Mavi-beyazlı formanın güncel savaşçıları ve teknik ekibi.',
             style: AppTextStyles.bodyMd,
             maxLines: 2,
           ),
@@ -154,8 +154,9 @@ class _SquadPageState extends State<SquadPage> {
           ],
         ),
         const SizedBox(height: 12),
-        if (techStaff.isNotEmpty)
-          HeadCoachCard(staff: techStaff.firstWhere((s) => s.role == 'Teknik Direktör')),
+        // Teknik direktör yoksa (ör. veri eksikse) kart gösterilmez, sayfa çökmez.
+        if (techStaff.where((s) => s.role == 'Teknik Direktör').firstOrNull case final coach?)
+          HeadCoachCard(staff: coach),
         const SizedBox(height: 12),
         LayoutBuilder(
           builder: (context, constraints) {

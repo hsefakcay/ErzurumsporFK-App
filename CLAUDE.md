@@ -16,7 +16,8 @@ flutter pub get            # bağımlılıklar
 flutter analyze            # her değişiklikten sonra temiz olmalı
 flutter test               # testler
 flutter run                # cihaz/simülatörde çalıştır
-dart run lib/scripts/...   # Firestore veri import script'leri (dikkatli kullan, gerçek veritabanına yazar)
+node tool/firestore/sync_squad.mjs           # kadro eşitleme: değişiklikleri gösterir, yazmaz
+node tool/firestore/sync_squad.mjs --apply   # gerçek Firestore'a yazar (servis hesabı gerekir, dikkat)
 ```
 
 ## Mimari
@@ -60,7 +61,7 @@ Kurallar:
 
 - `firestore.rules` / `storage.rules`: herkes okur, yazma yalnızca `admin` custom claim'i olan kullanıcı. Yeni koleksiyon eklenirse kurallara da ekle.
 - Service account JSON, `.env`, özel anahtarlar asla commit'lenmesin (`.gitignore`'da tanımlı). `lib/firebase_options.dart` içindeki Firebase istemci anahtarları normal, ama güvenliği Firestore/Storage kuralları sağlamalı.
-- Import script'leri gerçek Firestore'a yazar. Kullanıcı açıkça istemeden çalıştırma.
+- `sync_squad.mjs --apply` gerçek Firestore'a yazar ve eski kayıtları siler. Kullanıcı açıkça istemeden `--apply` ile çalıştırma; servis hesabı JSON'unu repoya koyma.
 - Kulüp sitesindeki görselleri hotlink yapmak yerine Firebase Storage'a taşıma yönünde ilerle.
 - Yeni paket eklemeden, Firebase planını veya proje ayarlarını değiştirmeden önce kullanıcıya sor.
 
@@ -74,3 +75,10 @@ Kurallar:
    - Her iş `main`'den açılan kendi branch'inde: `feature/…`, `fix/…`, `chore/…`, `docs/…`, `refactor/…`, `test/…`. `main`'e doğrudan commit atma; PR ile birleştir.
    - Biçimlendirme: `dart format lib test` (satır genişliği 100, `analysis_options.yaml`'da sabit). Üretilmiş `lib/firebase_options.dart` dosyasını formatlama.
 6. Demo kalitesi öncelikli: görünür her buton çalışmalı, her liste yükleniyor/hata/boş durumunu göstermeli.
+
+## Kadro verisini güncelleme
+
+- Tek kaynak `tool/firestore/squad.json`: kulüp sitesindeki A Takımı, Teknik Kadro ve Destek Ekibi sayfaları. Görseller sitedeki kart görselleri (isim ve numara üzerinde basılı).
+- Mevkiler sitedeki gibi: yalnızca kaleciler `Kaleci`, diğer oyuncularda boş. `order` alanı sitedeki sıradır.
+- `tool/firestore/sync_squad.mjs` Firestore'u JSON ile birebir eşitler: belge kimlikleri isimden türetilir (`erkan-anapa`), listede olmayan kayıtlar silinir. Harici paket kullanmaz.
+- Önce argümansız çalıştırıp değişiklik listesini kontrol et; yazmak için servis hesabıyla `--apply`.

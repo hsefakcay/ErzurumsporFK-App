@@ -1,0 +1,366 @@
+{
+  "_source": "https://erzurumsporfk.org/atakimi/, /teknik-kadro/, /destek-ekibi/ (12 Aralık 2026)",
+  "_note": "Mevkiler sitedeki gibi: yalnızca kaleciler işaretli. Sıra (order) sitedeki sıradır.",
+  "players": [
+    {
+      "id": "ertugrul-taskiran",
+      "name": "Ertuğrul Taşkıran",
+      "jerseyNumber": 1,
+      "position": "Kaleci",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/ertugrul-taskiran-713x1024.png"
+    },
+    {
+      "id": "erkan-anapa",
+      "name": "Erkan Anapa",
+      "jerseyNumber": 17,
+      "position": "Kaleci",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/erkan-anapa-713x1024.png"
+    },
+    {
+      "id": "matija-orbanic",
+      "name": "Matija Orbanic",
+      "jerseyNumber": 31,
+      "position": "Kaleci",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/matija-orbanic-713x1024.png"
+    },
+    {
+      "id": "evren-celik",
+      "name": "Evren Çelik",
+      "jerseyNumber": 52,
+      "position": "Kaleci",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/EVREN-CELIK-713x1024.png"
+    },
+    {
+      "id": "festy-ebosele",
+      "name": "Festy Ebosele",
+      "jerseyNumber": 2,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/festy-ebosele-713x1024.png"
+    },
+    {
+      "id": "yakup-kirtay",
+      "name": "Yakup Kırtay",
+      "jerseyNumber": 3,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/yakup-kirtay-713x1024.png"
+    },
+    {
+      "id": "amar-gerxhaliu",
+      "name": "Amar Gerxhaliu",
+      "jerseyNumber": 4,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/amar-gerxhaliu-713x1024.png"
+    },
+    {
+      "id": "brandon-baiye",
+      "name": "Brandon Baiye",
+      "jerseyNumber": 6,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/brandon-baiye-713x1024.png"
+    },
+    {
+      "id": "ilkan-sever",
+      "name": "İlkan Sever",
+      "jerseyNumber": 7,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/ilkan-sever-713x1024.png"
+    },
+    {
+      "id": "sefa-akgun",
+      "name": "Sefa Akgün",
+      "jerseyNumber": 8,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/sefa-akgun-713x1024.png"
+    },
+    {
+      "id": "gyrano-kerk",
+      "name": "Gyrano Kerk",
+      "jerseyNumber": 9,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/gyrano-kerk-713x1024.png"
+    },
+    {
+      "id": "eren-tozlu",
+      "name": "Eren Tozlu",
+      "jerseyNumber": 10,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/eren-tozlu-713x1024.png"
+    },
+    {
+      "id": "guram-giorbelidze",
+      "name": "Guram Giorbelidze",
+      "jerseyNumber": 15,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/guram-giorbelidze-713x1024.png"
+    },
+    {
+      "id": "nihad-mujakic",
+      "name": "Nihad Mujakic",
+      "jerseyNumber": 18,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/nihad-mujakic-713x1024.png"
+    },
+    {
+      "id": "ibrahim-diabate",
+      "name": "Ibrahim Diabate",
+      "jerseyNumber": 19,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/ibrahim-diabate-713x1024.png"
+    },
+    {
+      "id": "miguel-cardoso",
+      "name": "Miguel Cardoso",
+      "jerseyNumber": 20,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/cardoso-713x1024.png"
+    },
+    {
+      "id": "emirhan-acar",
+      "name": "Emirhan Acar",
+      "jerseyNumber": 21,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/EMIRHAN-ACAR-713x1024.png"
+    },
+    {
+      "id": "mustafa-yumlu",
+      "name": "Mustafa Yumlu",
+      "jerseyNumber": 22,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/mustafa-yumlu-713x1024.png"
+    },
+    {
+      "id": "cengizhan-bayrak",
+      "name": "Cengizhan Bayrak",
+      "jerseyNumber": 23,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/cengizhan-bayrak-713x1024.png"
+    },
+    {
+      "id": "omer-arda-kara",
+      "name": "Ömer Arda Kara",
+      "jerseyNumber": 25,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/OMER-ARDA-KARA-1-713x1024.png"
+    },
+    {
+      "id": "elisha-owusu",
+      "name": "Elisha Owusu",
+      "jerseyNumber": 42,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/elisha-owusu-713x1024.png"
+    },
+    {
+      "id": "orhan-ovacikli",
+      "name": "Orhan Ovacıklı",
+      "jerseyNumber": 53,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/orhan-ovacikli-713x1024.png"
+    },
+    {
+      "id": "martin-rodriguez",
+      "name": "Martin Rodriguez",
+      "jerseyNumber": 65,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/martin-rodriguez-713x1024.png"
+    },
+    {
+      "id": "lawrence-agyekum",
+      "name": "Lawrence Agyekum",
+      "jerseyNumber": 77,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/LAWRENCE-AGYEKUM-713x1024.png"
+    },
+    {
+      "id": "nariman-akhundzada",
+      "name": "Nariman Akhundzada",
+      "jerseyNumber": 90,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/nariman-akhundzada-713x1024.png"
+    },
+    {
+      "id": "mustafa-fettahoglu",
+      "name": "Mustafa Fettahoğlu",
+      "jerseyNumber": 99,
+      "position": "",
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/mustafa-fettahoglu-713x1024.png"
+    }
+  ],
+  "staffs": [
+    {
+      "id": "serkan-ozbalta",
+      "name": "Serkan Özbalta",
+      "role": "Teknik Direktör",
+      "isSupportStaff": false,
+      "order": 0,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/serkan-ozbalta-713x1024.png"
+    },
+    {
+      "id": "ziya-akceken",
+      "name": "Ziya Akçeken",
+      "role": "Yardımcı Antrenör",
+      "isSupportStaff": false,
+      "order": 1,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/ziya-akceken-713x1024.png"
+    },
+    {
+      "id": "temel-domacoglu",
+      "name": "Temel Domaçoğlu",
+      "role": "Kaleci Antrenörü",
+      "isSupportStaff": false,
+      "order": 2,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/temel-domacoglu-713x1024.png"
+    },
+    {
+      "id": "fatih-akturk",
+      "name": "Fatih Aktürk",
+      "role": "Atletik ve Performans Antrenörü",
+      "isSupportStaff": false,
+      "order": 3,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/fatih-akturk-713x1024.png"
+    },
+    {
+      "id": "suat-maden",
+      "name": "Suat Maden",
+      "role": "Maç ve Performans Analizi Antrenörü",
+      "isSupportStaff": false,
+      "order": 4,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/suat-maden-713x1024.png"
+    },
+    {
+      "id": "serkan-erbay",
+      "name": "Serkan Erbay",
+      "role": "Yardımcı Antrenör",
+      "isSupportStaff": false,
+      "order": 5,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/serkan-erbay-713x1024.png"
+    },
+    {
+      "id": "levent-kula",
+      "name": "Levent Kula",
+      "role": "Maç ve Performans Analizi Antrenörü",
+      "isSupportStaff": false,
+      "order": 6,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/levent-kula-713x1024.png"
+    },
+    {
+      "id": "serkan-zaimoglu",
+      "name": "Serkan Zaimoğlu",
+      "role": "Kulüp Antrenörü",
+      "isSupportStaff": false,
+      "order": 7,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/serkan-zaimoglu-713x1024.png"
+    },
+    {
+      "id": "ayhan-sogutlu",
+      "name": "Ayhan Söğütlü",
+      "role": "Kulüp Antrenörü",
+      "isSupportStaff": false,
+      "order": 8,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/ayhan-sogutlu-713x1024.png"
+    },
+    {
+      "id": "gokhan-atasever",
+      "name": "Gökhan Atasever",
+      "role": "Kulüp Antrenörü",
+      "isSupportStaff": false,
+      "order": 9,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/09/gokhan-atasever-713x1024.png"
+    },
+    {
+      "id": "salih-kiriska",
+      "name": "Salih Kırışka",
+      "role": "Fizyoterapist",
+      "isSupportStaff": true,
+      "order": 0,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/08/SALIH-KIRISKA.png"
+    },
+    {
+      "id": "ahmet-saygin",
+      "name": "Ahmet Saygın",
+      "role": "Masör",
+      "isSupportStaff": true,
+      "order": 1,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/08/AHMET-SAYGIN.png"
+    },
+    {
+      "id": "ramazan-keles",
+      "name": "Ramazan Keleş",
+      "role": "Masör",
+      "isSupportStaff": true,
+      "order": 2,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/08/RAMAZAN-KELES.png"
+    },
+    {
+      "id": "selim-burma",
+      "name": "Selim Burma",
+      "role": "Masör",
+      "isSupportStaff": true,
+      "order": 3,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/08/SELIM-BURMA.png"
+    },
+    {
+      "id": "gorkem-tezel",
+      "name": "Görkem Tezel",
+      "role": "Diyetisyen",
+      "isSupportStaff": true,
+      "order": 4,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/08/GORKEM-TEZEL.png"
+    },
+    {
+      "id": "yusuf-taha-ansin",
+      "name": "Yusuf Taha Anşin",
+      "role": "Tercüman",
+      "isSupportStaff": true,
+      "order": 5,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/08/YUSUF-TAHA-ANSIN.png"
+    },
+    {
+      "id": "dursun-ali-taysi",
+      "name": "Dursun Ali Tayşi",
+      "role": "Basın ve İletişim Sorumlusu",
+      "isSupportStaff": true,
+      "order": 6,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/08/DURSUN-ALI-TAYSI.png"
+    },
+    {
+      "id": "yilmaz-gurlu",
+      "name": "Yılmaz Gürlü",
+      "role": "Kulüp Medya",
+      "isSupportStaff": true,
+      "order": 7,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/08/YILMAZ-GURLU.png"
+    },
+    {
+      "id": "taner-altay",
+      "name": "Taner Altay",
+      "role": "Malzeme Sorumlusu",
+      "isSupportStaff": true,
+      "order": 8,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/08/TANER-ALTAY.png"
+    },
+    {
+      "id": "kadir-uzun",
+      "name": "Kadir Uzun",
+      "role": "Malzeme Sorumlusu",
+      "isSupportStaff": true,
+      "order": 9,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/08/KADIR-UZUN.png"
+    },
+    {
+      "id": "adem-akyurek",
+      "name": "Adem Akyürek",
+      "role": "Malzeme Sorumlusu",
+      "isSupportStaff": true,
+      "order": 10,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/08/ADEM-AKYUREK.png"
+    },
+    {
+      "id": "tufan-karadag",
+      "name": "Tufan Karadağ",
+      "role": "Takım Şoförü",
+      "isSupportStaff": true,
+      "order": 11,
+      "imageUrl": "https://erzurumsporfk.org/wp-content/uploads/2026/08/TUFAN-KARADAG.png"
+    }
+  ]
+}
