@@ -28,14 +28,15 @@ Clean Architecture + Repository Pattern. Bağımlılıklar `main.dart` içinde e
 lib/
 ├── core/           # constants (AppConstants, AppAssets, AppUrls, AppSpacing, AppRadius), theme (AppColors, AppTextStyles, AppTheme)
 ├── data/
-│   └── repositories/   # Firebase*, Mock*, WordPressNewsRepository, MatchRepository & StandingsRepository (TheSportsDB)
+│   └── repositories/   # FirebaseSquadRepository, WordPressNews/ClubRepository, StaticShopRepository, Match & StandingsRepository (TheSportsDB), Mock*
 ├── domain/
 │   ├── models/         # Match, LeagueInfo, NewsArticle, Player, StaffMember, Product, Standing, BoardMember, Facility
 │   └── repositories/   # repositories.dart → tüm I*Repository arayüzleri
-├── presentation/
-│   ├── pages/          # home, fixture, squad, shop, wallpapers, about, splash, main_shell.dart
-│   └── widgets/        # ortak widget'lar, drawer, app bar, bottom nav
-└── scripts/        # Firestore'a oyuncu/personel import script'leri
+└── presentation/
+    ├── pages/          # home, fixture, squad, shop, board, facilities, wallpapers, about, splash, main_shell.dart
+    └── widgets/        # ortak widget'lar, durum görünümleri, drawer, app bar, bottom nav
+tool/
+└── firestore/      # squad.json + sync_squad.mjs (kadroyu Firestore'a senkronlar, Node)
 ```
 
 Kurallar:
@@ -54,8 +55,9 @@ Kurallar:
   - Ücretsiz anahtarın limitleri var. Ücretli plana geçiş yalnızca kulüp onayından sonra. Ücretli API anahtarı ekleme, repoya da yazma.
 - **Kulüp sitesi (WordPress REST API)**: haberler `https://erzurumsporfk.org/wp-json/wp/v2/posts` adresinden canlı okunur (`ClubSiteApi`, `WordPressNewsRepository`). En yeni yazı öne çıkan haber olur. Haber için Firestore'a veri girilmez; siteye girilen haber uygulamada görünür.
   - Yönetim kurulu (`yonetim` sayfası) ve tesisler (`kulup-tesisleri`, `tesisler` sayfaları) da aynı API'nin `pages` uç noktasından okunur (`WordPressClubRepository`). Yönetim sayfası "Team Members" eklentisinin HTML'iyle (`tmm_member`) parse ediliyor; site teması değişirse `BoardMember.listFromWordPressHtml` güncellenmeli.
-- **Firebase** (proje: `erzurumspor-app`): Firestore'da oyuncu ve personel koleksiyonları; Storage görseller için. Eski `news` koleksiyonu artık okunmuyor.
-- **Mock**: `MockShopRepository` (mağaza ürünleri), diğer Mock* sınıfları test/yedek amaçlı.
+- **Firebase** (proje: `erzurumspor-app`): Firestore'da oyuncu ve personel koleksiyonları (`teams/erzurumspor/players`, `staffs`). Görseller Storage'da değil, kulüp sitesinden doğrudan çekilir. Eski `news` koleksiyonu artık okunmuyor.
+- **Mağaza**: `StaticShopRepository` erzurumsporfkstore.org'daki güncel formaları (görsel + ad + ürün linki) listeler; fiyat gösterilmez, "Hemen Al" ürün sayfasını açar. Mağazada ürün değişince bu liste elle güncellenir.
+- **Mock**: `MockMatchRepository`, `MockNewsRepository`, `MockSquadRepository` test/yedek amaçlı; uygulamada kullanılmıyor.
 - **Dış linkler**: Store `https://erzurumsporfkstore.org/`. Biletler: kombine → passo.com.tr, maç bileti/SSS → passolig.com.tr.
 
 ## Güvenlik ve sınırlar
