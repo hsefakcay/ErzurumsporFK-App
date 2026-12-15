@@ -31,10 +31,10 @@ lib/
 ├── data/
 │   └── repositories/   # FirebaseSquadRepository, WordPressNews/ClubRepository, StaticShopRepository, Match & StandingsRepository (TheSportsDB), Mock*
 ├── domain/
-│   ├── models/         # Match, LeagueInfo, NewsArticle, Player, StaffMember, Product, Standing, BoardMember, Facility
+│   ├── models/         # Match, LeagueInfo, NewsArticle, NewsPage, Player, StaffMember, Product, Standing, BoardMember, Facility
 │   └── repositories/   # repositories.dart → tüm I*Repository arayüzleri
 └── presentation/
-    ├── pages/          # home, fixture, squad, shop, board, facilities, wallpapers, about, splash, main_shell.dart
+    ├── pages/          # home, all_news, news_detail, fixture, squad, shop, board, facilities, wallpapers, about, splash, main_shell.dart
     └── widgets/        # ortak widget'lar, durum görünümleri, drawer, app bar, bottom nav
 tool/
 └── firestore/      # squad.json + sync_squad.mjs (kadroyu Firestore'a senkronlar, Node)

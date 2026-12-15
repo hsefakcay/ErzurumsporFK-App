@@ -1,7 +1,7 @@
 # Erzurumspor FK Mobil Uygulaması — Yol Haritası
 
 > Hedef: Kulüp yöneticilerine **yüz yüze gösterilebilecek**, gerçek veriyle çalışan, "bunu yarın yayına alabiliriz" dedirtecek bir demo hazırlamak.
-> Hazırlayan: Hüseyin Sefa Akçay · Son güncelleme: 9 Aralık 2026
+> Hazırlayan: Hüseyin Sefa Akçay · Son güncelleme: 15 Aralık 2026
 
 ## Zaman çerçevesi
 
@@ -27,14 +27,14 @@ Kural: Bir faz bitmeden sonrakine geçme. Her fazın sonunda `git commit` + `git
 
 **Eksikler / sorunlar**
 - [x] Local değişiklikler GitHub'a gönderilmemiş (GitHub'daki sürüm hâlâ mock maç verisi kullanıyor)
-- [ ] Haber detay sayfası yok — haber kartları tıklanmıyor, "Detayları Gör" ve "Tümünü Gör" butonları boş
+- [x] Haber detay sayfası yok — haber kartları tıklanmıyor, "Detayları Gör" ve "Tümünü Gör" butonları boş (detay sayfası ve "Tüm Haberler" eklendi)
 - [x] Drawer'da "Yönetim Kurulu", "Tesisler" sayfaları eklendi (kulüp sitesinden canlı). "Başarılar" kulüp sitesinde kaynak olmadığı için menüden kaldırıldı
 - [x] `AppConstants` eski: `Trendyol 1. Lig`, `2023/2024`
 - [x] `pubspec.yaml` açıklaması ve README "resmi uygulama" diyor — kulüp onayı olmadan **konsept/taraftar uygulaması** olarak etiketlenmeli
-- [ ] Bilet bölümü yok (kulüp sitesinde Passo / Passolig yönlendirmeleri var)
+- [x] Bilet bölümü yok (kulüp sitesinde Passo / Passolig yönlendirmeleri var) — sıradaki maç kartında Passo butonu var
 - [ ] Bildirim (push) yok
-- [ ] Kulüp personelinin içerik girebileceği yönetim paneli yok (veri şu an `lib/scripts/` içindeki import script'leriyle giriliyor)
-- [ ] Kadro verisi 2025 sonbaharından; Süper Lig kadrosu ve görseller güncellenmeli
+- [ ] Kulüp personelinin içerik girebileceği yönetim paneli yok. Haberler, yönetim kurulu ve tesisler zaten kulüp sitesinden canlı geliyor; kadro `tool/firestore/sync_squad.mjs` ile giriliyor
+- [x] Kadro verisi 2025 sonbaharından; Süper Lig kadrosu ve görseller güncellenmeli (2026-27 kadrosu Firestore'da, 12 Aralık 2026)
 - [x] Firestore güvenlik kuralları (`firestore.rules`) repoda yok
 - [ ] Testler yok (`test/widget_test.dart` placeholder) — model/repository unit testleri eklendi; widget testleri Faz 1'de
 - [ ] Hata/boş durum yönetimi tutarsız (repository'ler hataları yutuyor, standings `rethrow` ediyor); pull-to-refresh yok
@@ -57,11 +57,11 @@ Kural: Bir faz bitmeden sonrakine geçme. Her fazın sonunda `git commit` + `git
 Görüşmede yöneticinin elinde telefonla gezineceği akışlar kusursuz olmalı.
 
 - [x] **Haber detay sayfası:** görsel, başlık, kategori, tarih, içerik; paylaş butonu
-- [ ] **Tüm haberler sayfası:** kategori filtresi (sitedeki kategoriler: Kulüp, Maç, Transfer, Antrenman, Sağlık Raporu, Basın Açıklamaları, Taraftar)
+- [x] **Tüm haberler sayfası:** kategori filtresi (sitedeki kategoriler: Kulüp, Maç, Transfer, Antrenman, Sağlık Raporu, Basın Açıklamaları, Taraftar), sayfa sayfa yükleme, aşağı çekerek yenileme
 - [ ] **Maç detay sayfası:** skor, tarih/saat, stat, (API veriyorsa) goller/kartlar
-- [ ] **Bilet:** kombine → passo.com.tr, maç bileti / SSS → passolig.com.tr (kulüp sitesindeki linklerle aynı)
-- [ ] **Güncel Süper Lig kadrosu:** import script'lerini güncelle. Görseller kulüp sitesinden doğrudan çekilir; Firebase Storage'a taşınmaz (karar: 12 Aralık 2026 — kulüp içeriği tek kaynaktan, ek maliyet ve senkron yükü olmadan)
-- [ ] Drawer'daki boş sayfalar: Yönetim Kurulu, Tesisler (Yüksek İrtifa Kamp Merkezi dahil), Başarılar — kulüp sitesindeki Kurumsal/Tesisler içeriğinden
+- [ ] **Bilet:** kombine → passo.com.tr, maç bileti / SSS → passolig.com.tr (kulüp sitesindeki linklerle aynı). Passo butonu var; Passolig (maç bileti/SSS) linki henüz yok
+- [x] **Güncel Süper Lig kadrosu:** import script'lerini güncelle. Görseller kulüp sitesinden doğrudan çekilir; Firebase Storage'a taşınmaz (karar: 12 Aralık 2026 — kulüp içeriği tek kaynaktan, ek maliyet ve senkron yükü olmadan)
+- [x] Drawer'daki boş sayfalar: Yönetim Kurulu, Tesisler (Yüksek İrtifa Kamp Merkezi dahil) — kulüp sitesinden canlı. Başarılar için sitede kaynak yok, menüden kaldırıldı
 - [ ] Yükleniyor / hata / boş durumları için ortak widget'lar; tüm listelerde pull-to-refresh
 - [ ] Açılış performansı: splash süresi, görsel önbellek
 
@@ -70,7 +70,7 @@ Görüşmede yöneticinin elinde telefonla gezineceği akışlar kusursuz olmal�
 Kulübün "web sitemiz zaten var" itirazına cevap verecek kısım.
 
 - [ ] **Push bildirimleri (FCM):** konu (topic) bazlı — `mac` (maç başladı/bitti/gol), `haber`, `transfer`, `bilet`. Kullanıcı ayarlardan seçebilsin. Demo için bildirimler Firebase Console'dan manuel gönderilebilir (ek maliyet yok)
-- [ ] **Yönetim paneli (MVP):** Flutter Web, aynı repo (ayrı giriş noktası, ör. `lib/admin/main_admin.dart`). Firebase Auth ile giriş, haber ekle/düzenle/sil, öne çıkan haber seç, kadro güncelle, görsel yükle (Storage). Panel = kulübün kendi içeriğini yönetebilmesi → bağımlılık yok. Web platformu repodan kaldırıldı; panele başlarken `flutter create --platforms=web .` ve `flutterfire configure` ile geri eklenmeli
+- [ ] **Yönetim paneli (MVP):** Flutter Web, aynı repo (ayrı giriş noktası, ör. `lib/admin/main_admin.dart`). Firebase Auth ile giriş, kadro güncelle (bugün `sync_squad.mjs` ile yapılan iş). Haberler kulüp sitesinin WordPress panelinden yönetildiği için panelde haber ekleme gerekmez (karar: 15 Aralık 2026). Panel = kulübün kendi içeriğini yönetebilmesi → bağımlılık yok. Web platformu repodan kaldırıldı; panele başlarken `flutter create --platforms=web .` ve `flutterfire configure` ile geri eklenmeli
 - [ ] **Maç günü kartı:** ana sayfada maç gününe geri sayım, bilet butonu, stat bilgisi
 - [x] (Opsiyonel) Mağaza: mock ürünler yerine erzurumsporfkstore.org'a derin linkli öne çıkan ürünler (2026-27 formaları)
 
@@ -116,6 +116,6 @@ Emek boşa gitmez: README'yi "konsept uygulama" olarak bırak, videoyu ve ekran 
 
 - [ ] Uygulama 3 dakikalık gezintide hiç boş ekran / çalışmayan buton göstermiyor
 - [ ] Tüm veriler gerçek ve güncel (Süper Lig, güncel kadro, son haberler)
-- [ ] Bir haberi panelden ekleyip 1 dakika içinde uygulamada gösterebiliyorum
+- [ ] Kulüp sitesine girilen bir haberi en geç 10 dakika içinde uygulamada gösterebiliyorum (yeni açılışta hemen)
 - [ ] Bir bildirimi canlı olarak telefona gönderebiliyorum
 - [ ] Video, teklif PDF'i ve test linkleri hazır
