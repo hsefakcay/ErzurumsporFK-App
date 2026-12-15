@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
-import '../../../../core/constants/app_constants.dart';
-import '../../../../domain/models/news_article.dart';
-import '../../../widgets/common_widgets.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_text_styles.dart';
+import '../../core/constants/app_constants.dart';
+import '../../domain/models/news_article.dart';
+import 'common_widgets.dart';
 
 /// Haber kartı widget'ı.
 /// Haber listesindeki her bir haber öğesini gösterir; dokununca [onTap] çağrılır.

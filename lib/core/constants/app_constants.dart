@@ -42,6 +42,22 @@ abstract final class ClubSiteApi {
 
   /// Ana sayfada gösterilecek haber sayısı (öne çıkan dahil).
   static const int newsCount = 20;
+
+  /// "Tüm Haberler" sayfasında bir seferde yüklenen haber sayısı.
+  static const int newsPageSize = 20;
+
+  /// Uygulamadaki haber kategorilerinin sitedeki WordPress kategori kimlikleri.
+  /// Kimlikler `/wp-json/wp/v2/categories` adresinden alındı; sitede kategori
+  /// eklenir veya silinirse güncellenmeli.
+  static const Map<String, List<int>> newsCategoryIds = {
+    'Kulüp': [9, 8, 16], // Kulüp haberleri, Önemli Günler, Bilgi
+    'Maç': [5, 10], // Maç Haberleri, Maç Resimleri
+    'Transfer': [1],
+    'Antrenman': [3],
+    'Sağlık Raporu': [14],
+    'Basın Açıklamaları': [6],
+    'Taraftar': [4],
+  };
 }
 
 /// TheSportsDB API yapılandırması.
