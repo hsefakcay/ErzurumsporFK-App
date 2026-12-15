@@ -25,9 +25,24 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
   assets:
     - assets/images/
     - assets/images/wallpapers/
+
+# Uygulama ikonu: `dart run flutter_launcher_icons` iOS ve Android ikonlarını üretir.
+# Kaynaklar assets/icon/ altında (kulüp logosu); logo değişirse yeniden çalıştır.
+flutter_launcher_icons:
+  ios: true
+  android: true
+  image_path: assets/icon/app_icon.png
+  remove_alpha_ios: true
+  background_color_ios: "#131313"
+  adaptive_icon_background: "#131313"
+  adaptive_icon_foreground: assets/icon/app_icon_foreground.png
+  # Ön plan görseli zaten güvenli alana göre küçültüldü; ek boşluk bırakma.
+  adaptive_icon_foreground_inset: 0
+  min_sdk_android: 21
