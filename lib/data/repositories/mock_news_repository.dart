@@ -1,4 +1,5 @@
 import '../../domain/models/news_article.dart';
+import '../../domain/models/news_page.dart';
 import '../../domain/repositories/repositories.dart';
 
 /// Mock veri kaynağı - INewsRepository implementasyonu.
@@ -14,6 +15,18 @@ class MockNewsRepository implements INewsRepository {
           'https://lh3.googleusercontent.com/aida-public/AB6AXuBFggM7f_V7uPuKYoOk3IpFD5PtyrK3iqTZtgwcLOscolfiDDIeqRiccWVemxWjJruNxAXDCxm9PlufbmZVt9NrWhJHjxYucK3MVXwdKYqtm1UtxNvpOh0UmDvf4vAlJ5NWW1WptSxgki2dlTuFHvVfi73aJGTg1kkaAe9f8RGUdBEp_LY19NZ3kUgw7neMvPCG0YCj4P-9a8xwJCm_gUCuIkGFSiKvdjbG6nhhWkgE7Y5aYVfLLND9Wpz2_tFocdmyUKg6jnf8Vgs',
       timeAgo: 'Bugün',
       publishedAt: null,
+    );
+  }
+
+  @override
+  Future<NewsPage> getNewsPage({int page = 1, String? category}) async {
+    if (page > 1) return NewsPage.empty;
+    final articles = await getLatestNews();
+    return NewsPage(
+      articles: category == null
+          ? articles
+          : articles.where((a) => a.category == category).toList(),
+      hasMore: false,
     );
   }
 

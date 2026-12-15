@@ -62,6 +62,17 @@ class NewsArticle {
     );
   }
 
+  /// "Tüm Haberler" sayfasındaki filtre sırası.
+  static const List<String> categories = [
+    'Kulüp',
+    'Maç',
+    'Transfer',
+    'Antrenman',
+    'Sağlık Raporu',
+    'Basın Açıklamaları',
+    'Taraftar',
+  ];
+
   /// Uygulamada gösterilen kategoriler, öncelik sırasıyla. Sitedeki bir yazı birden çok
   /// kategoride olabiliyor (ör. hem "Kulüp haberleri" hem "Transfer Haberleri");
   /// en belirleyici olanı seçilir.

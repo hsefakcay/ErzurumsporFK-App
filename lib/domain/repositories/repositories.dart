@@ -1,6 +1,7 @@
 import '../models/board_member.dart';
 import '../models/facility.dart';
 import '../models/news_article.dart';
+import '../models/news_page.dart';
 import '../models/match.dart';
 import '../models/player.dart';
 import '../models/staff_member.dart';
@@ -13,6 +14,11 @@ import '../models/league_info.dart';
 abstract interface class INewsRepository {
   Future<List<NewsArticle>> getLatestNews();
   Future<NewsArticle?> getFeaturedNews();
+
+  /// Haberleri sayfa sayfa getirir ([page] 1'den başlar). [category] verilirse
+  /// yalnızca o kategori (bkz. `NewsArticle.categories`). Ağ hatasında hata fırlatır;
+  /// ekran "Tekrar dene" gösterebilsin diye boş liste dönülmez.
+  Future<NewsPage> getNewsPage({int page = 1, String? category});
 }
 
 abstract interface class IMatchRepository {

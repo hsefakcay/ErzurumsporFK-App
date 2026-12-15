@@ -5,10 +5,11 @@ import '../../../domain/models/news_article.dart';
 import '../../../domain/models/match.dart';
 import '../../../domain/models/match_spotlight.dart';
 import '../../../domain/repositories/repositories.dart';
+import '../all_news/all_news_page.dart';
 import '../news_detail/news_detail_page.dart';
 import 'widgets/featured_banner.dart';
 import 'widgets/home_match_card.dart';
-import 'widgets/news_card.dart';
+import '../../widgets/news_card.dart';
 import 'widgets/section_header.dart';
 
 /// Ana sayfa.
@@ -139,7 +140,11 @@ class _HomePageState extends State<HomePage> {
       icon: Icons.article_outlined,
       title: 'Son Haberler',
       trailing: TextButton(
-        onPressed: () {},
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => AllNewsPage(newsRepository: widget.newsRepository),
+          ),
+        ),
         child: Text(
           'Tümünü Gör',
           style: AppTextStyles.labelMd.copyWith(color: AppColors.primary.withValues(alpha: 0.8)),
