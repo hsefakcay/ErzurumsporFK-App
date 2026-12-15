@@ -62,9 +62,10 @@ class _HomePageState extends State<HomePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Sıradaki maç ilk ekranda görünsün diye en üstte; öne çıkan haber altında.
+          _buildNextMatchSection(),
           _buildFeaturedSection(),
           const SizedBox(height: 32),
-          _buildNextMatchSection(),
           _buildNewsHeader(),
           const SizedBox(height: 16),
           _buildNewsList(),
