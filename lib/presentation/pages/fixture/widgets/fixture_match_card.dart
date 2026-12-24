@@ -18,12 +18,15 @@ class FixtureMatchCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GlassCard(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(
         children: [
           // Hafta ve tarih etiketi
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.smd,
+              vertical: AppSpacing.xs,
+            ),
             decoration: BoxDecoration(
               color: AppColors.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(50),
@@ -39,7 +42,7 @@ class FixtureMatchCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.lg),
           // Takımlar
           Row(
             children: [
@@ -53,7 +56,7 @@ class FixtureMatchCard extends StatelessWidget {
                       isErzurum: match.homeTeam.toLowerCase().contains('erzurum'),
                       size: 56,
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: AppSpacing.xs),
                     Text(
                       match.homeTeamShort,
                       style: AppTextStyles.headlineMd.copyWith(fontSize: 18),
@@ -73,7 +76,7 @@ class FixtureMatchCard extends StatelessWidget {
                         fontSize: 28,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: AppSpacing.xs),
                     Text(
                       match.stadium,
                       style: AppTextStyles.bodyMd.copyWith(
@@ -97,7 +100,7 @@ class FixtureMatchCard extends StatelessWidget {
                       isErzurum: match.awayTeam.toLowerCase().contains('erzurum'),
                       size: 56,
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: AppSpacing.xs),
                     Text(
                       match.awayTeamShort,
                       style: AppTextStyles.headlineMd.copyWith(fontSize: 18),
@@ -107,7 +110,7 @@ class FixtureMatchCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.lg),
           GoldButton(
             label: 'Bilet Al',
             onPressed: () => ExternalLink.open(context, AppUrls.tickets),

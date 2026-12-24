@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../domain/models/staff_member.dart';
@@ -30,7 +31,7 @@ class SupportStaffList extends StatelessWidget {
           final isLast = e.key == staff.length - 1;
           final s = e.value;
           return Container(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(AppSpacing.md),
             decoration: isLast
                 ? null
                 : BoxDecoration(
@@ -41,7 +42,7 @@ class SupportStaffList extends StatelessWidget {
             child: Row(
               children: [
                 Icon(_iconForRole(s.role), color: AppColors.onSurfaceVariant),
-                const SizedBox(width: 16),
+                const SizedBox(width: AppSpacing.md),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

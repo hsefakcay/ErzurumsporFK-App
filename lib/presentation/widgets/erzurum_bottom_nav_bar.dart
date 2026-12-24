@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 
@@ -81,7 +82,7 @@ class _NavItem extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.smd, vertical: AppSpacing.xxs),
         decoration: isActive
             ? BoxDecoration(
                 color: AppColors.primaryContainer.withValues(alpha: 0.1),
@@ -93,7 +94,7 @@ class _NavItem extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, color: color, size: 24),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.xs),
             Text(label.toUpperCase(), style: AppTextStyles.labelSm.copyWith(color: color)),
           ],
         ),

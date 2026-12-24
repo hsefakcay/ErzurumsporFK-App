@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../domain/models/standing.dart';
 import 'standing_zone_style.dart';
@@ -18,8 +19,8 @@ class StandingsLegend extends StatelessWidget {
 
     final style = AppTextStyles.labelSm.copyWith(fontSize: 10);
     return Wrap(
-      spacing: 16,
-      runSpacing: 8,
+      spacing: AppSpacing.md,
+      runSpacing: AppSpacing.sm,
       children: [
         for (final zone in zones) _LegendItem(color: zone.color, label: zone.label, style: style),
       ],
@@ -44,7 +45,7 @@ class _LegendItem extends StatelessWidget {
           height: 8,
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
-        const SizedBox(width: 4),
+        const SizedBox(width: AppSpacing.xs),
         Text(label, style: style),
       ],
     );

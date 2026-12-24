@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../utils/external_link.dart';
@@ -11,7 +12,7 @@ class DrawerContactSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerHigh.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(12),
@@ -22,7 +23,7 @@ class DrawerContactSection extends StatelessWidget {
         children: [
           // Kulüp adı
           Text('Erzurumspor FK', style: AppTextStyles.brandSubTitle),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.md),
           // Telefon
           _ContactRow(
             icon: Icons.phone_rounded,
@@ -30,10 +31,10 @@ class DrawerContactSection extends StatelessWidget {
             value: '0442 233 63 61',
             onTap: () => ExternalLink.open(context, 'tel:+904422336361'),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.smd),
           // Faks
           const _ContactRow(icon: Icons.fax_rounded, label: 'Faks', value: '0442 234 56 12'),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.smd),
           // E-posta
           _ContactRow(
             icon: Icons.email_rounded,
@@ -41,9 +42,9 @@ class DrawerContactSection extends StatelessWidget {
             value: 'info@erzurumsporfk.org',
             onTap: () => ExternalLink.open(context, 'mailto:info@erzurumsporfk.org'),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.xs),
           Padding(
-            padding: const EdgeInsets.only(left: 36),
+            padding: const EdgeInsets.only(left: _ContactRow.textIndent),
             child: GestureDetector(
               onTap: () => ExternalLink.open(context, 'mailto:b.bld.erzurumspor@hotmail.com'),
               child: Text(
@@ -57,7 +58,7 @@ class DrawerContactSection extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.smd),
           // Adres
           _ContactRow(
             icon: Icons.location_on_rounded,
@@ -81,6 +82,11 @@ class _ContactRow extends StatelessWidget {
   final String value;
   final VoidCallback? onTap;
 
+  static const double _iconBoxSize = 28;
+
+  /// Metnin başladığı yer; satır altına eklenen metinler buna hizalanır.
+  static const double textIndent = _iconBoxSize + AppSpacing.smd;
+
   const _ContactRow({required this.icon, required this.label, required this.value, this.onTap});
 
   @override
@@ -91,15 +97,15 @@ class _ContactRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 28,
-            height: 28,
+            width: _iconBoxSize,
+            height: _iconBoxSize,
             decoration: BoxDecoration(
               color: AppColors.primary.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Icon(icon, color: AppColors.primaryContainer, size: 14),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: AppSpacing.smd),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,7 +118,7 @@ class _ContactRow extends StatelessWidget {
                     letterSpacing: 1,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSpacing.xxs),
                 Text(
                   value,
                   style: AppTextStyles.bodySm.copyWith(
@@ -126,7 +132,7 @@ class _ContactRow extends StatelessWidget {
           ),
           if (onTap != null)
             Padding(
-              padding: const EdgeInsets.only(top: 2),
+              padding: const EdgeInsets.only(top: AppSpacing.xxs),
               child: Icon(
                 Icons.open_in_new_rounded,
                 color: AppColors.onSurfaceVariant.withValues(alpha: 0.3),

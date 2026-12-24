@@ -31,13 +31,13 @@ class ErzurumAppBar extends StatelessWidget implements PreferredSizeWidget {
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         child: Row(
           children: [
             ClipOval(
               child: Image.asset(AppAssets.logoPath, width: 40, height: 40, fit: BoxFit.contain),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpacing.sm),
             Text(AppConstants.appName.toUpperCase(), style: AppTextStyles.brandTitle),
             const Spacer(),
             IconButton(

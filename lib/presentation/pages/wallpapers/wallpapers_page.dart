@@ -86,12 +86,17 @@ class _WallpapersPageState extends State<WallpapersPage> {
               children: [
                 // İlerleme Çubuğu (Segmented)
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.sm,
+                  ),
                   child: Row(
                     children: List.generate(_wallpapers.length, (index) {
                       return Expanded(
                         child: Container(
-                          margin: EdgeInsets.only(right: index < _wallpapers.length - 1 ? 4 : 0),
+                          margin: EdgeInsets.only(
+                            right: index < _wallpapers.length - 1 ? AppSpacing.xs : 0,
+                          ),
                           height: 2,
                           decoration: BoxDecoration(
                             color: index == _currentPage
@@ -106,7 +111,7 @@ class _WallpapersPageState extends State<WallpapersPage> {
                 ),
                 // Başlık ve Kapat Butonu
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                   child: Row(
                     children: [
                       Text('Wallpaper 📱', style: AppTextStyles.labelLarge),

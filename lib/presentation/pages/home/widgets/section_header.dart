@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 
@@ -16,7 +17,7 @@ class SectionHeader extends StatelessWidget {
     return Row(
       children: [
         Icon(icon, color: AppColors.primaryContainer, size: 28),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppSpacing.smd),
         Expanded(child: Text(title, style: AppTextStyles.headlineMd)),
         if (trailing != null) trailing!,
       ],

@@ -25,7 +25,7 @@ class HomeMatchCard extends StatelessWidget {
     final mins = (diff.inMinutes % 60).clamp(0, 59).toString().padLeft(2, '0');
 
     return GlassCard(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(
         children: [
           // Lig ve hafta bilgisi
@@ -34,13 +34,13 @@ class HomeMatchCard extends StatelessWidget {
             style: AppTextStyles.labelMd.copyWith(color: AppColors.primary, letterSpacing: 2),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.xs),
           // Stadyum bilgisi
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Icon(Icons.location_on, size: 14, color: AppColors.onSurfaceVariant),
-              const SizedBox(width: 4),
+              const SizedBox(width: AppSpacing.xs),
               Flexible(
                 child: Text(
                   match.stadium,
@@ -50,7 +50,7 @@ class HomeMatchCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.sm),
           // Tarih
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -61,10 +61,13 @@ class HomeMatchCard extends StatelessWidget {
               style: AppTextStyles.headlineMd,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.md),
           // Takımlar
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+            padding: const EdgeInsets.symmetric(
+              vertical: AppSpacing.smd,
+              horizontal: AppSpacing.md,
+            ),
             decoration: BoxDecoration(
               color: AppColors.surfaceContainerLowest.withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(12),
@@ -82,7 +85,7 @@ class HomeMatchCard extends StatelessWidget {
                         isErzurum: match.homeTeam.toLowerCase().contains('erzurum'),
                         size: 48,
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: AppSpacing.xs),
                       Text(
                         match.homeTeamShort,
                         style: AppTextStyles.headlineMd.copyWith(fontSize: 18),
@@ -91,7 +94,7 @@ class HomeMatchCard extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.smd),
                   child: Text(
                     _hasScore ? '${match.homeScore} - ${match.awayScore}' : 'VS',
                     style: AppTextStyles.headlineLg.copyWith(
@@ -109,7 +112,7 @@ class HomeMatchCard extends StatelessWidget {
                         isErzurum: match.awayTeam.toLowerCase().contains('erzurum'),
                         size: 48,
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: AppSpacing.xs),
                       Text(
                         match.awayTeamShort,
                         style: AppTextStyles.headlineMd.copyWith(fontSize: 18),
@@ -120,7 +123,7 @@ class HomeMatchCard extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.md),
           // Oynanmamış maçta geri sayım, diğer durumlarda durum etiketi
           if (match.status != MatchStatus.upcoming)
             _StatusBadge(status: match.status)
@@ -187,7 +190,7 @@ class _CountdownDigit extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 68,
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm, horizontal: AppSpacing.xs),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(8),
@@ -207,7 +210,7 @@ class _CountdownDigit extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: AppSpacing.xxs),
           Text(
             label,
             style: AppTextStyles.labelMd.copyWith(fontSize: 10, color: AppColors.onSurfaceVariant),
@@ -225,7 +228,11 @@ class _CountdownSeparator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 20, left: 6, right: 6),
+      padding: const EdgeInsets.only(
+        bottom: AppSpacing.lg,
+        left: AppSpacing.xs,
+        right: AppSpacing.xs,
+      ),
       child: Text(':', style: AppTextStyles.headlineLg.copyWith(color: AppColors.surfaceBright)),
     );
   }

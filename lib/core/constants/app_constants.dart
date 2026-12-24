@@ -76,10 +76,7 @@ abstract final class SportsDbApi {
 /// Uygulamanın boşluk ölçeği. Padding, margin ve aralıklarda elle sayı yazmak yerine
 /// en yakın basamak kullanılır.
 abstract final class AppSpacing {
-  static const double unit = 8.0;
-  static const double gutter = 24.0;
-  static const double margin = 32.0;
-
+  static const double xxs = 2.0;
   static const double xs = 4.0;
   static const double sm = 8.0;
   static const double smd = 12.0;

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../domain/models/news_article.dart';
@@ -59,16 +60,16 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Sıradaki maç ilk ekranda görünsün diye en üstte; öne çıkan haber altında.
           _buildNextMatchSection(),
           _buildFeaturedSection(),
-          const SizedBox(height: 32),
+          const SizedBox(height: AppSpacing.xl),
           _buildNewsHeader(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.md),
           _buildNewsList(),
         ],
       ),
@@ -108,7 +109,7 @@ class _HomePageState extends State<HomePage> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(
             child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 20),
+              padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
               child: CircularProgressIndicator(color: AppColors.primary),
             ),
           );
@@ -126,9 +127,9 @@ class _HomePageState extends State<HomePage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SectionHeader(icon: icon, title: title),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.md),
             HomeMatchCard(match: match),
-            const SizedBox(height: 32),
+            const SizedBox(height: AppSpacing.xl),
           ],
         );
       },
@@ -162,7 +163,7 @@ class _HomePageState extends State<HomePage> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(
             child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 20),
+              padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
               child: CircularProgressIndicator(color: AppColors.primary),
             ),
           );
@@ -170,7 +171,7 @@ class _HomePageState extends State<HomePage> {
         final news = snapshot.data ?? [];
         if (news.isEmpty) {
           return const Padding(
-            padding: EdgeInsets.all(16.0),
+            padding: EdgeInsets.all(AppSpacing.md),
             child: Text('Henüz haber bulunmuyor.'),
           );
         }
@@ -178,7 +179,7 @@ class _HomePageState extends State<HomePage> {
           children: news
               .map(
                 (a) => Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
+                  padding: const EdgeInsets.only(bottom: AppSpacing.md),
                   child: NewsCard(
                     article: a,
                     heroTag: 'news-${a.id}',

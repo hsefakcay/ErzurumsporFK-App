@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/utils/date_formatter.dart';
@@ -17,7 +18,7 @@ class FixtureListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GlassCard(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.smd, vertical: AppSpacing.md),
       child: Row(
         children: [
           // Tarih bilgisi
@@ -62,14 +63,14 @@ class FixtureListItem extends StatelessWidget {
                       fontSize: 13,
                     ),
                   ),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: AppSpacing.sm),
                   TeamLogo(
                     url: match.homeTeamLogoUrl,
                     isErzurum: match.homeTeam.toLowerCase().contains('erzurum'),
                     size: 28,
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
                     child: Text(
                       '-',
                       style: AppTextStyles.labelMd.copyWith(color: AppColors.onSurfaceVariant),
@@ -80,7 +81,7 @@ class FixtureListItem extends StatelessWidget {
                     isErzurum: match.awayTeam.toLowerCase().contains('erzurum'),
                     size: 28,
                   ),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: AppSpacing.sm),
                   Text(
                     match.awayTeamShort,
                     style: AppTextStyles.labelMd.copyWith(

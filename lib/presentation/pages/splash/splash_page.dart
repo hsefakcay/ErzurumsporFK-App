@@ -218,7 +218,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                         ),
                       ),
 
-                      const SizedBox(height: 32),
+                      const SizedBox(height: AppSpacing.xl),
 
                       // Club name
                       Transform.translate(
@@ -237,7 +237,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                                   height: 1.2,
                                 ),
                               ),
-                              const SizedBox(height: 4),
+                              const SizedBox(height: AppSpacing.xs),
                               Text(
                                 'FUTBOL KULÜBÜ',
                                 style: TextStyle(
@@ -247,7 +247,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                                   letterSpacing: 8,
                                 ),
                               ),
-                              const SizedBox(height: 20),
+                              const SizedBox(height: AppSpacing.lg),
 
                               // Animated line
                               AnimatedBuilder(
@@ -293,7 +293,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                         ),
                       ),
 
-                      const SizedBox(height: 40),
+                      const SizedBox(height: AppSpacing.xxl),
                     ],
                   ),
                 ),

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../domain/models/standing.dart';
@@ -24,7 +25,7 @@ class StandingsRow extends StatelessWidget {
     );
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.smd, vertical: AppSpacing.smd),
       decoration: BoxDecoration(
         color: isErzurum ? AppColors.primary.withValues(alpha: 0.08) : Colors.transparent,
       ),
@@ -39,7 +40,7 @@ class StandingsRow extends StatelessWidget {
                   Container(
                     width: 3,
                     height: 16,
-                    margin: const EdgeInsets.only(right: 4),
+                    margin: const EdgeInsets.only(right: AppSpacing.xs),
                     decoration: BoxDecoration(
                       color: descColor,
                       borderRadius: BorderRadius.circular(2),
@@ -60,7 +61,7 @@ class StandingsRow extends StatelessWidget {
               children: [
                 if (standing.badgeUrl != null && standing.badgeUrl!.isNotEmpty)
                   Padding(
-                    padding: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsets.only(right: AppSpacing.sm),
                     child: CachedNetworkImage(
                       imageUrl: standing.badgeUrl!,
                       width: 20,
