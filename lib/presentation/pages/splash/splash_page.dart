@@ -1,11 +1,14 @@
-import 'dart:async';
 import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 
-/// Splash (açılış) sayfası.
-/// Logo ve kulüp adı animasyonlarını yönetir.
+/// Animasyonlu açılış sayfası.
+///
+/// İlk karesi native açılış ekranıyla birebir aynıdır (lacivert zemin, ekranın tam
+/// ortasında [_logoSize] boyutunda logo); geçiş fark edilmeden animasyon başlar.
+/// Zemin rengi veya logo boyutu değişirse native taraf da güncellenmeli:
+/// `android/app/src/main/res` (colors.xml, splash_*) ve iOS `LaunchScreen.storyboard`.
 class SplashPage extends StatefulWidget {
   final Widget child;
 
@@ -16,275 +19,241 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
-  late final AnimationController _bgController;
-  late final AnimationController _logoController;
-  late final AnimationController _textController;
-  late final AnimationController _fadeOutController;
+  static const double _logoSize = 140;
 
-  late final Animation<double> _bgScaleAnimation;
-  late final Animation<double> _bgOpacityAnimation;
-  late final Animation<double> _logoScaleAnimation;
-  late final Animation<double> _logoOpacityAnimation;
-  late final Animation<double> _textSlideAnimation;
-  late final Animation<double> _textOpacityAnimation;
-  late final Animation<double> _fadeOutAnimation;
-  late final Animation<double> _shimmerAnimation;
+  late final _background = _controller(1400);
+  late final _logo = _controller(1100);
+  late final _text = _controller(700);
+  late final _fadeOut = _controller(450);
 
-  bool _showContent = false;
+  late final _backgroundOpacity = CurvedAnimation(parent: _background, curve: Curves.easeOut);
+  late final _backgroundScale = Tween<double>(
+    begin: 1.15,
+    end: 1,
+  ).animate(CurvedAnimation(parent: _background, curve: Curves.easeOutCubic));
+
+  /// Logo olduğu yerde hafifçe geri çekilip yaylanarak yerine oturur.
+  late final _logoScale = TweenSequence<double>([
+    TweenSequenceItem(
+      tween: Tween<double>(begin: 1, end: 0.86).chain(CurveTween(curve: Curves.easeOut)),
+      weight: 22,
+    ),
+    TweenSequenceItem(
+      tween: Tween<double>(begin: 0.86, end: 1).chain(CurveTween(curve: Curves.elasticOut)),
+      weight: 78,
+    ),
+  ]).animate(_logo);
+  late final _glow = CurvedAnimation(
+    parent: _logo,
+    curve: const Interval(0.2, 0.7, curve: Curves.easeOut),
+  );
+
+  late final _textOpacity = CurvedAnimation(parent: _text, curve: Curves.easeOut);
+  late final _textSlide = Tween<double>(
+    begin: 24,
+    end: 0,
+  ).animate(CurvedAnimation(parent: _text, curve: Curves.easeOutCubic));
+
+  bool _started = false;
+
+  /// Uygulama açılış ekranının arkasında kurulur; veriler o sırada yüklenmeye başlar.
+  bool _isChildMounted = false;
+  bool _isFinished = false;
+
+  AnimationController _controller(int milliseconds) => AnimationController(
+    vsync: this,
+    duration: Duration(milliseconds: milliseconds),
+  );
 
   @override
-  void initState() {
-    super.initState();
-
-    // Background animation - slow zoom and fade in
-    _bgController = AnimationController(vsync: this, duration: const Duration(milliseconds: 2000));
-    _bgScaleAnimation = Tween<double>(
-      begin: 1.2,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _bgController, curve: Curves.easeOutCubic));
-    _bgOpacityAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _bgController,
-        curve: const Interval(0.0, 0.6, curve: Curves.easeOut),
-      ),
-    );
-
-    // Logo animation - scale up with bounce
-    _logoController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1200),
-    );
-    _logoScaleAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _logoController, curve: Curves.elasticOut));
-    _logoOpacityAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _logoController,
-        curve: const Interval(0.0, 0.4, curve: Curves.easeOut),
-      ),
-    );
-
-    // Text animation - slide up and fade in
-    _textController = AnimationController(vsync: this, duration: const Duration(milliseconds: 800));
-    _textSlideAnimation = Tween<double>(
-      begin: 30.0,
-      end: 0.0,
-    ).animate(CurvedAnimation(parent: _textController, curve: Curves.easeOutCubic));
-    _textOpacityAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _textController, curve: Curves.easeOut));
-
-    // Shimmer animation for the line
-    _shimmerAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _textController, curve: Curves.easeInOut));
-
-    // Fade out animation
-    _fadeOutController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 600),
-    );
-    _fadeOutAnimation = Tween<double>(
-      begin: 1.0,
-      end: 0.0,
-    ).animate(CurvedAnimation(parent: _fadeOutController, curve: Curves.easeInCubic));
-
-    _startAnimationSequence();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    // Görseller hazır olana kadar native ekran kalsın; yoksa logo bir an kaybolur.
+    WidgetsBinding.instance.deferFirstFrame();
+    _run();
   }
 
-  Future<void> _startAnimationSequence() async {
-    // Start background animation immediately
-    _bgController.forward();
-
-    // Start logo after a small delay
-    await Future.delayed(const Duration(milliseconds: 600));
-    _logoController.forward();
-
-    // Start text after logo begins
-    await Future.delayed(const Duration(milliseconds: 500));
-    _textController.forward();
-
-    // Wait for all animations to settle
-    await Future.delayed(const Duration(milliseconds: 2000));
-
-    // Fade out splash
-    await _fadeOutController.forward();
-
-    // Show main content
-    if (mounted) {
-      setState(() {
-        _showContent = true;
-      });
+  Future<void> _run() async {
+    try {
+      await Future.wait([
+        precacheImage(const AssetImage(AppAssets.logoPath), context),
+        precacheImage(const AssetImage(AppAssets.splashBgPath), context),
+      ]);
+    } finally {
+      WidgetsBinding.instance.allowFirstFrame();
     }
+
+    if (!await _wait(150)) return;
+    _background.forward();
+    _logo.forward();
+    if (!await _wait(450)) return;
+    _text.forward();
+    setState(() => _isChildMounted = true);
+    if (!await _wait(1700)) return;
+    await _fadeOut.forward().orCancel.catchError((_) {});
+    if (mounted) setState(() => _isFinished = true);
+  }
+
+  /// Bekler; bu sırada sayfa kapandıysa `false` döner.
+  Future<bool> _wait(int milliseconds) async {
+    await Future<void>.delayed(Duration(milliseconds: milliseconds));
+    return mounted;
   }
 
   @override
   void dispose() {
-    _bgController.dispose();
-    _logoController.dispose();
-    _textController.dispose();
-    _fadeOutController.dispose();
+    _background.dispose();
+    _logo.dispose();
+    _text.dispose();
+    _fadeOut.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_showContent) {
-      return widget.child;
-    }
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (_isChildMounted) KeyedSubtree(key: const ValueKey('app'), child: widget.child),
+        if (!_isFinished)
+          FadeTransition(
+            key: const ValueKey('splash'),
+            opacity: ReverseAnimation(_fadeOut),
+            child: Scaffold(
+              backgroundColor: AppColors.navy,
+              body: Stack(
+                fit: StackFit.expand,
+                children: [_buildBackground(), _buildText(), _buildLogo()],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
 
-    return AnimatedBuilder(
-      animation: Listenable.merge([
-        _bgController,
-        _logoController,
-        _textController,
-        _fadeOutController,
-      ]),
-      builder: (context, child) {
-        return Opacity(
-          opacity: _fadeOutAnimation.value,
-          child: Scaffold(
-            backgroundColor: AppColors.navy,
-            body: Stack(
-              fit: StackFit.expand,
-              children: [
-                // Background image with zoom effect
-                Opacity(
-                  opacity: _bgOpacityAnimation.value,
-                  child: Transform.scale(
-                    scale: _bgScaleAnimation.value,
-                    child: Image.asset(AppAssets.splashBgPath, fit: BoxFit.cover),
-                  ),
+  Widget _buildBackground() {
+    return FadeTransition(
+      opacity: _backgroundOpacity,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          ScaleTransition(
+            scale: _backgroundScale,
+            child: ImageFiltered(
+              imageFilter: ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5),
+              child: Image.asset(AppAssets.splashBgPath, fit: BoxFit.cover),
+            ),
+          ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  AppColors.navy.withValues(alpha: 0.3),
+                  AppColors.navy.withValues(alpha: 0.5),
+                  AppColors.navy.withValues(alpha: 0.85),
+                  AppColors.navy.withValues(alpha: 0.95),
+                ],
+                stops: const [0.0, 0.4, 0.7, 1.0],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLogo() {
+    return Center(
+      child: ScaleTransition(
+        scale: _logoScale,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            FadeTransition(
+              opacity: _glow,
+              child: Container(
+                width: _logoSize,
+                height: _logoSize,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.navyLight.withValues(alpha: 0.4),
+                      blurRadius: 40,
+                      spreadRadius: 10,
+                    ),
+                    BoxShadow(
+                      color: Colors.white.withValues(alpha: 0.1),
+                      blurRadius: 20,
+                      spreadRadius: 2,
+                    ),
+                  ],
                 ),
+              ),
+            ),
+            Image.asset(AppAssets.logoPath, width: _logoSize, height: _logoSize),
+          ],
+        ),
+      ),
+    );
+  }
 
-                // Dark overlay gradient
-                Container(
+  /// Kulüp adı logonun altında belirir; logo ekranın ortasından kaymaz.
+  Widget _buildText() {
+    return LayoutBuilder(
+      builder: (context, constraints) => Padding(
+        padding: EdgeInsets.only(top: constraints.maxHeight / 2 + _logoSize / 2 + AppSpacing.xl),
+        child: AnimatedBuilder(
+          animation: _text,
+          builder: (context, child) => Opacity(
+            opacity: _textOpacity.value,
+            child: Transform.translate(offset: Offset(0, _textSlide.value), child: child),
+          ),
+          child: Column(
+            children: [
+              const Text(
+                'ERZURUMSPOR',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
+                  letterSpacing: 6,
+                  height: 1.2,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                'FUTBOL KULÜBÜ',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w300,
+                  color: Colors.white.withValues(alpha: 0.7),
+                  letterSpacing: 8,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              SizeTransition(
+                sizeFactor: _textOpacity,
+                axis: Axis.horizontal,
+                child: Container(
+                  width: 60,
+                  height: 2,
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        AppColors.navy.withValues(alpha: 0.3),
-                        AppColors.navy.withValues(alpha: 0.5),
-                        AppColors.navy.withValues(alpha: 0.85),
-                        AppColors.navy.withValues(alpha: 0.95),
-                      ],
-                      stops: const [0.0, 0.4, 0.7, 1.0],
+                    borderRadius: BorderRadius.circular(1),
+                    gradient: const LinearGradient(
+                      colors: [AppColors.navyLight, AppColors.clubBlue, AppColors.navyLight],
                     ),
                   ),
                 ),
-
-                // Blur overlay
-                BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5),
-                  child: Container(color: Colors.transparent),
-                ),
-
-                // Content
-                SafeArea(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Spacer(flex: 3),
-
-                      // Logo
-                      Opacity(
-                        opacity: _logoOpacityAnimation.value,
-                        child: Transform.scale(
-                          scale: _logoScaleAnimation.value,
-                          child: Container(
-                            width: 140,
-                            height: 140,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppColors.navyLight.withValues(alpha: 0.4),
-                                  blurRadius: 40,
-                                  spreadRadius: 10,
-                                ),
-                                BoxShadow(
-                                  color: Colors.white.withValues(alpha: 0.1),
-                                  blurRadius: 20,
-                                  spreadRadius: 2,
-                                ),
-                              ],
-                            ),
-                            child: Image.asset(AppAssets.logoPath, width: 140, height: 140),
-                          ),
-                        ),
-                      ),
-
-                      const SizedBox(height: AppSpacing.xl),
-
-                      // Club name
-                      Transform.translate(
-                        offset: Offset(0, _textSlideAnimation.value),
-                        child: Opacity(
-                          opacity: _textOpacityAnimation.value,
-                          child: Column(
-                            children: [
-                              const Text(
-                                'ERZURUMSPOR',
-                                style: TextStyle(
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.w800,
-                                  color: Colors.white,
-                                  letterSpacing: 6,
-                                  height: 1.2,
-                                ),
-                              ),
-                              const SizedBox(height: AppSpacing.xs),
-                              Text(
-                                'FUTBOL KULÜBÜ',
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w300,
-                                  color: Colors.white.withValues(alpha: 0.7),
-                                  letterSpacing: 8,
-                                ),
-                              ),
-                              const SizedBox(height: AppSpacing.lg),
-
-                              // Animated line
-                              AnimatedBuilder(
-                                animation: _textController,
-                                builder: (context, child) {
-                                  return Container(
-                                    width: 60 * _shimmerAnimation.value,
-                                    height: 2,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(1),
-                                      gradient: const LinearGradient(
-                                        colors: [
-                                          AppColors.navyLight,
-                                          AppColors.clubBlue,
-                                          AppColors.navyLight,
-                                        ],
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-
-                      const Spacer(flex: 2),
-
-                      const SizedBox(height: AppSpacing.xxl),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }
