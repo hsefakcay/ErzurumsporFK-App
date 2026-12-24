@@ -4,7 +4,7 @@ import 'package:erzurumsporfk/domain/models/news_article.dart';
 import 'package:erzurumsporfk/domain/repositories/repositories.dart';
 import 'package:erzurumsporfk/presentation/pages/home/home_page.dart';
 import 'package:erzurumsporfk/presentation/pages/home/widgets/featured_banner.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 

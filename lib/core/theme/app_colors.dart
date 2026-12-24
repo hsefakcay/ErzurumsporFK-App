@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Erzurumspor FK Prestige tasarım sistemi renk paleti.
 /// Material Design 3 token isimlendirmesine uygun.
@@ -75,9 +75,6 @@ abstract final class AppColors {
   static const Color positive = Color(0xFF22C55E);
   static const Color negative = Color(0xFFEF4444);
   static const Color warning = Color(0xFFF59E0B);
-
-  /// Mağaza ürün fotoğraflarının zemini (görseller beyaz arka planlı).
-  static const Color productBackground = Color(0xFFFFFFFF);
 
   // Transparent overlays
   static const Color blackOverlay60 = Color(0x99000000);

@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../domain/models/product.dart';
 import '../../../widgets/common_widgets.dart';
@@ -74,9 +75,10 @@ class _ShopBannerState extends State<ShopBanner> {
         // Main banner carousel
         Container(
           height: bannerHeight,
+          width: bannerHeight * ProductImage.posterAspectRatio,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.xxl),
             border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
             boxShadow: [
               BoxShadow(
@@ -97,10 +99,7 @@ class _ShopBannerState extends State<ShopBanner> {
                   setState(() => _currentPage = index);
                   _resetAutoScroll();
                 },
-                itemBuilder: (context, index) => ProductImage(
-                  product: widget.products[index],
-                  padding: const EdgeInsets.fromLTRB(24, 24, 24, 80),
-                ),
+                itemBuilder: (context, index) => ProductImage(product: widget.products[index]),
               ),
               // Gold accent line at top
               Positioned(
@@ -111,7 +110,7 @@ class _ShopBannerState extends State<ShopBanner> {
                   height: 4,
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [AppColors.primary, AppColors.tertiaryFixed, Colors.transparent],
+                      colors: [Colors.transparent, AppColors.primary, Colors.transparent],
                     ),
                   ),
                 ),
@@ -121,10 +120,10 @@ class _ShopBannerState extends State<ShopBanner> {
                 right: 0,
                 bottom: 0,
                 child: Padding(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(AppSpacing.smd),
                   child: GoldButton(
                     label: 'Hemen Al',
-                    icon: Icons.shopping_bag,
+                    icon: Icons.shopping_cart,
                     onPressed: () =>
                         ExternalLink.open(context, widget.products[_currentPage].productUrl),
                   ),
@@ -133,7 +132,7 @@ class _ShopBannerState extends State<ShopBanner> {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSpacing.smd),
         // Page indicator dots
         _buildPageIndicator(),
       ],
@@ -156,7 +155,7 @@ class _ShopBannerState extends State<ShopBanner> {
           },
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 250),
-            margin: const EdgeInsets.symmetric(horizontal: 4),
+            margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
             width: _currentPage == index ? 24 : 8,
             height: 8,
             decoration: BoxDecoration(

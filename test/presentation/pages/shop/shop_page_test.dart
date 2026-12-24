@@ -1,7 +1,8 @@
 import 'package:erzurumsporfk/domain/models/product.dart';
 import 'package:erzurumsporfk/domain/repositories/repositories.dart';
 import 'package:erzurumsporfk/presentation/pages/shop/shop_page.dart';
-import 'package:flutter/material.dart';
+import 'package:erzurumsporfk/presentation/pages/shop/widgets/product_image.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -34,9 +35,7 @@ class _FakeShopRepository implements IShopRepository {
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
-  testWidgets('ürün adlarını ve her ürün için "HEMEN AL" butonunu gösterir, fiyat yok', (
-    tester,
-  ) async {
+  testWidgets('ürün adlarını ve "Hemen Al" butonlarını gösterir, fiyat yok', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(body: ShopPage(shopRepository: _FakeShopRepository())),
@@ -45,8 +44,14 @@ void main() {
 
     expect(find.text('Gökbörü Forması'), findsOneWidget);
     expect(find.text('Pençe Forması'), findsOneWidget);
-    expect(find.text('HEMEN AL'), findsNWidgets(2));
+    // Banner'da bir, her ürün kartında bir tane.
+    expect(find.text('Hemen Al'), findsNWidgets(3));
     expect(find.textContaining('TL'), findsNothing);
+
+    // Görsel alanı 3:4: mağaza görsellerinin yanındaki beyaz şeritler görünmez.
+    for (final element in find.byType(ProductImage).evaluate()) {
+      expect(element.size!.aspectRatio, closeTo(ProductImage.posterAspectRatio, 0.01));
+    }
 
     // Banner'ın otomatik kaydırma zamanlayıcısını kapat.
     await tester.pumpWidget(const SizedBox());
