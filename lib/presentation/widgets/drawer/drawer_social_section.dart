@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../utils/external_link.dart';
@@ -60,8 +61,8 @@ class DrawerSocialSection extends StatelessWidget {
               child: GestureDetector(
                 onTap: () => ExternalLink.open(context, link.url),
                 child: Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
                   decoration: BoxDecoration(
                     color: AppColors.surfaceContainerHigh.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(10),
@@ -70,7 +71,7 @@ class DrawerSocialSection extends StatelessWidget {
                   child: Column(
                     children: [
                       FaIcon(link.icon, color: link.color, size: 20),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: AppSpacing.sm),
                       Text(
                         link.label,
                         style: AppTextStyles.labelSm.copyWith(

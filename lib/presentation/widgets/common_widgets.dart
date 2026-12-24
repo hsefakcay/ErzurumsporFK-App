@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 
@@ -65,7 +66,7 @@ class GlassCard extends StatelessWidget {
               ),
             ),
           // İçerik
-          Padding(padding: padding ?? const EdgeInsets.all(16), child: child),
+          Padding(padding: padding ?? const EdgeInsets.all(AppSpacing.md), child: child),
         ],
       ),
     );
@@ -97,7 +98,7 @@ class GoldButton extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primary,
           side: const BorderSide(color: AppColors.primary),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.smd),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
           textStyle: AppTextStyles.labelMd,
         ),
@@ -118,7 +119,10 @@ class GoldButton extends StatelessWidget {
           onTap: onPressed,
           borderRadius: BorderRadius.circular(8),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.smd,
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -129,7 +133,7 @@ class GoldButton extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 if (icon != null) ...[
-                  const SizedBox(width: 8),
+                  const SizedBox(width: AppSpacing.sm),
                   Icon(icon, size: 16, color: AppColors.onPrimary),
                 ],
               ],
@@ -155,7 +159,7 @@ class CategoryChip extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
         decoration: BoxDecoration(
           color: isSelected ? AppColors.primary.withValues(alpha: 0.1) : AppColors.surfaceContainer,
           borderRadius: BorderRadius.circular(50),
@@ -189,7 +193,7 @@ class PositionChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: EdgeInsets.symmetric(horizontal: AppSpacing.smd, vertical: AppSpacing.sm),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerHighest.withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(50),

@@ -12,7 +12,12 @@ class AppDrawerHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(20, 16, 8, 16),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.sm,
+        AppSpacing.md,
+      ),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.centerLeft,
@@ -25,7 +30,7 @@ class AppDrawerHeader extends StatelessWidget {
           ClipOval(
             child: Image.asset(AppAssets.logoPath, width: 44, height: 44, fit: BoxFit.contain),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.smd),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,7 +39,7 @@ class AppDrawerHeader extends StatelessWidget {
                   AppConstants.appName.toUpperCase(),
                   style: AppTextStyles.brandTitle.copyWith(fontSize: 14, letterSpacing: 2),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSpacing.xxs),
                 Text('Futbol Kulübü', style: AppTextStyles.labelSm),
               ],
             ),

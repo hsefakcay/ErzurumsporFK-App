@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../domain/models/league_info.dart';
@@ -60,7 +61,7 @@ class _StandingsTableState extends State<StandingsTable> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(
             child: Padding(
-              padding: EdgeInsets.all(40),
+              padding: EdgeInsets.all(AppSpacing.xxl),
               child: CircularProgressIndicator(color: AppColors.primary),
             ),
           );
@@ -77,7 +78,7 @@ class _StandingsTableState extends State<StandingsTable> {
         if (standings.isEmpty) {
           return Center(
             child: Padding(
-              padding: const EdgeInsets.all(40),
+              padding: const EdgeInsets.all(AppSpacing.xxl),
               child: Text(
                 'Puan durumu bulunamadı.',
                 style: AppTextStyles.bodyMd.copyWith(color: AppColors.onSurfaceVariant),
@@ -95,7 +96,7 @@ class _StandingsTableState extends State<StandingsTable> {
             Row(
               children: [
                 const Icon(Icons.emoji_events, color: AppColors.primary),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppSpacing.sm),
                 Text('Puan Durumu', style: AppTextStyles.headlineMd),
                 const Spacer(),
                 // Lig/sezon API'den dinamik
@@ -124,7 +125,7 @@ class _StandingsTableState extends State<StandingsTable> {
                   ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.md),
             // Tablo
             GlassCard(
               padding: EdgeInsets.zero,
@@ -150,7 +151,7 @@ class _StandingsTableState extends State<StandingsTable> {
                 ],
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.md),
             StandingsLegend(standings: standings),
           ],
         );
@@ -178,7 +179,7 @@ class _TableHeader extends StatelessWidget {
       fontWeight: FontWeight.w600,
     );
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.smd, vertical: AppSpacing.smd),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerHighest.withValues(alpha: 0.5),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
@@ -227,16 +228,16 @@ class _ErrorWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(40),
+        padding: const EdgeInsets.all(AppSpacing.xxl),
         child: Column(
           children: [
             const Icon(Icons.cloud_off, color: AppColors.onSurfaceVariant, size: 48),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.md),
             Text(
               'Veri yüklenemedi',
               style: AppTextStyles.bodyMd.copyWith(color: AppColors.onSurfaceVariant),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.smd),
             GoldButton(label: 'Tekrar Dene', onPressed: onRetry),
           ],
         ),

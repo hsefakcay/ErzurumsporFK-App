@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../domain/models/match.dart';
@@ -32,7 +33,7 @@ class _FixtureViewState extends State<FixtureView> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(
             child: Padding(
-              padding: EdgeInsets.all(40),
+              padding: EdgeInsets.all(AppSpacing.xxl),
               child: CircularProgressIndicator(color: AppColors.primary),
             ),
           );
@@ -41,7 +42,7 @@ class _FixtureViewState extends State<FixtureView> {
         if (snapshot.hasError) {
           return Center(
             child: Padding(
-              padding: const EdgeInsets.all(40),
+              padding: const EdgeInsets.all(AppSpacing.xxl),
               child: Text(
                 'Fikstür yüklenemedi',
                 style: AppTextStyles.bodyMd.copyWith(color: AppColors.onSurfaceVariant),
@@ -62,11 +63,11 @@ class _FixtureViewState extends State<FixtureView> {
             Row(
               children: [
                 const Icon(Icons.event_available, color: AppColors.primary),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppSpacing.sm),
                 Flexible(child: Text('Sıradaki Maç', style: AppTextStyles.headlineMd)),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.md),
             if (nextMatch != null)
               FixtureMatchCard(match: nextMatch)
             else
@@ -74,10 +75,10 @@ class _FixtureViewState extends State<FixtureView> {
                 'Planlanmış maç bulunamadı',
                 style: AppTextStyles.bodyMd.copyWith(color: AppColors.onSurfaceVariant),
               ),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSpacing.lg),
             // Gelecek fikstür başlığı
             Text('Gelecek Fikstür', style: AppTextStyles.headlineMd),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.smd),
             if (upcoming.isEmpty)
               Text(
                 'Gelecek maç bulunamadı',
@@ -86,7 +87,7 @@ class _FixtureViewState extends State<FixtureView> {
             else
               ...upcoming.map(
                 (m) => Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
+                  padding: const EdgeInsets.only(bottom: AppSpacing.smd),
                   child: FixtureListItem(match: m),
                 ),
               ),

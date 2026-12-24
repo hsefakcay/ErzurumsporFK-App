@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../domain/models/staff_member.dart';
 
@@ -14,7 +15,7 @@ class HeadCoachCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.smd),
         decoration: BoxDecoration(
           color: AppColors.surfaceContainer.withValues(alpha: 0.6),
           borderRadius: BorderRadius.circular(12),

@@ -17,7 +17,7 @@ class AboutPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
                 color: AppColors.surfaceContainerLow,
                 borderRadius: BorderRadius.circular(24),
@@ -26,7 +26,7 @@ class AboutPage extends StatelessWidget {
               child: Column(
                 children: [
                   Image.asset(AppAssets.logoPath, width: MediaQuery.of(context).size.width * 0.3),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.lg),
                   Text(
                     "Sporun başkenti olan Erzurum’da 24 Mart 1972 yılında kurulan Erzurum Büyükşehir Belediyespor, Erzurum Büyükşehir Belediye Başkanı Mehmet Sekmen tarafından ismi Büyükşehir Belediye Erzurumspor olarak değiştirilmiştir. Amatör ruhtan profesyonelliğe Başkan Mehmet Sekmen ile ulaşan takımımız, 3 yıl gibi kısa bir sürede 3. Lig'den Süper Lig'e yükselmiştir. Mavi Beyazlı kulübümüz Türkiye'de en büyük taraftar kitlesine sahip Anadolu takımlarından biridir.",
                     style: AppTextStyles.bodySm,

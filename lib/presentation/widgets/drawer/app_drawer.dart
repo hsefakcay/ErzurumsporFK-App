@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../domain/repositories/repositories.dart';
 import 'drawer_contact_section.dart';
@@ -32,30 +33,33 @@ class AppDrawer extends StatelessWidget {
               const AppDrawerHeader(),
               Expanded(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.md,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // ── Menü ──
                       const DrawerSectionTitle('MENÜ'),
                       DrawerMenuSection(clubRepository: clubRepository),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: AppSpacing.lg),
                       const DrawerDivider(),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: AppSpacing.lg),
 
                       // ── Sosyal Medya ──
                       const DrawerSectionTitle('SOSYAL MEDYA'),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppSpacing.sm),
                       const DrawerSocialSection(),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: AppSpacing.lg),
                       const DrawerDivider(),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: AppSpacing.lg),
 
                       // ── İletişim ──
                       const DrawerSectionTitle('İLETİŞİM'),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AppSpacing.smd),
                       const DrawerContactSection(),
-                      const SizedBox(height: 32),
+                      const SizedBox(height: AppSpacing.xl),
                     ],
                   ),
                 ),

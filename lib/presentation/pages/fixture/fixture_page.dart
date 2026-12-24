@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../domain/models/league_info.dart';
@@ -33,14 +34,14 @@ class _FixturePageState extends State<FixturePage> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildPageHeader(),
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSpacing.lg),
           _buildTabSwitcher(),
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSpacing.lg),
           _buildTabContent(),
         ],
       ),
@@ -66,7 +67,7 @@ class _FixturePageState extends State<FixturePage> {
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.sm),
           // Lig ve sezon bilgisi API'den dinamik çekilir
           FutureBuilder<LeagueInfo?>(
             future: _leagueInfoFuture,
@@ -95,7 +96,7 @@ class _FixturePageState extends State<FixturePage> {
             onTap: () => setState(() => _activeTab = 0),
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppSpacing.smd),
         Expanded(
           child: FixtureTabButton(
             icon: Icons.format_list_numbered,

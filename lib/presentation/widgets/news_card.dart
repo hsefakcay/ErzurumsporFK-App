@@ -51,7 +51,7 @@ class NewsCard extends StatelessWidget {
             ),
             // Haber bilgileri
             Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AppSpacing.smd),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
@@ -66,7 +66,7 @@ class NewsCard extends StatelessWidget {
                   Row(
                     children: [
                       const Icon(Icons.calendar_today, size: 14, color: AppColors.onSurfaceVariant),
-                      const SizedBox(width: 4),
+                      const SizedBox(width: AppSpacing.xs),
                       Flexible(
                         child: Text(
                           article.timeAgo,
