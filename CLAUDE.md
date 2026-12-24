@@ -83,6 +83,7 @@ Kurallar:
 5. Commit mesajları kısa ve İngilizce, Conventional Commits (`feat: add news detail page`, `fix: ...`, `chore: ...`). Commit/push yalnızca kullanıcı isteyince.
    - Her iş `main`'den açılan kendi branch'inde: `feature/…`, `fix/…`, `chore/…`, `docs/…`, `refactor/…`, `test/…`. `main`'e doğrudan commit atma; PR ile birleştir.
    - Biçimlendirme: `dart format lib test` (satır genişliği 100, `analysis_options.yaml`'da sabit). Üretilmiş `lib/firebase_options.dart` dosyasını formatlama.
+   - Her PR'da GitHub Actions (`.github/workflows/ci.yml`) biçim, analyze ve testleri çalıştırır. Flutter yükseltilince oradaki `flutter-version` da güncellenmeli.
 6. Demo kalitesi öncelikli: görünür her buton çalışmalı, her liste yükleniyor/hata/boş durumunu göstermeli.
 
 ## Kadro verisini güncelleme
