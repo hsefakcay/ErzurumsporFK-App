@@ -31,11 +31,27 @@ class MainShell extends StatefulWidget {
 }
 
 class _MainShellState extends State<MainShell> {
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
   int _currentIndex = 0;
+  bool _isMenuOpen = false;
 
   @override
   Widget build(BuildContext context) {
+    // Android'in yeni geri hareketi, menü açıkken geri tuşunu uygulamaya iletmiyor ve
+    // uygulamadan çıkıyordu. PopScope sisteme geri tuşunu bizim karşılayacağımızı bildirir.
+    return PopScope(
+      canPop: !_isMenuOpen,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _scaffoldKey.currentState?.closeEndDrawer();
+      },
+      child: _buildScaffold(context),
+    );
+  }
+
+  Widget _buildScaffold(BuildContext context) {
     return Scaffold(
+      key: _scaffoldKey,
+      onEndDrawerChanged: (isOpen) => setState(() => _isMenuOpen = isOpen),
       extendBodyBehindAppBar: true,
       appBar: ErzurumAppBar(),
       endDrawer: AppDrawer(clubRepository: widget.clubRepository),
