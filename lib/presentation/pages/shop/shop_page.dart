@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../core/constants/app_constants.dart';
 import '../../../domain/models/product.dart';
 import '../../../domain/repositories/repositories.dart';
 import 'widgets/shop_banner.dart';
@@ -17,13 +18,13 @@ class ShopPage extends StatelessWidget {
     final products = shopRepository.getProducts();
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Auto-rotating product carousel banner
           if (products.isNotEmpty) ShopBanner(products: products),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.lg),
           // Product grid
           _buildProductGrid(products),
         ],
@@ -36,7 +37,7 @@ class ShopPage extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final crossAxisCount = constraints.maxWidth > 600 ? 3 : 2;
-        final spacing = 12.0;
+        const spacing = AppSpacing.smd;
         final cardWidth = (constraints.maxWidth - spacing * (crossAxisCount - 1)) / crossAxisCount;
 
         return Wrap(

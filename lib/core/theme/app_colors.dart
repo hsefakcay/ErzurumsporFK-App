@@ -76,9 +76,6 @@ abstract final class AppColors {
   static const Color negative = Color(0xFFEF4444);
   static const Color warning = Color(0xFFF59E0B);
 
-  /// Mağaza ürün fotoğraflarının zemini (görseller beyaz arka planlı).
-  static const Color productBackground = Color(0xFFFFFFFF);
-
   // Transparent overlays
   static const Color blackOverlay60 = Color(0x99000000);
   static const Color blackOverlay40 = Color(0x66000000);
