@@ -8,6 +8,7 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 
+/// Duvar kağıtları: story gibi dokunarak veya kaydırarak gezilir, indirilebilir.
 class WallpapersPage extends StatefulWidget {
   const WallpapersPage({super.key});
 
@@ -16,7 +17,11 @@ class WallpapersPage extends StatefulWidget {
 }
 
 class _WallpapersPageState extends State<WallpapersPage> {
-  final PageController _pageController = PageController();
+  /// Sayfa sayısı sınırsızdır, görsel `index % adet` ile seçilir; böylece sondan
+  /// sonra başa, baştan önce sona dönülür. Geriye de gidilebilsin diye ortadan başlar.
+  static final int _firstPage = _wallpapers.length * 1000;
+
+  final PageController _pageController = PageController(initialPage: _firstPage);
   int _currentPage = 0;
   bool _isDownloading = false;
 
@@ -26,6 +31,17 @@ class _WallpapersPageState extends State<WallpapersPage> {
   void dispose() {
     _pageController.dispose();
     super.dispose();
+  }
+
+  /// Ekranın sol üçte birine dokununca önceki, kalanına dokununca sonraki görsel.
+  void _onTapUp(TapUpDetails details) {
+    final isBack = details.localPosition.dx < MediaQuery.sizeOf(context).width / 3;
+    const duration = Duration(milliseconds: 250);
+    if (isBack) {
+      _pageController.previousPage(duration: duration, curve: Curves.easeOut);
+    } else {
+      _pageController.nextPage(duration: duration, curve: Curves.easeOut);
+    }
   }
 
   Future<void> _downloadWallpaper(BuildContext context) async {
@@ -54,13 +70,22 @@ class _WallpapersPageState extends State<WallpapersPage> {
         );
       }
     } catch (e) {
+      debugPrint('Duvar kağıdı kaydedilemedi: $e');
       if (context.mounted) {
+        final isDenied = e is GalException && e.type == GalExceptionType.accessDenied;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Hata oluştu: $e'), backgroundColor: AppColors.error),
+          SnackBar(
+            content: Text(
+              isDenied
+                  ? 'Kaydetmek için telefonun ayarlarından fotoğraf iznini aç.'
+                  : 'Duvar kağıdı kaydedilemedi. Tekrar dene.',
+            ),
+            backgroundColor: AppColors.error,
+          ),
         );
       }
     } finally {
-      setState(() => _isDownloading = false);
+      if (mounted) setState(() => _isDownloading = false);
     }
   }
 
@@ -71,13 +96,14 @@ class _WallpapersPageState extends State<WallpapersPage> {
       body: Stack(
         children: [
           // ── Kaydırılabilir Tam Ekran Görseller ──────────────────────────
-          PageView.builder(
-            controller: _pageController,
-            itemCount: _wallpapers.length,
-            onPageChanged: (index) => setState(() => _currentPage = index),
-            itemBuilder: (context, index) {
-              return Image.asset(_wallpapers[index], fit: BoxFit.cover);
-            },
+          GestureDetector(
+            onTapUp: _onTapUp,
+            child: PageView.builder(
+              controller: _pageController,
+              onPageChanged: (index) => setState(() => _currentPage = index % _wallpapers.length),
+              itemBuilder: (context, index) =>
+                  Image.asset(_wallpapers[index % _wallpapers.length], fit: BoxFit.cover),
+            ),
           ),
 
           // ── Üst Bar ve Kontroller ────────────────────────────────────────
@@ -114,7 +140,7 @@ class _WallpapersPageState extends State<WallpapersPage> {
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                   child: Row(
                     children: [
-                      Text('Wallpaper 📱', style: AppTextStyles.labelLarge),
+                      Text('Duvar Kağıtları', style: AppTextStyles.labelLarge),
                       const Spacer(),
                       IconButton(
                         icon: const Icon(Icons.close, color: Colors.white, size: 28),
@@ -148,7 +174,7 @@ class _WallpapersPageState extends State<WallpapersPage> {
                           height: 24,
                           child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                         )
-                      : const Icon(Icons.ios_share_rounded, color: Colors.white, size: 28),
+                      : const Icon(Icons.download_rounded, color: Colors.white, size: 28),
                 ),
               ),
             ),

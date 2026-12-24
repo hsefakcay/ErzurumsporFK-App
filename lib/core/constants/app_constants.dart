@@ -14,12 +14,17 @@ abstract final class AppAssets {
   /// Bu sezon oynanmış maçlar; `tool/sportsdb/update_results.mjs` ile güncellenir.
   static const String results = 'assets/data/results.json';
   static const String splashBgPath = 'assets/images/splash_bg.jpg';
-  static const String wallpaper1 = 'assets/images/wallpapers/wallpaper1.png';
-  static const String wallpaper2 = 'assets/images/wallpapers/wallpaper2.png';
-  static const String wallpaper3 = 'assets/images/wallpapers/wallpaper3.png';
+  static const String _wallpapers = 'assets/images/wallpapers';
 
-  /// Tüm duvar kağıtları listesi
-  static const List<String> wallpapers = [wallpaper1, wallpaper2, wallpaper3];
+  /// Duvar kağıtları, gösterim sırasıyla. İlk dördünü `tool/wallpapers/build.sh` üretir.
+  static const List<String> wallpapers = [
+    '$_wallpapers/kartal.webp',
+    '$_wallpapers/cifte_minare.webp',
+    '$_wallpapers/forma.webp',
+    '$_wallpapers/palandoken.webp',
+    '$_wallpapers/arma.webp',
+    '$_wallpapers/stadyum.webp',
+  ];
 }
 
 /// Dış bağlantılar

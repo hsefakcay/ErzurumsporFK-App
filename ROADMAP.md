@@ -32,7 +32,7 @@ Kural: Bir faz bitmeden sonrakine geçme. Her fazın sonunda `git commit` + `git
 3. **Ana sayfa, fikstür ve kadro yenilenmiyor.** Aşağı çekerek yenileme ve "Tekrar dene" yok; uygulama açık kalırsa eski skor ekranda duruyor.
 4. **Android gerçek cihazda denenmedi.** Emülatörde (Android 17) ana ekranlar çalışıyor (24 Aralık).
 5. ~~Kuruluş yılı çelişkili~~ — açılış ekranındaki 1968 kaldırıldı. Kulüp de tutarsız: sitesi 24 Mart 1972 diyor, eski armada 1968 yazıyor. Görüşmede sorulmalı.
-6. **Duvar kağıtları zayıf:** 3 adet, çözünürlükleri telefon ekranından düşük, biri eski logolu.
+6. **Duvar kağıtları:** 4 yeni görsel eklendi, kaynakları düşük çözünürlüklü (756×1344); büyük boyutları indirilince yeniden üretilmeli.
 7. **Mağaza görselleri kırılgan:** adresler elle yazılı; mağaza dosya adını değiştirince (24 Aralık'ta oldu) görseller kayboluyor. Görüşmeden önce kontrol edilmeli.
 8. **Kulüp sitesi seyrek güncelleniyor** (son haber 24 Kasım 2026); öne çıkan haber görüşmede eski kalabilir.
 
@@ -65,7 +65,7 @@ Görüşmede yöneticinin elinde telefonla gezineceği akışlar kusursuz olmal�
 ## Faz 2 — Demoyu güçlendiren eklemeler (vakit kalırsa, sırayla)
 
 - [ ] **Bilet sayfası:** Passo kombine + Passolig rehberleri (maç bileti, kombine, bilet transferi, SSS, Erzurumspor kredi kartı) — kulüp sitesindeki linkler
-- [ ] **Duvar kağıtları:** en az 8 adet, 1440×3120, güncel logolu, kullanım hakkı bize ait görseller. WebP (kalite 90): mevcut 3 görsel 7,2 MB → 1,0 MB. Galeriye WebP kaydetme iOS ve Android'de denensin. Eski logolu olan kaldırılsın
+- [ ] **Duvar kağıtları:** 6 adet, WebP (`assets/images/wallpapers`); eski logolu olan kaldırıldı. Yenileri `design/wallpapers` içine konup `tool/wallpapers/build.sh` ile üretilir (gerçek logo eklenir, 1440×3120). Kalan: en az 2 görsel daha, 4 yeni görselin yüksek çözünürlüklü kaynakları (şu an 756×1344), "stadyum" fotoğrafının kullanım hakkı
 - [ ] **Takvime ekle / maçı paylaş** butonları
 - [ ] **Maç detay sayfası (sade):** skor, stat, tarih, iki takımın puan durumundaki yeri, ilgili haberler. Ücretsiz API gol, kart, kadro ve istatistik vermiyor (24 Aralık'ta denendi)
 - [ ] Futbol Okulları: başvuru sayfasına link
