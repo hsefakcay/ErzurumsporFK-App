@@ -3,7 +3,6 @@ import 'package:erzurumsporfk/domain/models/match_results.dart';
 import 'package:erzurumsporfk/domain/repositories/repositories.dart';
 import 'package:erzurumsporfk/presentation/pages/fixture/widgets/results_view.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _FakeMatchRepository implements IMatchRepository {
@@ -38,8 +37,6 @@ Match _match(String home, String away, int homeScore, int awayScore, {bool cup =
 );
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   Future<void> pump(WidgetTester tester, IMatchRepository repository) async {
     await tester.pumpWidget(
       MaterialApp(

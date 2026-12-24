@@ -5,7 +5,6 @@ import 'package:erzurumsporfk/presentation/pages/board/board_page.dart';
 import 'package:erzurumsporfk/presentation/pages/facilities/facilities_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class _FakeClubRepository implements IClubRepository {
   List<BoardMember> members;
@@ -25,8 +24,6 @@ class _FakeClubRepository implements IClubRepository {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   Future<void> pump(WidgetTester tester, Widget page) async {
     await tester.pumpWidget(MaterialApp(home: page));
     await tester.pumpAndSettle();

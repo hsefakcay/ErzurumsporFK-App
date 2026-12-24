@@ -4,7 +4,6 @@ import 'package:erzurumsporfk/presentation/pages/shop/shop_page.dart';
 import 'package:erzurumsporfk/presentation/pages/shop/widgets/product_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class _FakeShopRepository implements IShopRepository {
   @override
@@ -33,8 +32,6 @@ class _FakeShopRepository implements IShopRepository {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   testWidgets('ürün adlarını ve "Hemen Al" butonlarını gösterir, fiyat yok', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

@@ -4,7 +4,6 @@ import 'package:erzurumsporfk/domain/repositories/repositories.dart';
 import 'package:erzurumsporfk/presentation/pages/all_news/all_news_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 NewsArticle _article(String id, {String category = 'Kulüp'}) => NewsArticle(
   id: id,
@@ -38,8 +37,6 @@ class _FakeNewsRepository implements INewsRepository {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   Future<void> pump(WidgetTester tester, INewsRepository repository) async {
     await tester.pumpWidget(MaterialApp(home: AllNewsPage(newsRepository: repository)));
     await tester.pumpAndSettle();

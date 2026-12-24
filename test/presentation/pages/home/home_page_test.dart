@@ -7,7 +7,6 @@ import 'package:erzurumsporfk/presentation/pages/home/home_page.dart';
 import 'package:erzurumsporfk/presentation/pages/home/widgets/featured_banner.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class _FakeMatchRepository implements IMatchRepository {
   final Match match;
@@ -44,8 +43,6 @@ class _FakeNewsRepository implements INewsRepository {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   testWidgets('sıradaki maç öne çıkan haberin üstünde gösterilir', (tester) async {
     final match = Match(
       id: 'm1',

@@ -6,7 +6,6 @@ import 'package:erzurumsporfk/domain/repositories/repositories.dart';
 import 'package:erzurumsporfk/presentation/pages/main_shell.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _EmptyNewsRepository implements INewsRepository {
@@ -30,8 +29,6 @@ class _UnusedClubRepository implements IClubRepository {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   testWidgets('menü açıkken geri tuşu uygulamadan çıkmaz, menüyü kapatır', (tester) async {
     final handlesBack = <bool>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (
