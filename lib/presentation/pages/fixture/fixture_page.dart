@@ -6,9 +6,10 @@ import '../../../domain/models/league_info.dart';
 import '../../../domain/repositories/repositories.dart';
 import 'widgets/tab_button.dart';
 import 'widgets/fixture_view.dart';
+import 'widgets/results_view.dart';
 import 'widgets/standings_table.dart';
 
-/// Fikstür ve Puan Durumu sayfası.
+/// Fikstür, Sonuçlar ve Puan Durumu sayfası.
 /// SRP: Sadece tab geçişlerini ve sayfa düzenini yönetir.
 /// Alt widget'lar ayrı dosyalarda tanımlıdır.
 class FixturePage extends StatefulWidget {
@@ -22,7 +23,7 @@ class FixturePage extends StatefulWidget {
 }
 
 class _FixturePageState extends State<FixturePage> {
-  int _activeTab = 0; // 0: Fikstür, 1: Puan Durumu
+  int _activeTab = 0; // 0: Fikstür, 1: Sonuçlar, 2: Puan Durumu
   late Future<LeagueInfo?> _leagueInfoFuture;
 
   @override
@@ -96,13 +97,22 @@ class _FixturePageState extends State<FixturePage> {
             onTap: () => setState(() => _activeTab = 0),
           ),
         ),
-        const SizedBox(width: AppSpacing.smd),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: FixtureTabButton(
+            icon: Icons.scoreboard_outlined,
+            label: 'Sonuçlar',
+            isActive: _activeTab == 1,
+            onTap: () => setState(() => _activeTab = 1),
+          ),
+        ),
+        const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: FixtureTabButton(
             icon: Icons.format_list_numbered,
             label: 'Puan Durumu',
-            isActive: _activeTab == 1,
-            onTap: () => setState(() => _activeTab = 1),
+            isActive: _activeTab == 2,
+            onTap: () => setState(() => _activeTab = 2),
           ),
         ),
       ],
@@ -114,6 +124,7 @@ class _FixturePageState extends State<FixturePage> {
     if (_activeTab == 0) {
       return FixtureView(matchRepository: widget.matchRepository);
     }
+    if (_activeTab == 1) return ResultsView(matchRepository: widget.matchRepository);
     return StandingsTable(
       standingsRepository: widget.standingsRepository,
       leagueInfoFuture: _leagueInfoFuture,

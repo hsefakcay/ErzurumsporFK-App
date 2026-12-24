@@ -19,7 +19,7 @@ class FirebaseSquadRepository implements ISquadRepository {
   @override
   Future<List<Player>> getPlayers() async {
     try {
-      final snapshot = await _team.collection('players').get();
+      final snapshot = await _get(_team.collection('players'));
       return sortPlayers(snapshot.docs.map((doc) => Player.fromJson(doc.data(), doc.id)));
     } catch (e) {
       debugPrint('FirebaseSquadRepository (getPlayers) hata: $e');
@@ -35,15 +35,30 @@ class FirebaseSquadRepository implements ISquadRepository {
 
   Future<List<StaffMember>> _staff({required bool isSupportStaff}) async {
     try {
-      final snapshot = await _team
-          .collection('staffs')
-          .where('isSupportStaff', isEqualTo: isSupportStaff)
-          .get();
+      final snapshot = await _get(
+        _team.collection('staffs').where('isSupportStaff', isEqualTo: isSupportStaff),
+      );
       return sortStaff(snapshot.docs.map((doc) => StaffMember.fromJson(doc.data(), doc.id)));
     } catch (e) {
       debugPrint('FirebaseSquadRepository (staff) hata: $e');
       return [];
     }
+  }
+
+  /// Firestore son okunan kadroyu telefonda saklar. İnternet yokken sunucuyu uzun
+  /// süre beklememek için [_serverTimeout] sonunda o kayıt kullanılır.
+  static const Duration _serverTimeout = Duration(seconds: 5);
+
+  Future<QuerySnapshot<Map<String, dynamic>>> _get(Query<Map<String, dynamic>> query) {
+    final fromServer = query.get();
+    return fromServer.timeout(
+      _serverTimeout,
+      onTimeout: () async {
+        final saved = await query.get(const GetOptions(source: Source.cache));
+        // Kayıt yoksa (ilk açılış, yavaş internet) sunucuyu beklemeye devam et.
+        return saved.docs.isNotEmpty ? saved : fromServer;
+      },
+    );
   }
 
   /// Kulüp sitesindeki gibi: önce kaleciler, sonra forma numarasına göre.

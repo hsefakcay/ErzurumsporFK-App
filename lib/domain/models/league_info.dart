@@ -19,6 +19,7 @@ class LeagueInfo {
   /// Lig adını Türkçe formatta döndürür.
   /// TheSportsDB'den gelen "Turkish Super Lig" → "Trendyol Süper Lig" gibi.
   static String formatLeagueName(String leagueName) {
+    if (isCup(leagueName)) return 'Türkiye Kupası';
     final lower = leagueName.toLowerCase();
     if (lower.contains('super') || lower.contains('süper')) return 'Trendyol Süper Lig';
     if (lower.contains('first') || lower.contains('1.') || lower.contains('1. lig')) {
@@ -32,6 +33,9 @@ class LeagueInfo {
     }
     return leagueName;
   }
+
+  /// Lig değil kupa mı? (TheSportsDB: "Turkish Cup")
+  static bool isCup(String leagueName) => leagueName.toLowerCase().contains('cup');
 
   /// Formatlanmış lig adı.
   String get displayName => formatLeagueName(leagueName);

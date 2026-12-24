@@ -1,4 +1,5 @@
 import '../../domain/models/match.dart';
+import '../../domain/models/match_results.dart';
 import '../../domain/models/league_info.dart';
 import '../../domain/repositories/repositories.dart';
 
@@ -87,6 +88,10 @@ class MockMatchRepository implements IMatchRepository {
       ),
     ];
   }
+
+  @override
+  Future<MatchResults> getResults({required int roundCount}) async =>
+      MatchResults(matches: await getLastMatches(), hasMore: false, isComplete: true);
 
   @override
   Future<LeagueInfo?> getLeagueInfo() async {

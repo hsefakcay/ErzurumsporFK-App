@@ -27,11 +27,11 @@ Kural: Bir faz bitmeden sonrakine geçme. Her fazın sonunda `git commit` + `git
 - Uygulama ikonu, gerçek iPhone'da release kurulumu, model/repository testleri ve ilk widget testleri
 
 **Eksikler (24 Aralık incelemesi, önem sırasıyla)**
-1. **Oynanmış maçlar hiçbir yerde yok.** Biten maç yalnızca oynandığı gün ana sayfada görünüyor, ertesi gün kayboluyor.
-2. **İnternetsiz çalışmıyor.** Veriler diske kaydedilmiyor; yazı tipleri de ilk açılışta internetten iniyor.
+1. ~~Oynanmış maçlar hiçbir yerde yok~~ — Fikstür sayfasına Sonuçlar sekmesi eklendi.
+2. ~~İnternetsiz çalışmıyor~~ — son görülen veriler diskten gösteriliyor. Kalan: yazı tipleri ilk açılışta internetten iniyor.
 3. **Ana sayfa, fikstür ve kadro yenilenmiyor.** Aşağı çekerek yenileme ve "Tekrar dene" yok; uygulama açık kalırsa eski skor ekranda duruyor.
 4. **Android gerçek cihazda denenmedi.** Emülatörde (Android 17) ana ekranlar çalışıyor (24 Aralık); uygulama adı `erzurumsporfk` görünüyor.
-5. **Kuruluş yılı çelişkili:** açılış ekranı 1968, Hakkımızda metni (kulüp sitesinden) 1972 diyor.
+5. ~~Kuruluş yılı çelişkili~~ — açılış ekranındaki 1968 kaldırıldı. Kulüp de tutarsız: sitesi 24 Mart 1972 diyor, eski armada 1968 yazıyor. Görüşmede sorulmalı.
 6. **Duvar kağıtları zayıf:** 3 adet, çözünürlükleri telefon ekranından düşük, biri eski logolu.
 7. **Mağaza görselleri kırılgan:** adresler elle yazılı; mağaza dosya adını değiştirince (24 Aralık'ta oldu) görseller kayboluyor. Görüşmeden önce kontrol edilmeli.
 8. **Kulüp sitesi seyrek güncelleniyor** (son haber 24 Kasım 2026); öne çıkan haber görüşmede eski kalabilir.
@@ -55,11 +55,12 @@ Görüşmede yöneticinin elinde telefonla gezineceği akışlar kusursuz olmal�
 - [x] **Tüm haberler sayfası:** kategori filtresi (sitedeki kategoriler: Kulüp, Maç, Transfer, Antrenman, Sağlık Raporu, Basın Açıklamaları, Taraftar), sayfa sayfa yükleme, aşağı çekerek yenileme
 - [x] **Güncel Süper Lig kadrosu.** Görseller kulüp sitesinden doğrudan çekilir; Firebase Storage'a taşınmaz (karar: 12 Aralık 2026 — kulüp içeriği tek kaynaktan, ek maliyet ve senkron yükü olmadan)
 - [x] Drawer'daki boş sayfalar: Yönetim Kurulu, Tesisler (Yüksek İrtifa Kamp Merkezi dahil) — kulüp sitesinden canlı. Başarılar için sitede kaynak yok, menüden kaldırıldı
-- [ ] **Maç sonuçları:** Fikstür sayfasında oynanmış maçlar (geçmiş haftalar `eventsround` ile geliyor). Biten maçlar değişmediği için diske kaydet, istek sınırını (dakikada 30) zorlama
+- [x] **Maç sonuçları:** Fikstür sayfasında Sonuçlar sekmesi (lig + kupa). Oynanmış maçlar uygulamayla gelir (`assets/data/results.json`), yenileri telefonda birikir. Görüşmeden önce `node tool/sportsdb/update_results.mjs` ile dosyayı güncelle
 - [ ] **Yenileme:** ana sayfa, fikstür ve kadroda aşağı çekerek yenileme + "Tekrar dene"; uygulamaya dönünce ve maç saatinde skor kendiliğinden yenilensin
-- [ ] **İnternetsiz açılış:** son haberler, fikstür, sonuçlar, puan durumu ve kadro diskten gösterilsin; yazı tipleri uygulamaya gömülsün
+- [x] **İnternetsiz açılış:** son haberler, fikstür, sonuçlar, puan durumu ve kadro diskten gösterilir, üstte "Çevrimdışı" şeridi çıkar
+- [ ] Yazı tiplerini uygulamaya göm (şu an ilk açılışta internetten iniyor, sonra telefonda kalıyor)
 - [ ] **Android kontrolü:** emülatörde derleme, sekmeler, adaptive ikon, galeriye kaydetme ve menüde geri tuşu tamam (24 Aralık). Kalan: gerçek telefonda release sürümle baştan sona gezinti
-- [ ] **Bilgi doğruluğu:** kuruluş yılı (1968 / 1972) güvenilir kaynaktan doğrulansın; uygulama adı iki platformda "Erzurumspor" olsun
+- [ ] **Bilgi doğruluğu:** kuruluş yılı çelişkisi giderildi (yıl yalnızca Hakkımızda'da, kulüp sitesindeki gibi 1972). Kalan: uygulama adı iki platformda "Erzurumspor" olsun
 
 ## Faz 2 — Demoyu güçlendiren eklemeler (vakit kalırsa, sırayla)
 

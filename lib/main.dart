@@ -1,10 +1,17 @@
+import 'dart:io';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'core/constants/app_constants.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
+import 'data/offline/disk_store.dart';
+import 'data/offline/offline_http_client.dart';
+import 'data/offline/results_archive.dart';
 import 'data/repositories/wordpress_club_repository.dart';
 import 'data/repositories/wordpress_news_repository.dart';
 import 'data/repositories/firebase_squad_repository.dart';
@@ -28,18 +35,29 @@ Future<void> main() async {
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
+  // Haber, maç ve puan durumu yanıtları diske yazılır; internet yokken oradan gösterilir.
+  final client = OfflineHttpClient(store: DiskStore(() => _dataDirectory('api_cache')));
+  final results = ResultsArchive(
+    store: DiskStore(() => _dataDirectory('results')),
+    seed: () => rootBundle.loadString(AppAssets.results),
+  );
+
   // Bağımlılıklar uygulama ömrü boyunca bir kez oluşturulur (DI paketi yok).
   runApp(
     ErzurumsporfkApp(
-      newsRepository: WordPressNewsRepository(),
-      matchRepository: MatchRepository(),
+      newsRepository: WordPressNewsRepository(client: client),
+      matchRepository: MatchRepository(client: client, archive: results),
       squadRepository: FirebaseSquadRepository(),
       shopRepository: StaticShopRepository(),
-      standingsRepository: StandingsRepository(),
-      clubRepository: WordPressClubRepository(),
+      standingsRepository: StandingsRepository(client: client),
+      clubRepository: WordPressClubRepository(client: client),
+      isOffline: client.isOffline,
     ),
   );
 }
+
+Future<Directory> _dataDirectory(String name) async =>
+    Directory('${(await getApplicationSupportDirectory()).path}/$name');
 
 class ErzurumsporfkApp extends StatelessWidget {
   final INewsRepository newsRepository;
@@ -48,6 +66,7 @@ class ErzurumsporfkApp extends StatelessWidget {
   final IShopRepository shopRepository;
   final IStandingsRepository standingsRepository;
   final IClubRepository clubRepository;
+  final ValueListenable<bool> isOffline;
 
   const ErzurumsporfkApp({
     super.key,
@@ -57,6 +76,7 @@ class ErzurumsporfkApp extends StatelessWidget {
     required this.shopRepository,
     required this.standingsRepository,
     required this.clubRepository,
+    required this.isOffline,
   });
 
   @override
@@ -73,6 +93,7 @@ class ErzurumsporfkApp extends StatelessWidget {
           shopRepository: shopRepository,
           standingsRepository: standingsRepository,
           clubRepository: clubRepository,
+          isOffline: isOffline,
         ),
       ),
     );

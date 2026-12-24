@@ -9,11 +9,16 @@ import '../../../widgets/team_logo.dart';
 import '../utils/date_utils.dart';
 
 /// Fikstür listesindeki maç satırı.
-/// Kompakt bir şekilde maç bilgilerini gösterir.
+/// Oynanmamış maçta tarih ve saati, biten maçta skoru ve sonucu (G/B/M) gösterir.
 class FixtureListItem extends StatelessWidget {
   final Match match;
 
   const FixtureListItem({super.key, required this.match});
+
+  /// Sol (tarih) ve sağ (sonuç) sütunlar eşit genişlikte; takımlar ortada kalır.
+  static const double _sideWidth = 60;
+
+  bool get _isFinished => match.outcome != null;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +28,7 @@ class FixtureListItem extends StatelessWidget {
         children: [
           // Tarih bilgisi
           SizedBox(
-            width: 50,
+            width: _sideWidth,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -36,11 +41,15 @@ class FixtureListItem extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  // Saat açıklanmadıysa API'nin varsayılan saati yerine "--:--" gösterilir.
-                  match.isTimeConfirmed ? DateFormatter.time(match.matchDate) : '--:--',
+                  _isFinished
+                      ? match.roundLabel
+                      // Saat açıklanmadıysa API'nin varsayılan saati yerine "--:--" gösterilir.
+                      : match.isTimeConfirmed
+                      ? DateFormatter.time(match.matchDate)
+                      : '--:--',
                   style: AppTextStyles.bodyMd.copyWith(
                     color: AppColors.onSurface.withValues(alpha: 0.7),
-                    fontSize: 13,
+                    fontSize: _isFinished ? 11 : 13,
                   ),
                 ),
               ],
@@ -72,8 +81,12 @@ class FixtureListItem extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
                     child: Text(
-                      '-',
-                      style: AppTextStyles.labelMd.copyWith(color: AppColors.onSurfaceVariant),
+                      _isFinished ? '${match.homeScore} - ${match.awayScore}' : '-',
+                      style: AppTextStyles.labelMd.copyWith(
+                        color: _isFinished ? AppColors.onSurface : AppColors.onSurfaceVariant,
+                        fontWeight: _isFinished ? FontWeight.bold : null,
+                        fontSize: _isFinished ? 16 : null,
+                      ),
                     ),
                   ),
                   TeamLogo(
@@ -96,9 +109,49 @@ class FixtureListItem extends StatelessWidget {
               ),
             ),
           ),
-          // Soldaki tarih sütunuyla simetrik boşluk; takımlar ortada kalır.
-          const SizedBox(width: 50),
+          SizedBox(
+            width: _sideWidth,
+            child: switch (match.outcome) {
+              final outcome? => Align(
+                alignment: Alignment.centerRight,
+                child: _OutcomeBadge(outcome: outcome),
+              ),
+              null => null,
+            },
+          ),
         ],
+      ),
+    );
+  }
+}
+
+/// Galibiyet, beraberlik veya mağlubiyet rozeti (G / B / M).
+class _OutcomeBadge extends StatelessWidget {
+  final MatchOutcome outcome;
+
+  const _OutcomeBadge({required this.outcome});
+
+  @override
+  Widget build(BuildContext context) {
+    final (letter, label, color) = switch (outcome) {
+      MatchOutcome.win => ('G', 'Galibiyet', AppColors.positive),
+      MatchOutcome.draw => ('B', 'Beraberlik', AppColors.primary),
+      MatchOutcome.loss => ('M', 'Mağlubiyet', AppColors.negative),
+    };
+
+    return Container(
+      width: 28,
+      height: 28,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: color.withValues(alpha: 0.15), shape: BoxShape.circle),
+      child: Text(
+        letter,
+        semanticsLabel: label,
+        style: AppTextStyles.labelMd.copyWith(
+          color: color,
+          fontSize: 13,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }

@@ -15,7 +15,11 @@ void main() {
     });
 
     test('bilinmeyen ligi olduğu gibi bırakır', () {
-      expect(LeagueInfo.formatLeagueName('Turkish Cup'), 'Turkish Cup');
+      expect(LeagueInfo.formatLeagueName('Friendly'), 'Friendly');
+    });
+
+    test('kupayı Türkçe adıyla gösterir', () {
+      expect(LeagueInfo.formatLeagueName('Turkish Cup'), 'Türkiye Kupası');
     });
   });
 

@@ -17,6 +17,7 @@ flutter pub get            # bağımlılıklar
 flutter analyze            # her değişiklikten sonra temiz olmalı
 flutter test               # testler
 flutter run                # cihaz/simülatörde çalıştır
+node tool/sportsdb/update_results.mjs        # oynanmış maç dosyasını günceller (istekler arası bekler)
 node tool/firestore/sync_squad.mjs           # kadro eşitleme: değişiklikleri gösterir, yazmaz
 node tool/firestore/sync_squad.mjs --apply   # gerçek Firestore'a yazar (servis hesabı gerekir, dikkat)
 ```
@@ -29,6 +30,7 @@ Clean Architecture + Repository Pattern. Bağımlılıklar `main.dart` içinde e
 lib/
 ├── core/           # constants (AppConstants, AppAssets, AppUrls, AppSpacing, AppRadius), theme (AppColors, AppTextStyles, AppTheme)
 ├── data/
+│   ├── offline/        # OfflineHttpClient (JSON yanıtlarını diske yazar, internet yokken verir), DiskStore, ResultsArchive
 │   └── repositories/   # FirebaseSquadRepository, WordPressNews/ClubRepository, StaticShopRepository, Match & StandingsRepository (TheSportsDB), Mock*
 ├── domain/
 │   ├── models/         # Match, LeagueInfo, NewsArticle, NewsPage, Player, StaffMember, Product, Standing, BoardMember, Facility
@@ -37,6 +39,7 @@ lib/
     ├── pages/          # home, all_news, news_detail, fixture, squad, shop, board, facilities, wallpapers, about, splash, main_shell.dart
     └── widgets/        # ortak widget'lar, durum görünümleri, drawer, app bar, bottom nav
 tool/
+├── sportsdb/       # update_results.mjs (oynanmış maçları assets/data/results.json'a yazar)
 └── firestore/      # squad.json + sync_squad.mjs (kadroyu Firestore'a senkronlar, Node)
 ```
 
@@ -53,7 +56,9 @@ Kurallar:
 
 - **TheSportsDB** (`https://www.thesportsdb.com/api/v1/json/123`), ücretsiz test anahtarı `123`. URL ve ID'ler `SportsDbApi` (core/constants) içinde; repository'lerde tekrar yazma.
   - Takım ID: `134272` (Erzurumspor FK). Süper Lig ID: `4339`. Lig/sezon bilgisi `MatchRepository.getLeagueInfo()` ile dinamik alınıyor, sabit yazma.
-  - Ücretsiz anahtarın limitleri var. Ücretli plana geçiş yalnızca kulüp onayından sonra. Ücretli API anahtarı ekleme, repoya da yazma.
+  - Ücretsiz anahtar kısa sürede ~10 istekten sonra ~2 dakika engelliyor (HTTP 429). Yeni istek eklerken açılıştaki toplamı artırma; seyrek değişen veri için `OfflineHttpClient.reuseFor` kullan.
+  - Oynanmış maçlar `ResultsArchive`'da: başlangıç kaydı `assets/data/results.json`, yenileri telefonda birikir.
+  - Ücretli plana geçiş yalnızca kulüp onayından sonra. Ücretli API anahtarı ekleme, repoya da yazma.
 - **Kulüp sitesi (WordPress REST API)**: haberler `https://erzurumsporfk.org/wp-json/wp/v2/posts` adresinden canlı okunur (`ClubSiteApi`, `WordPressNewsRepository`). En yeni yazı öne çıkan haber olur. Haber için Firestore'a veri girilmez; siteye girilen haber uygulamada görünür.
   - Yönetim kurulu (`yonetim` sayfası) ve tesisler (`kulup-tesisleri`, `tesisler` sayfaları) da aynı API'nin `pages` uç noktasından okunur (`WordPressClubRepository`). Yönetim sayfası "Team Members" eklentisinin HTML'iyle (`tmm_member`) parse ediliyor; site teması değişirse `BoardMember.listFromWordPressHtml` güncellenmeli.
 - **Firebase** (proje: `erzurumspor-app`): Firestore'da oyuncu ve personel koleksiyonları (`teams/erzurumspor/players`, `staffs`). Görseller Storage'da değil, kulüp sitesinden doğrudan çekilir. Eski `news` koleksiyonu artık okunmuyor.

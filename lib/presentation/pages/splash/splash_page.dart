@@ -276,23 +276,6 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
 
                       const Spacer(flex: 2),
 
-                      // Bottom text
-                      Transform.translate(
-                        offset: Offset(0, _textSlideAnimation.value),
-                        child: Opacity(
-                          opacity: _textOpacityAnimation.value * 0.5,
-                          child: Text(
-                            'EST. 1968',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w400,
-                              color: Colors.white.withValues(alpha: 0.4),
-                              letterSpacing: 4,
-                            ),
-                          ),
-                        ),
-                      ),
-
                       const SizedBox(height: AppSpacing.xxl),
                     ],
                   ),
