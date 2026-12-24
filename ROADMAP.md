@@ -69,7 +69,7 @@ Görüşmede yöneticinin elinde telefonla gezineceği akışlar kusursuz olmal�
 - [ ] **Takvime ekle / maçı paylaş** butonları
 - [ ] **Maç detay sayfası (sade):** skor, stat, tarih, iki takımın puan durumundaki yeri, ilgili haberler. Ücretsiz API gol, kart, kadro ve istatistik vermiyor (24 Aralık'ta denendi)
 - [ ] Futbol Okulları: başvuru sayfasına link
-- [ ] Açılış ekranı süresini kısalt
+- [x] Açılış ekranı: native ekran (Android/iOS) animasyonlu splash ile aynı kareden başlar, animasyon ~3,7 sn'den ~2,8 sn'ye indi
 - [x] Mağaza: mock ürünler yerine erzurumsporfkstore.org'a derin linkli öne çıkan ürünler (2026-27 formaları)
 
 ## Faz 3 — Sunum paketi (1 hafta, en geç 31 Ocak)
