@@ -7,6 +7,7 @@ import '../../core/constants/app_constants.dart';
 import '../../domain/models/news_article.dart';
 import '../../domain/models/news_page.dart';
 import '../../domain/repositories/repositories.dart';
+import '../offline/offline_http_client.dart';
 
 /// Haberleri kulüp sitesinin WordPress REST API'sinden okuyan repository.
 ///
@@ -107,6 +108,8 @@ class WordPressNewsRepository implements INewsRepository {
         debugPrint('WordPressNewsRepository HTTP ${response.statusCode}');
         return [];
       }
+      // Diskten gelen eski haberleri bellekte tutma; bağlantı gelince yenisi istensin.
+      if (OfflineHttpClient.isFromDisk(response)) _cachedAt = null;
       return _parse(response);
     } catch (e) {
       debugPrint('WordPressNewsRepository hata: $e');

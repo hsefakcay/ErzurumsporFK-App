@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:erzurumsporfk/data/offline/results_archive.dart';
 import 'package:erzurumsporfk/data/repositories/match_repository.dart';
 import 'package:erzurumsporfk/domain/models/match.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -112,7 +113,8 @@ void main() {
 
       await repo.getUpcomingMatches();
       final firstCount = api.requests.length;
-      expect(firstCount, 2 + MatchRepository.roundsAhead + 1);
+      // Bu haftanın maçı bitmiş olarak zaten geldi; hafta ayrıca istenmez.
+      expect(firstCount, 2 + MatchRepository.roundsAhead);
 
       await repo.getLastMatches();
       await repo.getLeagueInfo();
@@ -121,6 +123,22 @@ void main() {
       now = now.add(MatchRepository.cacheDuration + const Duration(seconds: 1));
       await repo.getNextMatch();
       expect(api.requests.length, firstCount * 2);
+    });
+
+    test('maç başlamış olabilecekse güncel skor için haftayı da ister', () async {
+      Future<bool> asksForRound15(DateTime now) async {
+        final api = _decemberApi()
+          ..responses['eventsnext.php'] = {
+            'events': [
+              sportsDbEvent(idEvent: '15', status: 'NS', timestamp: '2026-12-13T13:00:00'),
+            ],
+          };
+        await MatchRepository(client: api.client, now: () => now).getUpcomingMatches();
+        return api.requests.any((uri) => uri.queryParameters['r'] == '15');
+      }
+
+      expect(await asksForRound15(DateTime.utc(2026, 12, 13, 14)), isTrue);
+      expect(await asksForRound15(DateTime.utc(2026, 12, 10)), isFalse);
     });
 
     test('API hiç veri döndürmezse boş sonuç verir ve önbelleğe almaz', () async {
@@ -134,6 +152,115 @@ void main() {
 
       await repo.getUpcomingMatches();
       expect(api.requests.length, greaterThan(count));
+    });
+  });
+
+  group('MatchRepository.getResults', () {
+    Map<String, dynamic> finished(int round, String date) => sportsDbEvent(
+      idEvent: 'lig$round',
+      status: 'FT',
+      round: '$round',
+      timestamp: '${date}T13:00:00',
+      homeScore: '1',
+      awayScore: '0',
+    );
+    Map<String, dynamic> cup(String id, String date, {String status = 'FT'}) => sportsDbEvent(
+      idEvent: id,
+      status: status,
+      round: '0',
+      idLeague: '4960',
+      league: 'Turkish Cup',
+      timestamp: '${date}T13:00:00',
+      homeScore: '6',
+      awayScore: '0',
+    );
+
+    /// 24 Aralık 2026'ya benzer durum: son maç kupada, sıradaki maç 4. hafta.
+    _FakeApi api() => _FakeApi({
+      'eventsnext.php': {
+        'events': [sportsDbEvent(idEvent: 'lig4', status: 'NS', round: '4')],
+      },
+      'eventslast.php': {
+        'results': [cup('kupa-son', '2026-12-23')],
+      },
+      'eventsround.php#1': {
+        'events': [finished(1, '2026-08-16')],
+      },
+      'eventsround.php#2': {
+        'events': [finished(2, '2026-08-21')],
+      },
+      'eventsround.php#3': {
+        'events': [finished(3, '2026-08-28')],
+      },
+    });
+
+    /// Uygulamayla gelen başlangıç kaydı.
+    ResultsArchive seeded() =>
+        ResultsArchive(seed: () async => jsonEncode({'kupa-ilk': cup('kupa-ilk', '2026-08-18')}));
+
+    test('lig ve kupa sonuçlarını en yeniden eskiye sıralar', () async {
+      final results = await MatchRepository(
+        client: api().client,
+        archive: seeded(),
+      ).getResults(roundCount: 8);
+
+      expect(results.matches.map((m) => m.id), ['kupa-son', 'lig3', 'lig2', 'kupa-ilk', 'lig1']);
+      expect(results.hasMore, isFalse);
+      expect(results.isComplete, isTrue);
+    });
+
+    test('istenen haftalardan eskisini göstermez, devamı olduğunu bildirir', () async {
+      final results = await MatchRepository(
+        client: api().client,
+        archive: seeded(),
+      ).getResults(roundCount: 2);
+
+      // 3. ve 4. hafta istendi; ondan önceki kupa maçı da listede olmamalı.
+      expect(results.matches.map((m) => m.id), ['kupa-son', 'lig3']);
+      expect(results.hasMore, isTrue);
+    });
+
+    test('biten haftayı bir daha istemez', () async {
+      final fake = api();
+      final repo = MatchRepository(client: fake.client);
+
+      await repo.getResults(roundCount: 8);
+      await repo.getResults(roundCount: 8);
+
+      expect(fake.requests.where((uri) => uri.queryParameters['r'] == '2'), hasLength(1));
+    });
+
+    test('alınamayan hafta varsa eksik olduğunu bildirir', () async {
+      final fake = api()..responses.remove('eventsround.php#2');
+      final results = await MatchRepository(client: fake.client).getResults(roundCount: 8);
+
+      expect(results.isComplete, isFalse);
+      expect(results.matches.map((m) => m.id), contains('lig3'));
+    });
+
+    test('API artık vermese de arşivdeki kupa maçını gösterir', () async {
+      final archive = ResultsArchive();
+      await MatchRepository(client: api().client, archive: archive).getResults(roundCount: 8);
+
+      final later = api()..responses['eventslast.php'] = {'results': <Object>[]};
+      final results = await MatchRepository(
+        client: later.client,
+        archive: archive,
+      ).getResults(roundCount: 8);
+
+      expect(results.matches.first.id, 'kupa-son');
+    });
+
+    test('sıradaki maç kupada olsa da lig bilgisi ligden gelir', () async {
+      final fake = api()
+        ..responses['eventsnext.php'] = {
+          'events': [cup('kupa-siradaki', '2027-01-05', status: 'NS')],
+        }
+        ..responses['eventslast.php'] = {
+          'results': [finished(3, '2026-08-28')],
+        };
+
+      expect((await MatchRepository(client: fake.client).getLeagueInfo())?.leagueId, '4339');
     });
   });
 }

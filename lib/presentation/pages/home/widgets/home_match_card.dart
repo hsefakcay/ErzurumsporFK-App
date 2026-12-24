@@ -30,7 +30,9 @@ class HomeMatchCard extends StatelessWidget {
         children: [
           // Lig ve hafta bilgisi
           Text(
-            '${match.leagueDisplayName} - ${match.week}. Hafta',
+            match.isCup
+                ? match.leagueDisplayName
+                : '${match.leagueDisplayName} - ${match.roundLabel}',
             style: AppTextStyles.labelMd.copyWith(color: AppColors.primary, letterSpacing: 2),
             textAlign: TextAlign.center,
           ),

@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import '../../core/constants/app_constants.dart';
 import '../../domain/models/standing.dart';
 import '../../domain/repositories/repositories.dart';
+import '../offline/offline_http_client.dart';
 
 /// TheSportsDB API üzerinden puan durumunu çeken repository.
 /// Hata durumunda exception fırlatır; UI tekrar dene seçeneği gösterir.
@@ -23,7 +24,11 @@ class StandingsRepository implements IStandingsRepository {
     final uri = Uri.parse(
       '${SportsDbApi.baseUrl}/lookuptable.php',
     ).replace(queryParameters: queryParams);
-    final response = await _client.get(uri);
+    final response = await _client.get(
+      uri,
+      // Ücretsiz API'nin istek sınırı düşük; tablo maçlar dışında değişmiyor.
+      headers: OfflineHttpClient.reuseFor(const Duration(minutes: 10)),
+    );
 
     if (response.statusCode != 200) {
       throw Exception('Puan durumu alınamadı (HTTP ${response.statusCode})');

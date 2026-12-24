@@ -3,6 +3,7 @@ import '../models/facility.dart';
 import '../models/news_article.dart';
 import '../models/news_page.dart';
 import '../models/match.dart';
+import '../models/match_results.dart';
 import '../models/player.dart';
 import '../models/staff_member.dart';
 import '../models/product.dart';
@@ -25,6 +26,10 @@ abstract interface class IMatchRepository {
   Future<Match?> getNextMatch();
   Future<List<Match>> getUpcomingMatches();
   Future<List<Match>> getLastMatches();
+
+  /// Bu sezon oynanmış maçlar. En yeni [roundCount] lig haftasını ve o döneme denk
+  /// gelen kupa maçlarını kapsar; daha eskisi için sayı artırılarak yeniden çağrılır.
+  Future<MatchResults> getResults({required int roundCount});
 
   /// Erzurumspor'un mevcut lig ve sezon bilgisini döndürür.
   Future<LeagueInfo?> getLeagueInfo();

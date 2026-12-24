@@ -44,6 +44,20 @@ class Match {
   /// Lig adını LeagueInfo üzerinden formatlanmış olarak döndürür.
   String get leagueDisplayName => LeagueInfo.formatLeagueName(league);
 
+  /// Kupa maçı mı? Kupada hafta numarası olmaz (API `0` döndürüyor).
+  bool get isCup => LeagueInfo.isCup(league);
+
+  /// "17. Hafta"; kupa maçında "Kupa".
+  String get roundLabel => isCup || week == 0 ? 'Kupa' : '$week. Hafta';
+
+  /// Erzurumspor açısından sonuç; maç bitmediyse veya skor yoksa `null`.
+  MatchOutcome? get outcome {
+    final home = homeScore, away = awayScore;
+    if (status != MatchStatus.finished || home == null || away == null) return null;
+    if (home == away) return MatchOutcome.draw;
+    return (home > away) == isHome ? MatchOutcome.win : MatchOutcome.loss;
+  }
+
   /// TheSportsDB API JSON'ından model oluşturur.
   factory Match.fromSportsDbJson(Map<String, dynamic> json) {
     final status = parseStatus(json['strStatus'] as String?);
@@ -134,3 +148,5 @@ class Match {
 }
 
 enum MatchStatus { upcoming, live, finished }
+
+enum MatchOutcome { win, draw, loss }

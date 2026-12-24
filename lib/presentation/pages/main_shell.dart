@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../domain/repositories/repositories.dart';
 import '../widgets/drawer/app_drawer.dart';
 import '../widgets/erzurum_app_bar.dart';
 import '../widgets/erzurum_bottom_nav_bar.dart';
+import '../widgets/offline_banner.dart';
 import 'home/home_page.dart';
 import 'fixture/fixture_page.dart';
 import 'squad/squad_page.dart';
@@ -16,6 +18,9 @@ class MainShell extends StatefulWidget {
   final IStandingsRepository standingsRepository;
   final IClubRepository clubRepository;
 
+  /// Ağa ulaşılamadığında `true`; verilirse üstte "çevrimdışı" şeridi gösterilir.
+  final ValueListenable<bool>? isOffline;
+
   const MainShell({
     super.key,
     required this.newsRepository,
@@ -24,6 +29,7 @@ class MainShell extends StatefulWidget {
     required this.shopRepository,
     required this.standingsRepository,
     required this.clubRepository,
+    this.isOffline,
   });
 
   @override
@@ -59,7 +65,12 @@ class _MainShellState extends State<MainShell> {
         top: false,
         child: Padding(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 64),
-          child: _buildPage(),
+          child: Column(
+            children: [
+              if (widget.isOffline case final isOffline?) OfflineBanner(isOffline: isOffline),
+              Expanded(child: _buildPage()),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: ErzurumBottomNavBar(

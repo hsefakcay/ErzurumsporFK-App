@@ -1,5 +1,6 @@
 import 'package:erzurumsporfk/domain/models/league_info.dart';
 import 'package:erzurumsporfk/domain/models/match.dart';
+import 'package:erzurumsporfk/domain/models/match_results.dart';
 import 'package:erzurumsporfk/domain/models/news_article.dart';
 import 'package:erzurumsporfk/domain/repositories/repositories.dart';
 import 'package:erzurumsporfk/presentation/pages/home/home_page.dart';
@@ -18,6 +19,9 @@ class _FakeMatchRepository implements IMatchRepository {
   Future<List<Match>> getLastMatches() async => [];
   @override
   Future<Match?> getNextMatch() async => match;
+  @override
+  Future<MatchResults> getResults({required int roundCount}) async =>
+      const MatchResults(matches: [], hasMore: false, isComplete: true);
   @override
   Future<LeagueInfo?> getLeagueInfo() async => null;
 }
