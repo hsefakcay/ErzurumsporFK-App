@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -7,7 +7,7 @@ import '../../utils/external_link.dart';
 
 /// Sosyal medya linki veri modeli.
 class _SocialLink {
-  final IconData icon;
+  final FaIconData icon;
   final String label;
   final String url;
   final Color color;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Erzurumspor FK Prestige tasarım sistemi renk paleti.
 /// Material Design 3 token isimlendirmesine uygun.
