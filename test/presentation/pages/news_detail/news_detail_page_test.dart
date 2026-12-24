@@ -2,7 +2,6 @@ import 'package:erzurumsporfk/domain/models/news_article.dart';
 import 'package:erzurumsporfk/presentation/pages/news_detail/news_detail_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 NewsArticle _article({
   String? content = 'Birinci paragraf.\n\nİkinci paragraf.',
@@ -23,8 +22,6 @@ const _url = 'https://erzurumsporfk.org/2026/11/24/saglik-bilgilendirmesi/';
 
 void main() {
   // Testlerde fontlar ağdan indirilmez; varsayılan font kullanılır.
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   group('NewsDetailPage.shareText', () {
     test('başlık, özet ve uygulama adını içerir', () {
       final text = NewsDetailPage.shareText(_article());

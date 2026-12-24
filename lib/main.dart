@@ -35,6 +35,14 @@ Future<void> main() async {
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
+  // Gömülü yazı tiplerinin lisansı (SIL Open Font License) uygulamayla dağıtılmalı.
+  LicenseRegistry.addLicense(() async* {
+    for (final font in ['Lexend', 'Inter']) {
+      final text = await rootBundle.loadString('assets/fonts/OFL-${font.toLowerCase()}.txt');
+      yield LicenseEntryWithLineBreaks([font], text);
+    }
+  });
+
   // Haber, maç ve puan durumu yanıtları diske yazılır; internet yokken oradan gösterilir.
   final client = OfflineHttpClient(store: DiskStore(() => _dataDirectory('api_cache')));
   final results = ResultsArchive(

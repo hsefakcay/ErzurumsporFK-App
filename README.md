@@ -142,7 +142,7 @@ Typography: **Lexend** for headlines and labels, **Inter** for body text.
 |---|---|
 | Framework | Flutter 3.35 · Dart 3.9 |
 | Data | `http` · `cloud_firestore` · `firebase_core` |
-| UI | `google_fonts` · `cached_network_image` · `font_awesome_flutter` |
+| UI | Lexend + Inter (bundled) · `cached_network_image` · `font_awesome_flutter` |
 | Device | `url_launcher` · `share_plus` · `gal` · `path_provider` |
 | Quality | `flutter_lints` · `flutter_test` (with `http/testing` mocks) |
 

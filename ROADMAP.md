@@ -28,9 +28,9 @@ Kural: Bir faz bitmeden sonrakine geçme. Her fazın sonunda `git commit` + `git
 
 **Eksikler (24 Aralık incelemesi, önem sırasıyla)**
 1. ~~Oynanmış maçlar hiçbir yerde yok~~ — Fikstür sayfasına Sonuçlar sekmesi eklendi.
-2. ~~İnternetsiz çalışmıyor~~ — son görülen veriler diskten gösteriliyor. Kalan: yazı tipleri ilk açılışta internetten iniyor.
+2. ~~İnternetsiz çalışmıyor~~ — son görülen veriler diskten gösteriliyor.
 3. **Ana sayfa, fikstür ve kadro yenilenmiyor.** Aşağı çekerek yenileme ve "Tekrar dene" yok; uygulama açık kalırsa eski skor ekranda duruyor.
-4. **Android gerçek cihazda denenmedi.** Emülatörde (Android 17) ana ekranlar çalışıyor (24 Aralık); uygulama adı `erzurumsporfk` görünüyor.
+4. **Android gerçek cihazda denenmedi.** Emülatörde (Android 17) ana ekranlar çalışıyor (24 Aralık).
 5. ~~Kuruluş yılı çelişkili~~ — açılış ekranındaki 1968 kaldırıldı. Kulüp de tutarsız: sitesi 24 Mart 1972 diyor, eski armada 1968 yazıyor. Görüşmede sorulmalı.
 6. **Duvar kağıtları zayıf:** 3 adet, çözünürlükleri telefon ekranından düşük, biri eski logolu.
 7. **Mağaza görselleri kırılgan:** adresler elle yazılı; mağaza dosya adını değiştirince (24 Aralık'ta oldu) görseller kayboluyor. Görüşmeden önce kontrol edilmeli.
@@ -58,9 +58,9 @@ Görüşmede yöneticinin elinde telefonla gezineceği akışlar kusursuz olmal�
 - [x] **Maç sonuçları:** Fikstür sayfasında Sonuçlar sekmesi (lig + kupa). Oynanmış maçlar uygulamayla gelir (`assets/data/results.json`), yenileri telefonda birikir. Görüşmeden önce `node tool/sportsdb/update_results.mjs` ile dosyayı güncelle
 - [ ] **Yenileme:** ana sayfa, fikstür ve kadroda aşağı çekerek yenileme + "Tekrar dene"; uygulamaya dönünce ve maç saatinde skor kendiliğinden yenilensin
 - [x] **İnternetsiz açılış:** son haberler, fikstür, sonuçlar, puan durumu ve kadro diskten gösterilir, üstte "Çevrimdışı" şeridi çıkar
-- [ ] Yazı tiplerini uygulamaya göm (şu an ilk açılışta internetten iniyor, sonra telefonda kalıyor)
+- [x] Yazı tipleri uygulamaya gömüldü (`assets/fonts`), `google_fonts` paketi kaldırıldı
 - [ ] **Android kontrolü:** emülatörde derleme, sekmeler, adaptive ikon, galeriye kaydetme ve menüde geri tuşu tamam (24 Aralık). Kalan: gerçek telefonda release sürümle baştan sona gezinti
-- [ ] **Bilgi doğruluğu:** kuruluş yılı çelişkisi giderildi (yıl yalnızca Hakkımızda'da, kulüp sitesindeki gibi 1972). Kalan: uygulama adı iki platformda "Erzurumspor" olsun
+- [x] **Bilgi doğruluğu:** kuruluş yılı çelişkisi giderildi (yıl yalnızca Hakkımızda'da, kulüp sitesindeki gibi 1972). Uygulama adı iki platformda "Erzurumspor"
 
 ## Faz 2 — Demoyu güçlendiren eklemeler (vakit kalırsa, sırayla)
 
