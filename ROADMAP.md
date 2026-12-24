@@ -1,7 +1,7 @@
 # Erzurumspor FK Mobil Uygulaması — Yol Haritası
 
 > Hedef: Kulüp yöneticilerine **yüz yüze gösterilebilecek**, gerçek veriyle çalışan, "bunu yarın yayına alabiliriz" dedirtecek bir demo hazırlamak.
-> Hazırlayan: Hüseyin Sefa Akçay · Son güncelleme: 15 Aralık 2026
+> Hazırlayan: Hüseyin Sefa Akçay · Son güncelleme: 24 Aralık 2026
 
 ## Zaman çerçevesi
 
@@ -16,30 +16,25 @@ Kural: Bir faz bitmeden sonrakine geçme. Her fazın sonunda `git commit` + `git
 
 ---
 
-## Mevcut durum (9 Aralık 2026 itibarıyla)
+## Mevcut durum (24 Aralık 2026 itibarıyla)
 
 **Hazır olanlar**
-- Clean Architecture (core / data / domain / presentation), repository arayüzleri, koyu tema + kulüp renkleri
-- Ana sayfa (öne çıkan haber, sıradaki maç, haber listesi) — haberler Firestore'dan
-- Fikstür + puan durumu — TheSportsDB'den gerçek veri, lig/sezon dinamik (`LeagueInfo`)
-- Kadro (futbolcular, teknik kadro, destek ekibi) — Firestore'dan
-- Mağaza vitrini (mock ürünler) + store linki, duvar kağıtları, Hakkımızda, sosyal medya/iletişim
+- Ana sayfa: sıradaki maç / maç sonucu, öne çıkan haber, son haberler
+- Haberler: kulüp sitesinden canlı; detay, paylaşma, kategori filtresi, sayfalama
+- Fikstür (gelecek maçlar) ve puan durumu: TheSportsDB, lig/sezon dinamik
+- Kadro: 2026-27 futbolcular, teknik kadro, destek ekibi (Firestore)
+- Mağaza (2026-27 formaları), Passo kombine linki, duvar kağıtları, Yönetim Kurulu, Tesisler, Hakkımızda, iletişim/sosyal medya
+- Uygulama ikonu, gerçek iPhone'da release kurulumu, model/repository testleri ve ilk widget testleri
 
-**Eksikler / sorunlar**
-- [x] Local değişiklikler GitHub'a gönderilmemiş (GitHub'daki sürüm hâlâ mock maç verisi kullanıyor)
-- [x] Haber detay sayfası yok — haber kartları tıklanmıyor, "Detayları Gör" ve "Tümünü Gör" butonları boş (detay sayfası ve "Tüm Haberler" eklendi)
-- [x] Drawer'da "Yönetim Kurulu", "Tesisler" sayfaları eklendi (kulüp sitesinden canlı). "Başarılar" kulüp sitesinde kaynak olmadığı için menüden kaldırıldı
-- [x] `AppConstants` eski: `Trendyol 1. Lig`, `2023/2024`
-- [x] `pubspec.yaml` açıklaması ve README "resmi uygulama" diyor — kulüp onayı olmadan **konsept/taraftar uygulaması** olarak etiketlenmeli
-- [x] Bilet bölümü yok (kulüp sitesinde Passo / Passolig yönlendirmeleri var) — sıradaki maç kartında Passo butonu var
-- [ ] Bildirim (push) yok
-- [ ] Kulüp personelinin içerik girebileceği yönetim paneli yok. Haberler, yönetim kurulu ve tesisler zaten kulüp sitesinden canlı geliyor; kadro `tool/firestore/sync_squad.mjs` ile giriliyor
-- [x] Kadro verisi 2025 sonbaharından; Süper Lig kadrosu ve görseller güncellenmeli (2026-27 kadrosu Firestore'da, 12 Aralık 2026)
-- [x] Firestore güvenlik kuralları (`firestore.rules`) repoda yok
-- [ ] Testler yok (`test/widget_test.dart` placeholder) — model/repository unit testleri eklendi; widget testleri Faz 1'de
-- [ ] Hata/boş durum yönetimi tutarsız (repository'ler hataları yutuyor, standings `rethrow` ediyor); pull-to-refresh yok
-- [x] `ShopPageMixin` yarım (TODO) — ya tamamlanmalı ya silinmeli
-- [x] `firebase_database` paketi kullanılıyor mu kontrol edilmeli; kullanılmıyorsa kaldırılmalı
+**Eksikler (24 Aralık incelemesi, önem sırasıyla)**
+1. **Oynanmış maçlar hiçbir yerde yok.** Biten maç yalnızca oynandığı gün ana sayfada görünüyor, ertesi gün kayboluyor.
+2. **İnternetsiz çalışmıyor.** Veriler diske kaydedilmiyor; yazı tipleri de ilk açılışta internetten iniyor.
+3. **Ana sayfa, fikstür ve kadro yenilenmiyor.** Aşağı çekerek yenileme ve "Tekrar dene" yok; uygulama açık kalırsa eski skor ekranda duruyor.
+4. **Android gerçek cihazda denenmedi.** Emülatörde (Android 17) ana ekranlar çalışıyor (24 Aralık); uygulama adı `erzurumsporfk` görünüyor.
+5. **Kuruluş yılı çelişkili:** açılış ekranı 1968, Hakkımızda metni (kulüp sitesinden) 1972 diyor.
+6. **Duvar kağıtları zayıf:** 3 adet, çözünürlükleri telefon ekranından düşük, biri eski logolu.
+7. **Mağaza görselleri kırılgan:** adresler elle yazılı; mağaza dosya adını değiştirince (24 Aralık'ta oldu) görseller kayboluyor. Görüşmeden önce kontrol edilmeli.
+8. **Kulüp sitesi seyrek güncelleniyor** (son haber 24 Kasım 2026); öne çıkan haber görüşmede eski kalabilir.
 
 ---
 
@@ -58,26 +53,29 @@ Görüşmede yöneticinin elinde telefonla gezineceği akışlar kusursuz olmal�
 
 - [x] **Haber detay sayfası:** görsel, başlık, kategori, tarih, içerik; paylaş butonu
 - [x] **Tüm haberler sayfası:** kategori filtresi (sitedeki kategoriler: Kulüp, Maç, Transfer, Antrenman, Sağlık Raporu, Basın Açıklamaları, Taraftar), sayfa sayfa yükleme, aşağı çekerek yenileme
-- [ ] **Maç detay sayfası:** skor, tarih/saat, stat, (API veriyorsa) goller/kartlar
-- [ ] **Bilet:** kombine → passo.com.tr, maç bileti / SSS → passolig.com.tr (kulüp sitesindeki linklerle aynı). Passo butonu var; Passolig (maç bileti/SSS) linki henüz yok
-- [x] **Güncel Süper Lig kadrosu:** import script'lerini güncelle. Görseller kulüp sitesinden doğrudan çekilir; Firebase Storage'a taşınmaz (karar: 12 Aralık 2026 — kulüp içeriği tek kaynaktan, ek maliyet ve senkron yükü olmadan)
+- [x] **Güncel Süper Lig kadrosu.** Görseller kulüp sitesinden doğrudan çekilir; Firebase Storage'a taşınmaz (karar: 12 Aralık 2026 — kulüp içeriği tek kaynaktan, ek maliyet ve senkron yükü olmadan)
 - [x] Drawer'daki boş sayfalar: Yönetim Kurulu, Tesisler (Yüksek İrtifa Kamp Merkezi dahil) — kulüp sitesinden canlı. Başarılar için sitede kaynak yok, menüden kaldırıldı
-- [ ] Yükleniyor / hata / boş durumları için ortak widget'lar; tüm listelerde pull-to-refresh
-- [ ] Açılış performansı: splash süresi, görsel önbellek
+- [ ] **Maç sonuçları:** Fikstür sayfasında oynanmış maçlar (geçmiş haftalar `eventsround` ile geliyor). Biten maçlar değişmediği için diske kaydet, istek sınırını (dakikada 30) zorlama
+- [ ] **Yenileme:** ana sayfa, fikstür ve kadroda aşağı çekerek yenileme + "Tekrar dene"; uygulamaya dönünce ve maç saatinde skor kendiliğinden yenilensin
+- [ ] **İnternetsiz açılış:** son haberler, fikstür, sonuçlar, puan durumu ve kadro diskten gösterilsin; yazı tipleri uygulamaya gömülsün
+- [ ] **Android kontrolü:** emülatörde derleme, sekmeler, adaptive ikon, galeriye kaydetme ve menüde geri tuşu tamam (24 Aralık). Kalan: gerçek telefonda release sürümle baştan sona gezinti
+- [ ] **Bilgi doğruluğu:** kuruluş yılı (1968 / 1972) güvenilir kaynaktan doğrulansın; uygulama adı iki platformda "Erzurumspor" olsun
 
-## Faz 2 — Kulübe değer katan özellikler (2 hafta)
+## Faz 2 — Demoyu güçlendiren eklemeler (vakit kalırsa, sırayla)
 
-Kulübün "web sitemiz zaten var" itirazına cevap verecek kısım.
-
-- [ ] **Push bildirimleri (FCM):** konu (topic) bazlı — `mac` (maç başladı/bitti/gol), `haber`, `transfer`, `bilet`. Kullanıcı ayarlardan seçebilsin. Demo için bildirimler Firebase Console'dan manuel gönderilebilir (ek maliyet yok)
-- [ ] **Yönetim paneli (MVP):** Flutter Web, aynı repo (ayrı giriş noktası, ör. `lib/admin/main_admin.dart`). Firebase Auth ile giriş, kadro güncelle (bugün `sync_squad.mjs` ile yapılan iş). Haberler kulüp sitesinin WordPress panelinden yönetildiği için panelde haber ekleme gerekmez (karar: 15 Aralık 2026). Panel = kulübün kendi içeriğini yönetebilmesi → bağımlılık yok. Web platformu repodan kaldırıldı; panele başlarken `flutter create --platforms=web .` ve `flutterfire configure` ile geri eklenmeli
-- [ ] **Maç günü kartı:** ana sayfada maç gününe geri sayım, bilet butonu, stat bilgisi
-- [x] (Opsiyonel) Mağaza: mock ürünler yerine erzurumsporfkstore.org'a derin linkli öne çıkan ürünler (2026-27 formaları)
+- [ ] **Bilet sayfası:** Passo kombine + Passolig rehberleri (maç bileti, kombine, bilet transferi, SSS, Erzurumspor kredi kartı) — kulüp sitesindeki linkler
+- [ ] **Duvar kağıtları:** en az 8 adet, 1440×3120, güncel logolu, kullanım hakkı bize ait görseller. WebP (kalite 90): mevcut 3 görsel 7,2 MB → 1,0 MB. Galeriye WebP kaydetme iOS ve Android'de denensin. Eski logolu olan kaldırılsın
+- [ ] **Takvime ekle / maçı paylaş** butonları
+- [ ] **Maç detay sayfası (sade):** skor, stat, tarih, iki takımın puan durumundaki yeri, ilgili haberler. Ücretsiz API gol, kart, kadro ve istatistik vermiyor (24 Aralık'ta denendi)
+- [ ] Futbol Okulları: başvuru sayfasına link
+- [ ] Açılış ekranı süresini kısalt
+- [x] Mağaza: mock ürünler yerine erzurumsporfkstore.org'a derin linkli öne çıkan ürünler (2026-27 formaları)
 
 ## Faz 3 — Sunum paketi (1 hafta, en geç 31 Ocak)
 
-- [ ] **Test sürümleri:** iOS TestFlight (kişisel geliştirici hesabı, iç test) + Android APK / Firebase App Distribution
-- [ ] **Tanıtım videosu (60 sn):** açılış → haber → fikstür/puan durumu → kadro → bilet → bildirim örneği → yönetim paneli
+- [ ] **Test sürümleri:** Android APK. iOS'ta ücretsiz hesapla kurulum 7 gün geçerli, bu yüzden görüşmeden hemen önce yeniden kurulmalı. TestFlight istenirse Apple Developer hesabı (99 $/yıl) ve yeni bundle ID gerekir
+- [ ] **Tanıtım videosu (60 sn):** açılış → sıradaki maç → haber → sonuçlar/puan durumu → kadro → bilet → mağaza
+- [ ] **"Kulüp onaylarsa" sayfası:** gol bildirimi ve Maç Günü ekranı görselleri, "planlanan özellik" etiketiyle
 - [ ] **Tek sayfa teklif (PDF):**
   - Sorun: kulübün mobil uygulaması yok; Süper Lig kulüplerinin çoğunda var
   - Çözüm + ekran görüntüleri
@@ -102,7 +100,12 @@ Kulübün "web sitemiz zaten var" itirazına cevap verecek kısım.
 - [ ] Apple Developer (Organization, D-U-N-S gerekli) ve Google Play hesapları **kulüp adına**
 - [ ] Veri: TheSportsDB ücretli plan veya lisanslı bir sağlayıcı (canlı skor/maç olayları); lisans koşulları kontrol edilsin
 - [ ] KVKK: aydınlatma metni, gizlilik politikası; kullanıcı hesabı eklenecekse açık rıza
-- [ ] Firebase Blaze planı (Cloud Functions ile otomatik maç bildirimleri için)
+- [ ] **Push bildirimleri (FCM)** (karar: 24 Aralık 2026 — görüşme sonrasına bırakıldı): `mac`, `haber`, `transfer`, `bilet` konuları, kullanıcı seçer. Gönderim ücretsiz; iPhone için Apple Developer hesabı şart
+- [ ] **Maç Günü ekranı:** uygulama içinde görevli girişi (Firebase Auth, `admin` yetkisi); gol / rakip gol / devre / maç bitti / golü iptal et. Firestore'a yazar, Cloud Functions bildirimi gönderir, ana sayfada anlık skor gösterilir. Firestore kuralları genişletilmeli, Blaze planı gerekir
+- [ ] Otomatik canlı skor istenirse: TheSportsDB 9–20 $/ay, 2 dakikada bir güncellenir; Süper Lig kapsamı ve lisans önce doğrulansın
+- [ ] Yönetim paneli: haber, yönetim ve tesisler zaten kulüp sitesinden geliyor; yalnızca kadro için gerekirse
+- [ ] Kalıcı bundle ID / applicationId (`com.example` mağazada kabul edilmez), Firebase kaydı ve Android release imzası
+- [ ] Erişilebilirlik (ekran okuyucu etiketleri, büyük yazı), gerekirse İngilizce dil desteği
 - [ ] Store yayını, crash raporlama (Crashlytics), analitik
 - [ ] Sonraki sürümler: canlı maç anlatımı, anketler ("maçın oyuncusu"), Erzurumspor kredi kartı/üyelik entegrasyonları, mağaza entegrasyonu
 
@@ -117,5 +120,6 @@ Emek boşa gitmez: README'yi "konsept uygulama" olarak bırak, videoyu ve ekran 
 - [ ] Uygulama 3 dakikalık gezintide hiç boş ekran / çalışmayan buton göstermiyor
 - [ ] Tüm veriler gerçek ve güncel (Süper Lig, güncel kadro, son haberler)
 - [ ] Kulüp sitesine girilen bir haberi en geç 10 dakika içinde uygulamada gösterebiliyorum (yeni açılışta hemen)
-- [ ] Bir bildirimi canlı olarak telefona gönderebiliyorum
+- [ ] Uçak modunda açıldığında son kaydedilen veriler görünüyor
+- [ ] Aynı gezinti hem iPhone'da hem Android'de sorunsuz
 - [ ] Video, teklif PDF'i ve test linkleri hazır
